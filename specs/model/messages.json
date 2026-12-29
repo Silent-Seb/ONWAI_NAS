@@ -3927,7 +3927,7 @@
     "type": "Relay key request parameters",
     "clause": "9.11.3.89",
     "presence": "M",
-    "format": "LV",
+    "format": "LV-E",
     "min": 22,
     "max": 65537,
     "half": false

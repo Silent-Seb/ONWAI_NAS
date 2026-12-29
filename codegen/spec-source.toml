@@ -15,5 +15,5 @@ version = "20.2.0"
 "24301-k20.docx" = "31988fb2feca6489e65aab4cc90fe81b35e5f6dc78dc99c89139475f6bd8577c"
 
 [model]  # SHA-256 of the committed files in specs/model/
-"messages.json" = "63039d97ccd5325835bc528ed2d30bb01ce98e4618a379722948cd3958b02566"
+"messages.json" = "b3172cab38cea43d0a0c5378c860a7dd2fc6455324320fe603eb25ceb035839e"
 "message_types.json" = "cb0ce445bc6c9d9f238a7ef23b497ba5459f1272575973b4ce1079095184aa50"

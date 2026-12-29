@@ -44,6 +44,12 @@ SPECIAL = {
     ("24301", "EMM TRANSPORT"): "emm",
 }
 
+# Rows where a table contradicts its own length range and the figure of the IE; (spec, message, IE) -> corrected format.
+ERRATA = {
+    # 22-65537 octets and a two-octet length in figure 9.11.3.89.1, but "LV" in Table 8.2.34.1
+    ("24501", "RELAY KEY REQUEST", "Relay key request parameters"): "LV-E",
+}
+
 # Names in a message type table that differ from the message table caption (both after normalising).
 ALIASES = {}
 
@@ -197,6 +203,7 @@ def messages(spec, tables, types):
                 sys.exit(f"{spec} {name} {ie_name}: IEI {iei!r}")
             if bool(iei) != fmt.startswith("T"):
                 sys.exit(f"{spec} {name} {ie_name}: IEI {iei!r} does not fit format {fmt}")
+            fmt = ERRATA.get((spec, name, ie_name), fmt)
             out_ies.append({"iei": iei or None, "name": ie_name, "type": type_name, "clause": type_clause,
                             "presence": presence, "format": fmt, "min": lo, "max": hi, "half": half})
         ieis = [i["iei"] for i in out_ies if i["iei"]]

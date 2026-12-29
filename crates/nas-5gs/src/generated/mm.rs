@@ -6516,10 +6516,10 @@ impl RelayKeyRequest {
         Field {
             name: "Relay key request parameters",
             iei: None,
-            format: Format::Lv,
+            format: Format::LvE,
             mandatory: true,
-            min: 21,
-            max: Some(65536),
+            min: 20,
+            max: Some(65535),
         },
     ];
     /// Rows of the non-imperative part of the message table.
