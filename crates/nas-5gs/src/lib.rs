@@ -1,11 +1,12 @@
 //! 5GS NAS messages (TS 24.501): 5GMM, 5GSM and the UE policy delivery service of Annex D.
 //!
 //! The message types in [`msg`] are generated from the tables of clause 8 and Annex D.5. This module adds the header and the
-//! entry points [`decode`], [`decode_upds`] and [`Message::encode`]. Security protected messages are not decoded here: remove
+//! entry points [`decode`], [`decode_upds`] and [`Message::encode`], and [`receive`], which applies the rules of clause 7. Security protected messages are not decoded here: remove
 //! the protection first.
 #![forbid(unsafe_code)]
 
 mod generated;
+mod receive;
 
 use std::fmt;
 
@@ -20,6 +21,7 @@ pub mod msg {
     pub use crate::generated::*;
 }
 pub use generated::{Body, Protocol};
+pub use receive::{Ignored, Outcome, Reason, Rejection, receive};
 
 /// The fields of the header other than the message type.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

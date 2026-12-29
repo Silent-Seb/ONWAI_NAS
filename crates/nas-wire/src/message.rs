@@ -242,7 +242,16 @@ impl Decoder {
                 });
                 continue;
             }
+            // an out of sequence element that requires comprehension makes the message unusable (clause 7.5.1)
             if i < last {
+                if Family::comprehension_required(octet) {
+                    return Err(reject(
+                        field,
+                        Error::Invalid {
+                            what: "element out of sequence",
+                        },
+                    ));
+                }
                 self.findings
                     .push(Finding::OutOfSequence { name: field.name });
             }
