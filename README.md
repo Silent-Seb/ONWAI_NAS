@@ -106,6 +106,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [ ] **13. `nas-policy`**: UE policy delivery (24.501 Annex D), URSP (24.526), V2X, ProSe, A2X, ranging policies.
   Done: Annex D and URSP. Open: ANDSP, V2X, ProSe, A2X and ranging policies (carried as octets).
 - [ ] **14. `nas-containers`**: SMS and supplementary services, location and TSN formats, EAP.
+  Done: SMS (CP, RP, TPDU, GSM 7 bit alphabet). Open: supplementary services, location, TSN formats, EAP.
 - [ ] **15. LPP and SLPP** (ASN.1, unaligned PER; approach to be evaluated first).
 - [ ] **16. `nas-tool` CLI and pcap decoding**.
 - [ ] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.

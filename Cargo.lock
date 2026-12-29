@@ -267,6 +267,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nas-containers"
+version = "0.0.1"
+dependencies = [
+ "nas-wire",
+ "proptest",
+]
+
+[[package]]
 name = "nas-eps"
 version = "0.0.1"
 dependencies = [
