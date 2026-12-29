@@ -92,8 +92,16 @@ fn run(args: &[String]) -> Result<String, String> {
             let [file] = text[..] else {
                 return Err(USAGE.into());
             };
+            let messages = capture::nas_messages(file)?;
+            if messages.is_empty() {
+                return Err(
+                    "no NAS-PDU found: only NAS carried in NGAP or S1AP is read from a capture \
+                     (use `decode` for a bare message)"
+                        .into(),
+                );
+            }
             let mut out = String::new();
-            for m in capture::nas_messages(file)? {
+            for m in messages {
                 let way = if m.direction == Direction::Uplink {
                     "uplink"
                 } else {

@@ -40,3 +40,19 @@ capture yet.
 
 - No comparison with a second independent implementation.
 - No interoperability test against a live network function.
+
+## Hand-supplied 4G captures (2026-12-30)
+
+Three Wireshark "Upper PDU" captures supplied locally (not committed). `onwai-nas pcap` does not read this link type, so the NAS
+payloads were taken out and given to `onwai-nas decode`, and the files were dissected with `tshark` 4.6.9 for comparison.
+
+**None of the EPS NAS messages in them is well formed**, so they verify rejection only, not correct decoding of 4G traffic.
+
+| message | what is wrong | this library | `tshark` |
+|---|---|---|---|
+| ATTACH REQUEST (uplink) | EPS mobile identity of 2 octets; the next length (UE network capability, 248) runs past the end | rejected, #96, EPS mobile identity | malformed |
+| AUTHENTICATION REQUEST (downlink) | AUTN length 47, 16 octets left | rejected, AUTN truncated | malformed |
+| SECURITY MODE COMMAND (downlink) | replayed UE security capabilities length 11, 3 octets left | rejected, truncated | malformed |
+
+The 5GS REGISTRATION REQUEST among them is rejected too (mobile identity length 2816). The paging and the RRC messages are not NAS;
+several of the LTE RRC frames are malformed as well, including the ones meant to carry `dedicatedInfoNAS`.
