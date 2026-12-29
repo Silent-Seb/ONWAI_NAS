@@ -21,6 +21,7 @@ pub mod plmn;
 pub mod tai;
 pub mod tft;
 pub mod timer;
+pub mod traffic;
 
 pub use apn::Apn;
 pub use bits::{Bit, bit_is_set, set_bit};

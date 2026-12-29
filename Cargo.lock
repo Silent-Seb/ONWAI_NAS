@@ -250,6 +250,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "nas-atsss"
+version = "0.0.1"
+dependencies = [
+ "nas-common",
+ "nas-wire",
+ "proptest",
+]
+
+[[package]]
 name = "nas-common"
 version = "0.0.1"
 dependencies = [

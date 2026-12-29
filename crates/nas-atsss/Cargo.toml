@@ -1,0 +1,22 @@
+[package]
+name = "nas-atsss"
+description = "ATSSS parameters and performance measurement function protocol of 3GPP TS 24.193"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+nas-wire.workspace = true
+nas-common.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
