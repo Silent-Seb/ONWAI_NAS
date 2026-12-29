@@ -8,11 +8,11 @@ use nas_wire::{Error, Format, IeValue, Octets, RawIe, Reader, Writer};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivateDedicatedEpsBearerContextAccept {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -104,13 +104,13 @@ impl ActivateDedicatedEpsBearerContextAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivateDedicatedEpsBearerContextReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -158,7 +158,7 @@ impl ActivateDedicatedEpsBearerContextReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -213,29 +213,29 @@ impl ActivateDedicatedEpsBearerContextReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivateDedicatedEpsBearerContextRequest {
     /// Linked EPS bearer identity (clause 9.9.4.6), mandatory.
-    pub linked_eps_bearer_identity: Octets,
+    pub linked_eps_bearer_identity: nas_eps_ie::LinkedEpsBearerIdentity,
     /// EPS QoS (clause 9.9.4.3), mandatory.
-    pub eps_qos: Octets,
+    pub eps_qos: nas_eps_ie::EpsQos,
     /// TFT (clause 9.9.4.16), mandatory.
-    pub tft: Octets,
+    pub tft: nas_common::tft::Tft,
     /// Transaction identifier (clause 9.9.4.17), optional, IEI 5D.
     pub transaction_identifier: Option<Octets>,
     /// Negotiated QoS (clause 9.9.4.12), optional, IEI 30.
     pub negotiated_qos: Option<Octets>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
-    pub negotiated_llc_sapi: Option<Octets>,
+    pub negotiated_llc_sapi: Option<nas_eps_ie::LlcSapi>,
     /// Radio priority (clause 9.9.4.13), optional, IEI 8-.
-    pub radio_priority: Option<Octets>,
+    pub radio_priority: Option<nas_eps_ie::RadioPriority>,
     /// Packet flow Identifier (clause 9.9.4.8), optional, IEI 34.
-    pub packet_flow_identifier: Option<Octets>,
+    pub packet_flow_identifier: Option<nas_eps_ie::PacketFlowIdentifier>,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
     pub wlan_offload_indication: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
     pub extended_eps_qos: Option<Octets>,
     /// Extended EPS QoS 2 (clause 9.9.4.31), optional, IEI 5E.
@@ -377,7 +377,11 @@ impl ActivateDedicatedEpsBearerContextRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(linked_eps_bearer_identity: Octets, eps_qos: Octets, tft: Octets) -> Self {
+    pub fn new(
+        linked_eps_bearer_identity: nas_eps_ie::LinkedEpsBearerIdentity,
+        eps_qos: nas_eps_ie::EpsQos,
+        tft: nas_common::tft::Tft,
+    ) -> Self {
         Self {
             linked_eps_bearer_identity,
             eps_qos,
@@ -503,9 +507,9 @@ impl ActivateDedicatedEpsBearerContextRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivateDefaultEpsBearerContextAccept {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -582,11 +586,11 @@ impl ActivateDefaultEpsBearerContextAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivateDefaultEpsBearerContextReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -626,7 +630,7 @@ impl ActivateDefaultEpsBearerContextReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -674,27 +678,27 @@ impl ActivateDefaultEpsBearerContextReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivateDefaultEpsBearerContextRequest {
     /// EPS QoS (clause 9.9.4.3), mandatory.
-    pub eps_qos: Octets,
+    pub eps_qos: nas_eps_ie::EpsQos,
     /// Access point name (clause 9.9.4.1), mandatory.
-    pub access_point_name: Octets,
+    pub access_point_name: nas_common::Apn,
     /// PDN address (clause 9.9.4.9), mandatory.
-    pub pdn_address: Octets,
+    pub pdn_address: nas_eps_ie::PdnAddress,
     /// Transaction identifier (clause 9.9.4.17), optional, IEI 5D.
     pub transaction_identifier: Option<Octets>,
     /// Negotiated QoS (clause 9.9.4.12), optional, IEI 30.
     pub negotiated_qos: Option<Octets>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
-    pub negotiated_llc_sapi: Option<Octets>,
+    pub negotiated_llc_sapi: Option<nas_eps_ie::LlcSapi>,
     /// Radio priority (clause 9.9.4.13), optional, IEI 8-.
-    pub radio_priority: Option<Octets>,
+    pub radio_priority: Option<nas_eps_ie::RadioPriority>,
     /// Packet flow Identifier (clause 9.9.4.8), optional, IEI 34.
-    pub packet_flow_identifier: Option<Octets>,
+    pub packet_flow_identifier: Option<nas_eps_ie::PacketFlowIdentifier>,
     /// APN-AMBR (clause 9.9.4.2), optional, IEI 5E.
-    pub apn_ambr: Option<Octets>,
+    pub apn_ambr: Option<nas_eps_ie::ApnAmbr>,
     /// ESM cause (clause 9.9.4.4), optional, IEI 58.
-    pub esm_cause: Option<Octets>,
+    pub esm_cause: Option<nas_eps_ie::EsmCause>,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Connectivity type (clause 9.9.4.2A), optional, IEI B-.
     pub connectivity_type: Option<Octets>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
@@ -706,11 +710,11 @@ pub struct ActivateDefaultEpsBearerContextRequest {
     /// Control plane only indication (clause 9.9.4.23), optional, IEI 9-.
     pub control_plane_only_indication: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Serving PLMN rate control (clause 9.9.4.28), optional, IEI 6E.
     pub serving_plmn_rate_control: Option<Octets>,
     /// Extended APN-AMBR (clause 9.9.4.29), optional, IEI 5F.
-    pub extended_apn_ambr: Option<Octets>,
+    pub extended_apn_ambr: Option<nas_eps_ie::ExtendedApnAmbr>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -880,7 +884,11 @@ impl ActivateDefaultEpsBearerContextRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(eps_qos: Octets, access_point_name: Octets, pdn_address: Octets) -> Self {
+    pub fn new(
+        eps_qos: nas_eps_ie::EpsQos,
+        access_point_name: nas_common::Apn,
+        pdn_address: nas_eps_ie::PdnAddress,
+    ) -> Self {
         Self {
             eps_qos,
             access_point_name,
@@ -1036,17 +1044,17 @@ impl ActivateDefaultEpsBearerContextRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BearerResourceAllocationReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Back-off timer value (clause 9.9.3.16B), optional, IEI 37.
     pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Re-attempt indicator (clause 9.9.4.13A), optional, IEI 6B.
-    pub re_attempt_indicator: Option<Octets>,
+    pub re_attempt_indicator: Option<nas_eps_ie::ReAttemptIndicator>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1110,7 +1118,7 @@ impl BearerResourceAllocationReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -1179,19 +1187,19 @@ impl BearerResourceAllocationReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BearerResourceAllocationRequest {
     /// Linked EPS bearer identity (clause 9.9.4.6), mandatory.
-    pub linked_eps_bearer_identity: Octets,
+    pub linked_eps_bearer_identity: nas_eps_ie::LinkedEpsBearerIdentity,
     /// Traffic flow aggregate (clause 9.9.4.15), mandatory.
-    pub traffic_flow_aggregate: Octets,
+    pub traffic_flow_aggregate: nas_common::tft::Tft,
     /// Required traffic flow QoS (clause 9.9.4.3), mandatory.
-    pub required_traffic_flow_qos: Octets,
+    pub required_traffic_flow_qos: nas_eps_ie::EpsQos,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Device properties (clause 9.9.2.0A), optional, IEI C-.
     pub device_properties: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
     pub extended_eps_qos: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -1284,9 +1292,9 @@ impl BearerResourceAllocationRequest {
 
     /// The message with its mandatory elements.
     pub fn new(
-        linked_eps_bearer_identity: Octets,
-        traffic_flow_aggregate: Octets,
-        required_traffic_flow_qos: Octets,
+        linked_eps_bearer_identity: nas_eps_ie::LinkedEpsBearerIdentity,
+        traffic_flow_aggregate: nas_common::tft::Tft,
+        required_traffic_flow_qos: nas_eps_ie::EpsQos,
     ) -> Self {
         Self {
             linked_eps_bearer_identity,
@@ -1371,17 +1379,17 @@ impl BearerResourceAllocationRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BearerResourceModificationReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Back-off timer value (clause 9.9.3.16B), optional, IEI 37.
     pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Re-attempt indicator (clause 9.9.4.13A), optional, IEI 6B.
-    pub re_attempt_indicator: Option<Octets>,
+    pub re_attempt_indicator: Option<nas_eps_ie::ReAttemptIndicator>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1445,7 +1453,7 @@ impl BearerResourceModificationReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -1514,15 +1522,15 @@ impl BearerResourceModificationReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BearerResourceModificationRequest {
     /// EPS bearer identity for packet filter (clause 9.9.4.6), mandatory.
-    pub eps_bearer_identity_for_packet_filter: Octets,
+    pub eps_bearer_identity_for_packet_filter: nas_eps_ie::LinkedEpsBearerIdentity,
     /// Traffic flow aggregate (clause 9.9.4.15), mandatory.
-    pub traffic_flow_aggregate: Octets,
+    pub traffic_flow_aggregate: nas_common::tft::Tft,
     /// Required traffic flow QoS (clause 9.9.4.3), optional, IEI 5B.
-    pub required_traffic_flow_qos: Option<Octets>,
+    pub required_traffic_flow_qos: Option<nas_eps_ie::EpsQos>,
     /// ESM cause (clause 9.9.4.4), optional, IEI 58.
-    pub esm_cause: Option<Octets>,
+    pub esm_cause: Option<nas_eps_ie::EsmCause>,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Device properties (clause 9.9.2.0A), optional, IEI C-.
     pub device_properties: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
@@ -1530,7 +1538,7 @@ pub struct BearerResourceModificationRequest {
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
     pub header_compression_configuration: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
     pub extended_eps_qos: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -1639,8 +1647,8 @@ impl BearerResourceModificationRequest {
 
     /// The message with its mandatory elements.
     pub fn new(
-        eps_bearer_identity_for_packet_filter: Octets,
-        traffic_flow_aggregate: Octets,
+        eps_bearer_identity_for_packet_filter: nas_eps_ie::LinkedEpsBearerIdentity,
+        traffic_flow_aggregate: nas_common::tft::Tft,
     ) -> Self {
         Self {
             eps_bearer_identity_for_packet_filter,
@@ -1744,9 +1752,9 @@ impl BearerResourceModificationRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeactivateEpsBearerContextAccept {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1823,9 +1831,9 @@ impl DeactivateEpsBearerContextAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeactivateEpsBearerContextRequest {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// T3396 value (clause 9.9.3.16B), optional, IEI 37.
     pub t3396_value: Option<nas_common::GprsTimer3>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
@@ -1833,7 +1841,7 @@ pub struct DeactivateEpsBearerContextRequest {
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1897,7 +1905,7 @@ impl DeactivateEpsBearerContextRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -2042,11 +2050,11 @@ impl EsmInformationRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EsmInformationResponse {
     /// Access point name (clause 9.9.4.1), optional, IEI 28.
-    pub access_point_name: Option<Octets>,
+    pub access_point_name: Option<nas_common::Apn>,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2138,7 +2146,7 @@ impl EsmInformationResponse {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EsmStatus {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2161,7 +2169,7 @@ impl EsmStatus {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             extra: Vec::new(),
@@ -2195,11 +2203,11 @@ impl EsmStatus {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModifyEpsBearerContextAccept {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2291,13 +2299,13 @@ impl ModifyEpsBearerContextAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModifyEpsBearerContextReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2345,7 +2353,7 @@ impl ModifyEpsBearerContextReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -2400,21 +2408,21 @@ impl ModifyEpsBearerContextReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModifyEpsBearerContextRequest {
     /// New EPS QoS (clause 9.9.4.3), optional, IEI 5B.
-    pub new_eps_qos: Option<Octets>,
+    pub new_eps_qos: Option<nas_eps_ie::EpsQos>,
     /// TFT (clause 9.9.4.16), optional, IEI 36.
-    pub tft: Option<Octets>,
+    pub tft: Option<nas_common::tft::Tft>,
     /// New QoS (clause 9.9.4.12), optional, IEI 30.
     pub new_qos: Option<Octets>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
-    pub negotiated_llc_sapi: Option<Octets>,
+    pub negotiated_llc_sapi: Option<nas_eps_ie::LlcSapi>,
     /// Radio priority (clause 9.9.4.13), optional, IEI 8-.
-    pub radio_priority: Option<Octets>,
+    pub radio_priority: Option<nas_eps_ie::RadioPriority>,
     /// Packet flow Identifier (clause 9.9.4.8), optional, IEI 34.
-    pub packet_flow_identifier: Option<Octets>,
+    pub packet_flow_identifier: Option<nas_eps_ie::PacketFlowIdentifier>,
     /// APN-AMBR (clause 9.9.4.2), optional, IEI 5E.
-    pub apn_ambr: Option<Octets>,
+    pub apn_ambr: Option<nas_eps_ie::ApnAmbr>,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
     pub wlan_offload_indication: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
@@ -2422,9 +2430,9 @@ pub struct ModifyEpsBearerContextRequest {
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
     pub header_compression_configuration: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Extended APN-AMBR (clause 9.9.4.29), optional, IEI 5F.
-    pub extended_apn_ambr: Option<Octets>,
+    pub extended_apn_ambr: Option<nas_eps_ie::ExtendedApnAmbr>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
     pub extended_eps_qos: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -2683,7 +2691,7 @@ impl ModifyEpsBearerContextRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Notification {
     /// Notification indicator (clause 9.9.4.7A), mandatory.
-    pub notification_indicator: Octets,
+    pub notification_indicator: nas_eps_ie::NotificationIndicator,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2706,7 +2714,7 @@ impl Notification {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(notification_indicator: Octets) -> Self {
+    pub fn new(notification_indicator: nas_eps_ie::NotificationIndicator) -> Self {
         Self {
             notification_indicator,
             extra: Vec::new(),
@@ -2740,17 +2748,17 @@ impl Notification {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PdnConnectivityReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Back-off timer value (clause 9.9.3.16B), optional, IEI 37.
     pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Re-attempt indicator (clause 9.9.4.13A), optional, IEI 6B.
-    pub re_attempt_indicator: Option<Octets>,
+    pub re_attempt_indicator: Option<nas_eps_ie::ReAttemptIndicator>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2814,7 +2822,7 @@ impl PdnConnectivityReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -2883,15 +2891,15 @@ impl PdnConnectivityReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PdnConnectivityRequest {
     /// Request type (clause 9.9.4.14), mandatory.
-    pub request_type: Octets,
+    pub request_type: nas_eps_ie::RequestType,
     /// PDN type (clause 9.9.4.10), mandatory.
-    pub pdn_type: Octets,
+    pub pdn_type: nas_eps_ie::PdnType,
     /// ESM information transfer flag (clause 9.9.4.5), optional, IEI D-.
-    pub esm_information_transfer_flag: Option<Octets>,
+    pub esm_information_transfer_flag: Option<nas_eps_ie::EsmInformationTransferFlag>,
     /// Access point name (clause 9.9.4.1), optional, IEI 28.
-    pub access_point_name: Option<Octets>,
+    pub access_point_name: Option<nas_common::Apn>,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Device properties (clause 9.9.2.0A), optional, IEI C-.
     pub device_properties: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
@@ -2899,7 +2907,7 @@ pub struct PdnConnectivityRequest {
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
     pub header_compression_configuration: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2989,7 +2997,7 @@ impl PdnConnectivityRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(request_type: Octets, pdn_type: Octets) -> Self {
+    pub fn new(request_type: nas_eps_ie::RequestType, pdn_type: nas_eps_ie::PdnType) -> Self {
         Self {
             request_type,
             pdn_type,
@@ -3081,11 +3089,11 @@ impl PdnConnectivityRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PdnDisconnectReject {
     /// ESM cause (clause 9.9.4.4), mandatory.
-    pub esm_cause: Octets,
+    pub esm_cause: nas_eps_ie::EsmCause,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3125,7 +3133,7 @@ impl PdnDisconnectReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(esm_cause: Octets) -> Self {
+    pub fn new(esm_cause: nas_eps_ie::EsmCause) -> Self {
         Self {
             esm_cause,
             protocol_configuration_options: None,
@@ -3173,11 +3181,11 @@ impl PdnDisconnectReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PdnDisconnectRequest {
     /// Linked EPS bearer identity (clause 9.9.4.6), mandatory.
-    pub linked_eps_bearer_identity: Octets,
+    pub linked_eps_bearer_identity: nas_eps_ie::LinkedEpsBearerIdentity,
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
-    pub protocol_configuration_options: Option<Octets>,
+    pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3227,7 +3235,7 @@ impl PdnDisconnectRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(linked_eps_bearer_identity: Octets) -> Self {
+    pub fn new(linked_eps_bearer_identity: nas_eps_ie::LinkedEpsBearerIdentity) -> Self {
         Self {
             linked_eps_bearer_identity,
             protocol_configuration_options: None,
@@ -3416,7 +3424,7 @@ pub struct EsmDataTransport {
     /// User data container (clause 9.9.4.24), mandatory.
     pub user_data_container: Octets,
     /// Release assistance indication (clause 9.9.4.25), optional, IEI F-.
-    pub release_assistance_indication: Option<Octets>,
+    pub release_assistance_indication: Option<nas_eps_ie::ReleaseAssistanceIndication>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

@@ -66,3 +66,36 @@ fn security_and_mobility() {
     assert!(!c.supports_eia(0) && c.supports_eia(1) && c.supports_eia(3));
     assert!(EmmCause(96).name() == Some("Invalid mandatory information"));
 }
+
+#[test]
+fn session() {
+    use std::net::Ipv4Addr;
+    // figure 9.9.4.9.1
+    check(
+        &[0x01, 10, 45, 0, 2],
+        PdnAddress::Ipv4(Ipv4Addr::new(10, 45, 0, 2)),
+    );
+    check(&[0x06, 0, 0, 0, 0], PdnAddress::Ethernet);
+    check(
+        &[0x09, 0x41, 0x81, 0x41, 0x81],
+        EpsQos {
+            qci: 9,
+            bit_rates: vec![0x41, 0x81, 0x41, 0x81],
+        },
+    );
+    assert_eq!(basic_kbps(0x41), Some(72));
+    assert_eq!(basic_kbps(0x81), Some(640));
+    assert_eq!(basic_kbps(255), Some(0));
+    // unit 3 is 4 Mbps
+    assert_eq!(ExtendedApnAmbr::bps(3, 100), Some(400_000_000));
+    assert_eq!(ExtendedApnAmbr::bps(7, 2), Some(2_000_000_000));
+    check(
+        &[0x03, 0x00, 0x64, 0x03, 0x00, 0x32],
+        ExtendedApnAmbr {
+            downlink_unit: 3,
+            downlink: 100,
+            uplink_unit: 3,
+            uplink: 50,
+        },
+    );
+}

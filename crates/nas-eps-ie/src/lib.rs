@@ -10,9 +10,11 @@ pub mod cause;
 pub mod identity;
 pub mod mobility;
 pub mod security;
+pub mod session;
 
 pub use capability::*;
 pub use cause::{EmmCause, EsmCause};
 pub use identity::*;
 pub use mobility::*;
 pub use security::*;
+pub use session::*;

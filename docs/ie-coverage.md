@@ -180,7 +180,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | D.6.7 | UE policy network classmark | - |
 | D.6.8 | VPS URSP configuration | - |
 
-## TS 24.301: 47 of 131 typed
+## TS 24.301: 67 of 131 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -281,37 +281,37 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.78 | MO-SMS2ERC configuration | - |
 | 9.9.3.8 | DRX parameter | - |
 | 9.9.3.9 | EMM cause | `nas_eps_ie::EmmCause` |
-| 9.9.4.1 | Access point name | - |
-| 9.9.4.10 | PDN type | - |
-| 9.9.4.11 | Protocol configuration options | - |
+| 9.9.4.1 | Access point name | `nas_common::Apn` |
+| 9.9.4.10 | PDN type | `nas_eps_ie::PdnType` |
+| 9.9.4.11 | Protocol configuration options | `nas_common::PcoToNetwork` |
 | 9.9.4.12 | Quality of service | - |
-| 9.9.4.13 | Radio priority | - |
-| 9.9.4.13A | Re-attempt indicator | - |
-| 9.9.4.14 | Request type | - |
-| 9.9.4.15 | Traffic flow aggregate description | - |
-| 9.9.4.16 | Traffic flow template | - |
+| 9.9.4.13 | Radio priority | `nas_eps_ie::RadioPriority` |
+| 9.9.4.13A | Re-attempt indicator | `nas_eps_ie::ReAttemptIndicator` |
+| 9.9.4.14 | Request type | `nas_eps_ie::RequestType` |
+| 9.9.4.15 | Traffic flow aggregate description | `nas_common::tft::Tft` |
+| 9.9.4.16 | Traffic flow template | `nas_common::tft::Tft` |
 | 9.9.4.17 | Transaction identifier | - |
 | 9.9.4.18 | WLAN offload acceptability | - |
 | 9.9.4.19 | NBIFOM container | - |
-| 9.9.4.2 | APN aggregate maximum bit rate | - |
+| 9.9.4.2 | APN aggregate maximum bit rate | `nas_eps_ie::ApnAmbr` |
 | 9.9.4.20 | Remote UE context list IE | - |
 | 9.9.4.21 | PKMF address IE | - |
 | 9.9.4.22 | Header compression configuration | - |
 | 9.9.4.23 | Control plane only indication | - |
 | 9.9.4.24 | User data container | - |
-| 9.9.4.25 | Release assistance indication | - |
-| 9.9.4.26 | Extended protocol configuration options | - |
+| 9.9.4.25 | Release assistance indication | `nas_eps_ie::ReleaseAssistanceIndication` |
+| 9.9.4.26 | Extended protocol configuration options | `nas_common::PcoToNetwork` |
 | 9.9.4.27 | Header compression configuration status | - |
 | 9.9.4.28 | Serving PLMN rate control | - |
-| 9.9.4.29 | Extended APN aggregate maximum bit rate | - |
+| 9.9.4.29 | Extended APN aggregate maximum bit rate | `nas_eps_ie::ExtendedApnAmbr` |
 | 9.9.4.2A | Connectivity type | - |
-| 9.9.4.3 | EPS quality of service | - |
+| 9.9.4.3 | EPS quality of service | `nas_eps_ie::EpsQos` |
 | 9.9.4.30 | Extended quality of service | - |
 | 9.9.4.31 | Extended quality of service 2 | - |
-| 9.9.4.4 | ESM cause | - |
-| 9.9.4.5 | ESM information transfer flag | - |
-| 9.9.4.6 | Linked EPS bearer identity | - |
-| 9.9.4.7 | LLC service access point identifier | - |
-| 9.9.4.7A | Notification indicator | - |
-| 9.9.4.8 | Packet flow Identifier | - |
-| 9.9.4.9 | PDN address | - |
+| 9.9.4.4 | ESM cause | `nas_eps_ie::EsmCause` |
+| 9.9.4.5 | ESM information transfer flag | `nas_eps_ie::EsmInformationTransferFlag` |
+| 9.9.4.6 | Linked EPS bearer identity | `nas_eps_ie::LinkedEpsBearerIdentity` |
+| 9.9.4.7 | LLC service access point identifier | `nas_eps_ie::LlcSapi` |
+| 9.9.4.7A | Notification indicator | `nas_eps_ie::NotificationIndicator` |
+| 9.9.4.8 | Packet flow Identifier | `nas_eps_ie::PacketFlowIdentifier` |
+| 9.9.4.9 | PDN address | `nas_eps_ie::PdnAddress` |
