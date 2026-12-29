@@ -21,6 +21,7 @@ nas-common.workspace = true
 nas-5gs.workspace = true
 nas-eps.workspace = true
 nas-5gs-ie.workspace = true
+nas-eps-ie.workspace = true
 sec-nas = { workspace = true, optional = true }
 
 [dev-dependencies]

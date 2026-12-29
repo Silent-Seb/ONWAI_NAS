@@ -47,7 +47,7 @@ pub struct STmsi {
 pub enum Suci {
     Imsi {
         plmn: PlmnId,
-        /// One to four digits.
+        /// One to four digits; empty if only filler was received.
         routing_indicator: String,
         /// 0 null scheme, 1 ECIES profile A, 2 ECIES profile B.
         protection_scheme: u8,
@@ -218,7 +218,8 @@ impl IeValue for FivegsMobileIdentity {
                 home_network_public_key_id,
                 scheme_output,
             }) => {
-                if *protection_scheme > 0x0F || !(1..=4).contains(&routing_indicator.len()) {
+                // an indicator of filler digits only is not allowed to be sent but is received; it is written back as received
+                if *protection_scheme > 0x0F || routing_indicator.len() > 4 {
                     return Err(BAD);
                 }
                 w.u8(0x01);

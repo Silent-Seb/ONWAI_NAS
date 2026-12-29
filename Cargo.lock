@@ -335,6 +335,7 @@ dependencies = [
  "nas-5gs-ie",
  "nas-common",
  "nas-eps",
+ "nas-eps-ie",
  "nas-wire",
  "proptest",
  "sec-ciphers",

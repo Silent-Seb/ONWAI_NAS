@@ -10,6 +10,7 @@
 
 The property tests (`tests/properties.rs` of `onwai-nas`, `nas-atsss`, `nas-policy`, `nas-containers`) feed arbitrary and damaged
 octets to the decoders: nothing may panic, and what decodes must be written so that it decodes again.
+`onwai-nas/tests/ie_properties.rs` does the same for each typed element codec on its own.
 
 The fuzz seeds can be made from the message samples: `cargo run -p onwai-nas --example dump_samples` prints one encoding of every
 message.

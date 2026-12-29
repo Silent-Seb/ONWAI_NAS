@@ -15,6 +15,7 @@ pub use nas_5gs;
 pub use nas_5gs_ie;
 pub use nas_common;
 pub use nas_eps;
+pub use nas_eps_ie;
 pub use nas_wire::IeValue;
 pub use nas_wire::message::{Direction, Finding};
 pub use nested::{Nested, nested};
