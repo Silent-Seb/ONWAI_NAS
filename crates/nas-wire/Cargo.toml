@@ -1,0 +1,18 @@
+[package]
+name = "nas-wire"
+description = "NAS (TS 24.007) wire layer: octet reader/writer and the information element formats"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

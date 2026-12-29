@@ -1,0 +1,19 @@
+/target
+**/*.rs.bk
+.idea/
+.vscode/
+*.swp
+*.pcap
+*.pcapng
+/.xtask-tmp/
+# the 3GPP specifications are NOT vendored; the model extracted from them is (specs/model, see codegen/spec-source.toml)
+/specs/*
+!/specs/model/
+/specs-text/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/Cargo.lock
+# private raw captures stay local
+/captures/
+__pycache__/
