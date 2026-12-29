@@ -14,7 +14,7 @@ categories = ["network-programming", "parser-implementations", "encoding"]
 publish = false
 
 [workspace.dependencies]
-# internal crates are listed here when the first crate depends on them
+nas-wire = { path = "crates/nas-wire" }
 # external crates are added as each step starts using them
 proptest = { version = "1", default-features = false, features = ["std"] }
 

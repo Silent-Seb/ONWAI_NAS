@@ -42,8 +42,8 @@ ONWAI_NAS/
   specs/model/         structure tables extracted from the specifications (committed JSON)
   codegen/             spec-source.toml: versions and hashes of the documents and the model
   crates/
-    nas-wire/          Reader/Writer and IE formats                                                (skeleton)
-    nas-common/        types shared by 4G and 5G (TS 24.008, 23.003)                               (planned)
+    nas-wire/          Reader/Writer and IE formats
+    nas-common/        types shared by 4G and 5G (TS 24.008, 23.003)
     nas-5gs-ie/        5GS information elements                                                    (planned)
     nas-5gs/           GENERATED 5GMM/5GSM messages; receive and checks                            (planned)
     nas-eps-ie/        EPS information elements                                                    (planned)
@@ -92,7 +92,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 
 - [x] **0. Bootstrap**: specifications downloaded ([`docs/specs.md`](docs/specs.md)), workspace, CI, licence, this README, `CLAUDE.md`.
 - [x] **1. Model extraction**: 126 messages of TS 24.501 and 24.301 in `specs/model/*.json` with invariant tests ([`docs/spec-model.md`](docs/spec-model.md)).
-- [ ] **2. `nas-wire` and `nas-common`**.
+- [x] **2. `nas-wire` and `nas-common`**: IE formats and unknown-IEI rules of TS 24.007, message headers; PLMN, GPRS timers, APN/DNN, protocol configuration options, traffic flow template.
 - [ ] **3. Generator and message skeletons** with raw IE contents: every message of both generations round-trips.
 - [ ] **4. 5GMM IEs A**: identities, registration, security, capabilities.
 - [ ] **5. 5GMM IEs B**: slicing, areas, containers, the rest.

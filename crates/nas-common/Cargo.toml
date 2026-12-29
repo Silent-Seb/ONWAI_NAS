@@ -1,0 +1,21 @@
+[package]
+name = "nas-common"
+description = "Information elements shared by EPS and 5GS NAS (TS 24.008, TS 23.003)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+nas-wire.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
