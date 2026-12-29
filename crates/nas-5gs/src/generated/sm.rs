@@ -388,7 +388,7 @@ pub struct PduSessionEstablishmentAccept {
     /// PDU address (clause 9.11.4.10), optional, IEI 29.
     pub pdu_address: Option<Octets>,
     /// RQ timer value (clause 9.11.2.3), optional, IEI 56.
-    pub rq_timer_value: Option<Octets>,
+    pub rq_timer_value: Option<nas_common::GprsTimer>,
     /// S-NSSAI (clause 9.11.2.8), optional, IEI 22.
     pub s_nssai: Option<Octets>,
     /// Always-on PDU session indication (clause 9.11.4.3), optional, IEI 8-.
@@ -849,7 +849,7 @@ pub struct PduSessionEstablishmentReject {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
     pub fivegsm_cause: Octets,
     /// Back-off timer value (clause 9.11.2.5), optional, IEI 37.
-    pub back_off_timer_value: Option<Octets>,
+    pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Allowed SSC mode (clause 9.11.4.5), optional, IEI F-.
     pub allowed_ssc_mode: Option<Octets>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
@@ -1602,7 +1602,7 @@ pub struct PduSessionModificationReject {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
     pub fivegsm_cause: Octets,
     /// Back-off timer value (clause 9.11.2.5), optional, IEI 37.
-    pub back_off_timer_value: Option<Octets>,
+    pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// 5GSM congestion re-attempt indicator (clause 9.11.4.21), optional, IEI 61.
     pub fivegsm_congestion_re_attempt_indicator: Option<Octets>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
@@ -1730,7 +1730,7 @@ pub struct PduSessionModificationCommand {
     /// Session AMBR (clause 9.11.4.14), optional, IEI 2A.
     pub session_ambr: Option<Octets>,
     /// RQ timer value (clause 9.11.2.3), optional, IEI 56.
-    pub rq_timer_value: Option<Octets>,
+    pub rq_timer_value: Option<nas_common::GprsTimer>,
     /// Always-on PDU session indication (clause 9.11.4.3), optional, IEI 8-.
     pub always_on_pdu_session_indication: Option<Octets>,
     /// Authorized QoS rules (clause 9.11.4.13), optional, IEI 7A.
@@ -2400,7 +2400,7 @@ pub struct PduSessionReleaseCommand {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
     pub fivegsm_cause: Octets,
     /// Back-off timer value (clause 9.11.2.5), optional, IEI 37.
-    pub back_off_timer_value: Option<Octets>,
+    pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// 5GSM congestion re-attempt indicator (clause 9.11.4.21), optional, IEI 61.

@@ -44,7 +44,7 @@ ONWAI_NAS/
   crates/
     nas-wire/          Reader/Writer and IE formats
     nas-common/        types shared by 4G and 5G (TS 24.008, 23.003)
-    nas-5gs-ie/        5GS information elements                                                    (planned)
+    nas-5gs-ie/        5GS information elements
     nas-5gs/           GENERATED 5GMM/5GSM messages; decode and encode
     nas-eps-ie/        EPS information elements                                                    (planned)
     nas-eps/           GENERATED EMM/ESM messages; decode and encode
@@ -94,7 +94,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **1. Model extraction**: 126 messages of TS 24.501 and 24.301 in `specs/model/*.json` with invariant tests ([`docs/spec-model.md`](docs/spec-model.md)).
 - [x] **2. `nas-wire` and `nas-common`**: IE formats and unknown-IEI rules of TS 24.007, message headers; PLMN, GPRS timers, APN/DNN, protocol configuration options, traffic flow template.
 - [x] **3. Generator and message skeletons**: `cargo xtask gen | check` writes `nas-5gs` (61 messages) and `nas-eps` (61 messages) from the model; IE contents are still raw octets; every message round-trips fully populated.
-- [ ] **4. 5GMM IEs A**: identities, registration, security, capabilities.
+- [x] **4. 5GMM IEs A**: 5GS mobile identity, identity, registration and de-registration types, service and payload container types, 5GMM cause, ngKSI, security algorithms, authentication parameters, 5GMM and UE security capabilities, network feature support, PDU session bitmaps, GPRS timers (`nas-5gs-ie`).
 - [ ] **5. 5GMM IEs B**: slicing, areas, containers, the rest.
 - [ ] **6. 5GSM IEs**: QoS rules and flow descriptions, session AMBR, addresses, containers.
 - [ ] **7. `nas-5gs` receive rules and checks**.

@@ -1,6 +1,43 @@
 //! Which information element has a typed codec. Everything else is carried as `Octets`.
 
 /// The Rust type of the IE of `clause` in `spec`; `downlink` tells the direction of the message that carries it.
-pub fn rust_type(_spec: &str, _clause: &str, _downlink: bool) -> &'static str {
-    "Octets"
+pub fn rust_type(spec: &str, clause: &str, _downlink: bool) -> &'static str {
+    match (spec, clause) {
+        ("24501", "9.11.2.3") => "nas_common::GprsTimer",
+        ("24501", "9.11.2.4") => "nas_common::GprsTimer2",
+        ("24501", "9.11.2.5") => "nas_common::GprsTimer3",
+        ("24501", "9.11.3.1") => "nas_5gs_ie::FivegmmCapability",
+        ("24501", "9.11.3.2") => "nas_5gs_ie::FivegmmCause",
+        ("24501", "9.11.3.2A") => "nas_5gs_ie::FivegsDrxParameters",
+        ("24501", "9.11.3.3") => "nas_5gs_ie::FivegsIdentityType",
+        ("24501", "9.11.3.4") => "nas_5gs_ie::FivegsMobileIdentity",
+        ("24501", "9.11.3.5") => "nas_5gs_ie::FivegsNetworkFeatureSupport",
+        ("24501", "9.11.3.6") => "nas_5gs_ie::FivegsRegistrationResult",
+        ("24501", "9.11.3.7") => "nas_5gs_ie::FivegsRegistrationType",
+        ("24501", "9.11.3.9A") => "nas_5gs_ie::FivegsUpdateType",
+        ("24501", "9.11.3.10") => "nas_5gs_ie::Abba",
+        ("24501", "9.11.3.12") => "nas_5gs_ie::AdditionalSecurityInformation",
+        ("24501", "9.11.3.13") => "nas_5gs_ie::PsiBitmap",
+        ("24501", "9.11.3.14") => "nas_5gs_ie::AuthenticationFailureParameter",
+        ("24501", "9.11.3.15") => "nas_5gs_ie::AuthenticationParameterAutn",
+        ("24501", "9.11.3.16") => "nas_5gs_ie::AuthenticationParameterRand",
+        ("24501", "9.11.3.17") => "nas_5gs_ie::AuthenticationResponseParameter",
+        ("24501", "9.11.3.20") => "nas_5gs_ie::DeregistrationType",
+        ("24501", "9.11.3.28") => "nas_5gs_ie::ImeisvRequest",
+        ("24501", "9.11.3.31") => "nas_5gs_ie::MicoIndication",
+        ("24501", "9.11.3.32") => "nas_5gs_ie::NasKeySetIdentifier",
+        ("24501", "9.11.3.34") => "nas_5gs_ie::NasSecurityAlgorithms",
+        ("24501", "9.11.3.40") => "nas_5gs_ie::PayloadContainerType",
+        ("24501", "9.11.3.41") => "nas_5gs_ie::PduSessionIdentity2",
+        ("24501", "9.11.3.42") => "nas_5gs_ie::PsiBitmap",
+        ("24501", "9.11.3.44") => "nas_5gs_ie::PsiBitmap",
+        ("24501", "9.11.3.47") => "nas_5gs_ie::RequestType",
+        ("24501", "9.11.3.48A") => "nas_5gs_ie::S1UeSecurityCapability",
+        ("24501", "9.11.3.50") => "nas_5gs_ie::ServiceType",
+        ("24501", "9.11.3.54") => "nas_5gs_ie::UeSecurityCapability",
+        ("24501", "9.11.3.55") => "nas_5gs_ie::UesUsageSetting",
+        ("24501", "9.11.3.56") => "nas_5gs_ie::UeStatus",
+        ("24501", "9.11.3.57") => "nas_5gs_ie::PsiBitmap",
+        _ => "Octets",
+    }
 }

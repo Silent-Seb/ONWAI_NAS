@@ -10,12 +10,15 @@
 #![forbid(unsafe_code)]
 
 pub mod apn;
+mod bits;
+mod macros;
 pub mod pco;
 pub mod plmn;
 pub mod tft;
 pub mod timer;
 
 pub use apn::Apn;
+pub use bits::{Bit, bit_is_set, set_bit};
 pub use pco::{Pco, PcoToNetwork, PcoToUe};
 pub use plmn::PlmnId;
 pub use tft::Tft;

@@ -45,19 +45,24 @@ fn every_message_round_trips_fully_populated() {
 #[test]
 fn a_registration_request_written_from_the_tables() {
     // EPD, plain, message type, ngKSI 7 | registration type 1 (initial, FOR set = 9), 5GS mobile identity (SUCI, LV-E),
-    // UE security capability (IEI 2E)
+    // UE security capability (IEI 2E). SUCI: IMSI, PLMN 001-01, routing indicator 123, null scheme, MSIN 012345
     let bytes = [
-        0x7E, 0x00, 0x41, 0x79, 0x00, 0x04, 0x01, 0x02, 0xF8, 0x39, 0x2E, 0x02, 0x80, 0x20,
+        0x7E, 0x00, 0x41, 0x79, 0x00, 0x0B, 0x01, 0x00, 0xF1, 0x10, 0x21, 0xF3, 0x00, 0x00, 0x10,
+        0x32, 0x54, 0x2E, 0x02, 0x80, 0x20,
     ];
     let decoded = decode(&bytes, Direction::Uplink).unwrap();
     assert_eq!(decoded.message.header, Header::Mm);
     let Body::RegistrationRequest(r) = &decoded.message.body else {
         panic!("{:?}", decoded.message.body)
     };
-    assert_eq!(r.fivegs_registration_type.0, [9]);
-    assert_eq!(r.ngksi.0, [7]);
-    assert_eq!(r.fivegs_mobile_identity.0, [0x01, 0x02, 0xF8, 0x39]);
-    assert_eq!(r.ue_security_capability.as_ref().unwrap().0, [0x80, 0x20]);
+    assert_eq!(r.fivegs_registration_type.value, 1);
+    assert!(r.fivegs_registration_type.follow_on_request);
+    assert_eq!(r.ngksi.ksi, 7);
+    assert!(matches!(
+        r.fivegs_mobile_identity,
+        nas_5gs_ie::FivegsMobileIdentity::Suci(_)
+    ));
+    assert!(r.ue_security_capability.as_ref().unwrap().supports_ea(0));
     assert_eq!(decoded.message.encode().unwrap(), bytes);
 }
 
