@@ -51,7 +51,9 @@ pub use session::{
     IntegrityMaximumDataRate, MappedEpsBearerContext, MappedEpsBearerContexts,
     MaximumPacketFilters, PduAddress, PduSessionType, ReAttemptIndicator, SscMode,
 };
-pub use slicing::{Nssai, RejectedNssai, RejectedSNssai, SNssai};
+pub use slicing::{
+    AlternativeNssai, HplmnSNssai, MappedNssai, Nssai, RejectedNssai, RejectedSNssai, SNssai,
+};
 pub use transport::{
     ControlPlaneServiceType, MaPduSessionInformation, NbN1DrxParameters, PayloadContainer,
     PayloadEntry, PriorityIndicator, RadioCapabilityIdDeletion, ReactivationResultErrorCause,

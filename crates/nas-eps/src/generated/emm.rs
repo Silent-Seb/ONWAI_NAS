@@ -1054,7 +1054,7 @@ pub struct AttachRequest {
     /// UE status (clause 9.9.3.54), optional, IEI 6D.
     pub ue_status: Option<Octets>,
     /// Additional information requested (clause 9.9.3.55), optional, IEI 17.
-    pub additional_information_requested: Option<Octets>,
+    pub additional_information_requested: Option<nas_common::small::AdditionalInformationRequested>,
     /// N1 UE network capability (clause 9.9.3.57), optional, IEI 32.
     pub n1_ue_network_capability: Option<Octets>,
     /// UE radio capability ID availability (clause 9.9.3.58), optional, IEI 34.
@@ -1898,7 +1898,7 @@ pub struct CsServiceNotification {
     /// SS Code (clause 9.9.3.39), optional, IEI 61.
     pub ss_code: Option<Octets>,
     /// LCS indicator (clause 9.9.3.40), optional, IEI 62.
-    pub lcs_indicator: Option<Octets>,
+    pub lcs_indicator: Option<nas_common::small::LcsIndicator>,
     /// LCS client identity (clause 9.9.3.41), optional, IEI 63.
     pub lcs_client_identity: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -2649,7 +2649,7 @@ pub struct ExtendedServiceRequest {
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
     pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
-    pub paging_restriction: Option<Octets>,
+    pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -4821,7 +4821,7 @@ pub struct TrackingAreaUpdateRequest {
     /// UE status (clause 9.9.3.54), optional, IEI 6D.
     pub ue_status: Option<Octets>,
     /// Additional information requested (clause 9.9.3.55), optional, IEI 17.
-    pub additional_information_requested: Option<Octets>,
+    pub additional_information_requested: Option<nas_common::small::AdditionalInformationRequested>,
     /// N1 UE network capability (clause 9.9.3.57), optional, IEI 32.
     pub n1_ue_network_capability: Option<Octets>,
     /// UE radio capability ID availability (clause 9.9.3.58), optional, IEI 34.
@@ -4835,7 +4835,7 @@ pub struct TrackingAreaUpdateRequest {
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
     pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
-    pub paging_restriction: Option<Octets>,
+    pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Unavailability information (clause 9.9.3.69), optional, IEI 30.
     pub unavailability_information: Option<Octets>,
     /// UE determined PLMN with disaster condition (clause 9.9.3.77), optional, IEI 26.
@@ -5549,7 +5549,7 @@ impl UplinkNasTransport {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DownlinkGenericNasTransport {
     /// Generic message container type (clause 9.9.3.42), mandatory.
-    pub generic_message_container_type: Octets,
+    pub generic_message_container_type: nas_common::small::GenericMessageContainerType,
     /// Generic message container (clause 9.9.3.43), mandatory.
     pub generic_message_container: Octets,
     /// Additional information (clause 9.9.2.0), optional, IEI 65.
@@ -5593,7 +5593,10 @@ impl DownlinkGenericNasTransport {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(generic_message_container_type: Octets, generic_message_container: Octets) -> Self {
+    pub fn new(
+        generic_message_container_type: nas_common::small::GenericMessageContainerType,
+        generic_message_container: Octets,
+    ) -> Self {
         Self {
             generic_message_container_type,
             generic_message_container,
@@ -5643,7 +5646,7 @@ impl DownlinkGenericNasTransport {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UplinkGenericNasTransport {
     /// Generic message container type (clause 9.9.3.42), mandatory.
-    pub generic_message_container_type: Octets,
+    pub generic_message_container_type: nas_common::small::GenericMessageContainerType,
     /// Generic message container (clause 9.9.3.43), mandatory.
     pub generic_message_container: Octets,
     /// Additional information (clause 9.9.2.0), optional, IEI 65.
@@ -5687,7 +5690,10 @@ impl UplinkGenericNasTransport {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(generic_message_container_type: Octets, generic_message_container: Octets) -> Self {
+    pub fn new(
+        generic_message_container_type: nas_common::small::GenericMessageContainerType,
+        generic_message_container: Octets,
+    ) -> Self {
         Self {
             generic_message_container_type,
             generic_message_container,
@@ -5751,7 +5757,7 @@ pub struct ControlPlaneServiceRequest {
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
     pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
-    pub paging_restriction: Option<Octets>,
+    pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

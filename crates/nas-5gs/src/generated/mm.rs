@@ -541,9 +541,9 @@ pub struct RegistrationRequest {
     /// UE radio capability ID (clause 9.11.3.68), optional, IEI 67.
     pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// Requested mapped NSSAI (clause 9.11.3.31B), optional, IEI 35.
-    pub requested_mapped_nssai: Option<Octets>,
+    pub requested_mapped_nssai: Option<nas_5gs_ie::MappedNssai>,
     /// Additional information requested (clause 9.11.3.12A), optional, IEI 48.
-    pub additional_information_requested: Option<Octets>,
+    pub additional_information_requested: Option<nas_common::small::AdditionalInformationRequested>,
     /// Requested WUS assistance information (clause 9.11.3.71), optional, IEI 1A.
     pub requested_wus_assistance_information: Option<Octets>,
     /// N5GC indication (clause 9.11.3.72), optional, IEI A-.
@@ -553,7 +553,7 @@ pub struct RegistrationRequest {
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
     pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
-    pub paging_restriction: Option<Octets>,
+    pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// NID (clause 9.11.3.79), optional, IEI 32.
@@ -1423,7 +1423,7 @@ pub struct RegistrationAccept {
     /// RAN timing synchronization (clause 9.11.3.95), optional, IEI 4B.
     pub ran_timing_synchronization: Option<Octets>,
     /// Alternative NSSAI (clause 9.11.3.97), optional, IEI 4C.
-    pub alternative_nssai: Option<Octets>,
+    pub alternative_nssai: Option<nas_5gs_ie::AlternativeNssai>,
     /// Discontinuous coverage maximum time offset (clause 9.11.2.5), optional, IEI 4F.
     pub discontinuous_coverage_maximum_time_offset: Option<nas_common::GprsTimer3>,
     /// S-NSSAI time validity information (clause 9.11.3.101), optional, IEI 5B.
@@ -2536,7 +2536,7 @@ pub struct RegistrationReject {
     /// TNAN information (clause 9.11.3.94), optional, IEI 4D.
     pub tnan_information: Option<Octets>,
     /// Extended 5GMM cause (clause 9.11.3.109), optional, IEI 62.
-    pub extended_fivegmm_cause: Option<Octets>,
+    pub extended_fivegmm_cause: Option<nas_common::small::Extended5gmmCause>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -3773,7 +3773,7 @@ pub struct ServiceRequest {
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
     pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
-    pub paging_restriction: Option<Octets>,
+    pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -4468,7 +4468,7 @@ pub struct ConfigurationUpdateCommand {
     /// Extended LADN information (clause 9.11.3.96), optional, IEI 78.
     pub extended_ladn_information: Option<Octets>,
     /// Alternative NSSAI (clause 9.11.3.97), optional, IEI 4C.
-    pub alternative_nssai: Option<Octets>,
+    pub alternative_nssai: Option<nas_5gs_ie::AlternativeNssai>,
     /// S-NSSAI location validity information (clause 9.11.3.100), optional, IEI 7B.
     pub s_nssai_location_validity_information: Option<Octets>,
     /// S-NSSAI time validity information (clause 9.11.3.101), optional, IEI 5B.
@@ -6015,7 +6015,7 @@ pub struct ControlPlaneServiceRequest {
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
     pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
-    pub paging_restriction: Option<Octets>,
+    pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

@@ -2,7 +2,7 @@
 
 use nas_wire::{Error, IeValue, Reader, Writer};
 
-use crate::code_ie;
+use crate::{bits_ie, code_ie};
 
 code_ie!(
     /// Access type (TS 24.501 clause 9.11.2.1A).
@@ -158,6 +158,73 @@ impl IeValue for UeRadioCapabilityId {
 
     fn sample(len: usize) -> Self {
         Self(vec![1; len.max(1) * 2])
+    }
+}
+
+code_ie!(
+    /// Generic message container type (TS 24.301 clause 9.9.3.42).
+    GenericMessageContainerType, "generic message container type", {
+        LPP = 1 => "LTE Positioning Protocol message container",
+        LOCATION_SERVICES = 2 => "location services message container",
+    }
+);
+
+code_ie!(
+    /// LCS indicator (TS 24.301 clause 9.9.3.40).
+    LcsIndicator, "LCS indicator", { MT_LR = 1 => "MT-LR" }
+);
+
+bits_ie!(
+    /// Additional information requested (TS 24.501 clause 9.11.3.12A, TS 24.301 clause 9.9.3.55).
+    AdditionalInformationRequested, {
+        CIPHER_KEY = (0, 1) => "ciphering keys for ciphered broadcast assistance data requested",
+    }
+);
+
+bits_ie!(
+    /// Extended 5GMM cause (TS 24.501 clause 9.11.3.109).
+    Extended5gmmCause, {
+        SATELLITE_NG_RAN_NOT_ALLOWED = (0, 1) => "satellite NG-RAN not allowed in PLMN",
+    }
+);
+
+/// Paging restriction (TS 24.501 clause 9.11.3.77, TS 24.301 clause 9.9.3.66): the type and, for two of the types, a bitmap of
+/// PDU sessions or bearer contexts.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct PagingRestriction(pub Vec<u8>);
+
+impl PagingRestriction {
+    /// 1 all paging, 2 all except voice, 3 all except the listed sessions, 4 all except voice and the listed sessions.
+    pub fn kind(&self) -> u8 {
+        self.0.first().map_or(0, |v| v & 0x0F)
+    }
+
+    /// The bit of identity `n` (0 to 15) in the bitmap.
+    pub fn identity(&self, n: u8) -> bool {
+        self.0
+            .get(1 + usize::from(n / 8))
+            .is_some_and(|v| v >> (n % 8) & 1 != 0)
+    }
+}
+
+impl IeValue for PagingRestriction {
+    fn decode(value: &[u8]) -> Result<Self, Error> {
+        if value.is_empty() {
+            return Err(Error::Length {
+                what: "paging restriction",
+                length: 0,
+            });
+        }
+        Ok(Self(value.to_vec()))
+    }
+
+    fn encode(&self, w: &mut Writer) -> Result<(), Error> {
+        w.bytes(&self.0);
+        Ok(())
+    }
+
+    fn sample(len: usize) -> Self {
+        Self(vec![1; len.max(1)])
     }
 }
 

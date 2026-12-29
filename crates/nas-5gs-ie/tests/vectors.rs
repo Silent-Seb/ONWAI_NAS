@@ -415,3 +415,22 @@ fn upsi_list_and_vps_ursp_configuration() {
     assert_eq!(v.tuples[0].upscs, [7]);
     assert_eq!(v.to_value().unwrap(), octets);
 }
+
+#[test]
+fn mapped_and_alternative_nssai() {
+    use nas_5gs_ie::{AlternativeNssai, MappedNssai};
+    use nas_wire::IeValue;
+    // figures 9.11.3.31B.2 and 9.11.3.97.2
+    let octets = [0x01, 0x01, 0x04, 0x02, 0xAA, 0xBB, 0xCC];
+    let v = MappedNssai::decode(&octets).unwrap();
+    assert_eq!(v.0[1].sd, Some([0xAA, 0xBB, 0xCC]));
+    assert_eq!(v.to_value().unwrap(), octets);
+    let octets = [0x01, 0x01, 0x01, 0x02];
+    assert_eq!(
+        AlternativeNssai::decode(&octets)
+            .unwrap()
+            .to_value()
+            .unwrap(),
+        octets
+    );
+}

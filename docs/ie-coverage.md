@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 104 of 171 typed
+## TS 24.501: 109 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -30,12 +30,12 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.106 | Payload container information | - |
 | 9.11.3.107 | AUN3 device security key | - |
 | 9.11.3.108 | On-demand NSSAI | - |
-| 9.11.3.109 | Extended 5GMM cause | - |
+| 9.11.3.109 | Extended 5GMM cause | `nas_common::small::Extended5gmmCause` |
 | 9.11.3.110 | Access technology utilization control | - |
 | 9.11.3.111 | LP-WUSPS assistance information | - |
 | 9.11.3.112 | LP-WUS status | - |
 | 9.11.3.12 | Additional 5G security information | `nas_5gs_ie::AdditionalSecurityInformation` |
-| 9.11.3.12A | Additional information requested | - |
+| 9.11.3.12A | Additional information requested | `nas_common::small::AdditionalInformationRequested` |
 | 9.11.3.13 | Allowed PDU session status | `nas_5gs_ie::PsiBitmap` |
 | 9.11.3.14 | Authentication failure parameter | `nas_5gs_ie::AuthenticationFailureParameter` |
 | 9.11.3.15 | Authentication parameter AUTN | `nas_5gs_ie::AuthenticationParameterAutn` |
@@ -62,7 +62,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.30 | LADN information | `nas_5gs_ie::LadnInformation` |
 | 9.11.3.31 | MICO indication | `nas_5gs_ie::MicoIndication` |
 | 9.11.3.31A | MA PDU session information | `nas_5gs_ie::MaPduSessionInformation` |
-| 9.11.3.31B | Mapped NSSAI | - |
+| 9.11.3.31B | Mapped NSSAI | `nas_5gs_ie::MappedNssai` |
 | 9.11.3.31C | Mobile station classmark 2 | - |
 | 9.11.3.32 | NAS key set identifier | `nas_5gs_ie::NasKeySetIdentifier` |
 | 9.11.3.33 | NAS message container | - |
@@ -109,7 +109,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.74 | Additional configuration indication | - |
 | 9.11.3.75 | Extended rejected NSSAI | - |
 | 9.11.3.76 | UE request type | `nas_common::small::UeRequestType` |
-| 9.11.3.77 | Paging restriction | - |
+| 9.11.3.77 | Paging restriction | `nas_common::small::PagingRestriction` |
 | 9.11.3.79 | NID | - |
 | 9.11.3.8 | 5GS tracking area identity | `nas_common::tai::Tai5gs` |
 | 9.11.3.80 | PEIPS assistance information | - |
@@ -130,7 +130,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.94 | TNAN information | - |
 | 9.11.3.95 | RAN timing synchronization | - |
 | 9.11.3.96 | Extended LADN information | - |
-| 9.11.3.97 | Alternative NSSAI | - |
+| 9.11.3.97 | Alternative NSSAI | `nas_5gs_ie::AlternativeNssai` |
 | 9.11.3.98 | Type 6 IE container | - |
 | 9.11.3.99 | Non-3GPP access path switching indication | - |
 | 9.11.3.9A | 5GS update type | `nas_5gs_ie::FivegsUpdateType` |
@@ -180,7 +180,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | D.6.7 | UE policy network classmark | `nas_5gs_ie::UePolicyNetworkClassmark` |
 | D.6.8 | VPS URSP configuration | `nas_5gs_ie::VpsUrspConfiguration` |
 
-## TS 24.301: 73 of 131 typed
+## TS 24.301: 77 of 131 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -237,9 +237,9 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.39 | SS Code | - |
 | 9.9.3.3A | Access technology utilization control | - |
 | 9.9.3.4 | Authentication response parameter | `nas_eps_ie::AuthenticationResponseParameter` |
-| 9.9.3.40 | LCS indicator | - |
+| 9.9.3.40 | LCS indicator | `nas_common::small::LcsIndicator` |
 | 9.9.3.41 | LCS client identity | - |
-| 9.9.3.42 | Generic message container type | - |
+| 9.9.3.42 | Generic message container type | `nas_common::small::GenericMessageContainerType` |
 | 9.9.3.43 | Generic message container | - |
 | 9.9.3.44 | Voice domain preference and UE's usage setting | `nas_eps_ie::VoiceDomainPreference` |
 | 9.9.3.45 | GUTI type | `nas_eps_ie::GutiType` |
@@ -255,7 +255,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.52 | Network policy | - |
 | 9.9.3.53 | UE additional security capability | - |
 | 9.9.3.54 | UE status | - |
-| 9.9.3.55 | Additional information requested | - |
+| 9.9.3.55 | Additional information requested | `nas_common::small::AdditionalInformationRequested` |
 | 9.9.3.56 | Ciphering key data | - |
 | 9.9.3.57 | N1 UE network capability | - |
 | 9.9.3.58 | UE radio capability ID availability | `nas_eps_ie::RadioCapabilityIdAvailability` |
@@ -267,7 +267,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.63 | NB-S1 DRX parameter | `nas_common::small::NbS1DrxParameter` |
 | 9.9.3.64 | IMSI offset | `nas_common::small::ImsiOffset` |
 | 9.9.3.65 | UE request type | `nas_common::small::UeRequestType` |
-| 9.9.3.66 | Paging restriction | - |
+| 9.9.3.66 | Paging restriction | `nas_common::small::PagingRestriction` |
 | 9.9.3.67 | EPS additional request result | - |
 | 9.9.3.69 | Unavailability information | - |
 | 9.9.3.7 | Detach type | `nas_eps_ie::DetachType` |

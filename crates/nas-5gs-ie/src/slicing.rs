@@ -161,3 +161,82 @@ impl IeValue for RejectedNssai {
         }])
     }
 }
+
+/// One S-NSSAI of the HPLMN.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct HplmnSNssai {
+    pub sst: u8,
+    pub sd: Option<[u8; 3]>,
+}
+
+/// Mapped NSSAI (TS 24.501 clause 9.11.3.31B).
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct MappedNssai(pub Vec<HplmnSNssai>);
+
+impl nas_wire::IeValue for MappedNssai {
+    fn decode(value: &[u8]) -> Result<Self, nas_wire::Error> {
+        let bad = nas_wire::Error::Invalid {
+            what: "mapped NSSAI",
+        };
+        let mut r = nas_wire::Reader::new(value);
+        let mut list = Vec::new();
+        while !r.is_empty() {
+            list.push(match *r.lv()? {
+                [sst] => HplmnSNssai { sst, sd: None },
+                [sst, a, b, c] => HplmnSNssai {
+                    sst,
+                    sd: Some([a, b, c]),
+                },
+                _ => return Err(bad),
+            });
+        }
+        if list.is_empty() {
+            return Err(bad);
+        }
+        Ok(Self(list))
+    }
+
+    fn encode(&self, w: &mut nas_wire::Writer) -> Result<(), nas_wire::Error> {
+        for s in &self.0 {
+            w.lv(|w| {
+                w.u8(s.sst);
+                if let Some(sd) = s.sd {
+                    w.bytes(&sd);
+                }
+                Ok(())
+            })?;
+        }
+        Ok(())
+    }
+
+    fn sample(len: usize) -> Self {
+        Self(vec![HplmnSNssai { sst: 1, sd: None }; (len / 2).max(1)])
+    }
+}
+
+/// Alternative NSSAI (TS 24.501 clause 9.11.3.97): (S-NSSAI to be replaced, alternative S-NSSAI).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+pub struct AlternativeNssai(pub Vec<(SNssai, SNssai)>);
+
+impl nas_wire::IeValue for AlternativeNssai {
+    fn decode(value: &[u8]) -> Result<Self, nas_wire::Error> {
+        let mut r = nas_wire::Reader::new(value);
+        let mut list = Vec::new();
+        while !r.is_empty() {
+            list.push((SNssai::decode(r.lv()?)?, SNssai::decode(r.lv()?)?));
+        }
+        Ok(Self(list))
+    }
+
+    fn encode(&self, w: &mut nas_wire::Writer) -> Result<(), nas_wire::Error> {
+        for (from, to) in &self.0 {
+            w.lv(|w| from.encode(w))?;
+            w.lv(|w| to.encode(w))?;
+        }
+        Ok(())
+    }
+
+    fn sample(_: usize) -> Self {
+        Self::default()
+    }
+}
