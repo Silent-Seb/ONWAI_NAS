@@ -50,6 +50,10 @@ impl IeValue for Apn {
         }
         Ok(())
     }
+
+    fn sample(len: usize) -> Self {
+        Self(vec![vec![b'a'; len.saturating_sub(1).clamp(1, 63)]])
+    }
 }
 
 /// The dotted form; octets outside printable ASCII are shown escaped.

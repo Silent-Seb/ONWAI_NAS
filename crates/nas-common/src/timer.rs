@@ -44,6 +44,10 @@ macro_rules! timer {
                 w.u8(self.0);
                 Ok(())
             }
+
+            fn sample(_: usize) -> Self {
+                Self(1)
+            }
         }
     };
 }

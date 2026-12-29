@@ -365,4 +365,12 @@ impl IeValue for Tft {
         }
         Ok(())
     }
+
+    fn sample(_: usize) -> Self {
+        Self {
+            operation: Operation::DeleteExisting,
+            filters: FilterList::Filters(Vec::new()),
+            parameters: None,
+        }
+    }
 }

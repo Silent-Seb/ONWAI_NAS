@@ -5,6 +5,7 @@
 //! * [`ie`]: [`ie::RawIe`] in the formats of clause 11.2.1.1.4, [`ie::Family`] (unknown IEI rules, clause 11.2.4) and
 //!   [`ie::IeValue`], the trait every information element codec implements.
 //! * [`header`]: the headers of 5GMM, 5GSM, EMM, ESM and UE policy delivery messages.
+//! * [`message`]: the engine behind the generated messages: imperative and non-imperative part, findings and rejections.
 //! * [`bcd`]: the digit coding shared by identities and PLMN.
 #![forbid(unsafe_code)]
 
@@ -12,6 +13,7 @@ pub mod bcd;
 mod error;
 pub mod header;
 pub mod ie;
+pub mod message;
 mod reader;
 mod writer;
 

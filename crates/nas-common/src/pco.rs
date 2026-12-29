@@ -101,4 +101,10 @@ impl<const TO_UE: bool> IeValue for Pco<TO_UE> {
         }
         Ok(())
     }
+
+    fn sample(_: usize) -> Self {
+        let mut pco = Self::default();
+        pco.push(0x000D, Vec::new());
+        pco
+    }
 }

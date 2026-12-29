@@ -107,6 +107,9 @@ pub trait IeValue: Sized {
 
     fn encode(&self, w: &mut Writer) -> Result<(), Error>;
 
+    /// A valid value of about `len` octets, for tests and tools that need a populated message.
+    fn sample(len: usize) -> Self;
+
     /// The encoded value on its own.
     fn to_value(&self) -> Result<Vec<u8>, Error> {
         let mut w = Writer::new();
@@ -127,5 +130,9 @@ impl IeValue for Octets {
     fn encode(&self, w: &mut Writer) -> Result<(), Error> {
         w.bytes(&self.0);
         Ok(())
+    }
+
+    fn sample(len: usize) -> Self {
+        Self(vec![1; len])
     }
 }

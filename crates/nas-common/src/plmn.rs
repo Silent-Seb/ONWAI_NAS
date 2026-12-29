@@ -90,6 +90,14 @@ impl IeValue for PlmnId {
         self.write(w);
         Ok(())
     }
+
+    fn sample(_: usize) -> Self {
+        Self {
+            mcc: [0, 0, 1],
+            mnc: [0, 1, 0],
+            mnc_len: 2,
+        }
+    }
 }
 
 /// `MCC-MNC`, for example `001-01`.
