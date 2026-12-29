@@ -1,0 +1,31 @@
+[package]
+name = "onwai-nas"
+description = "Decoding, receive checks and protection of 4G and 5G NAS messages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[features]
+# NAS integrity protection and ciphering with sec-nas of ONWAI_security
+security = ["dep:sec-nas"]
+
+[dependencies]
+nas-wire.workspace = true
+nas-common.workspace = true
+nas-5gs.workspace = true
+nas-eps.workspace = true
+nas-5gs-ie.workspace = true
+sec-nas = { workspace = true, optional = true }
+
+[dev-dependencies]
+sec-core = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a57bfa83793f5d13f9a9f218222c9583dc2fa9e" }
+sec-ciphers = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a57bfa83793f5d13f9a9f218222c9583dc2fa9e" }
+
+[lints]
+workspace = true
