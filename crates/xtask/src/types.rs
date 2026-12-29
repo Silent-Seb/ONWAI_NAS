@@ -1,7 +1,7 @@
 //! Which information element has a typed codec. Everything else is carried as `Octets`.
 
 /// The Rust type of the IE of `clause` in `spec`; `downlink` tells the direction of the message that carries it.
-pub fn rust_type(spec: &str, clause: &str, _downlink: bool) -> &'static str {
+pub fn rust_type(spec: &str, clause: &str, downlink: bool) -> &'static str {
     match (spec, clause) {
         ("24501", "9.11.2.3") => "nas_common::GprsTimer",
         ("24501", "9.11.2.4") => "nas_common::GprsTimer2",
@@ -73,6 +73,27 @@ pub fn rust_type(spec: &str, clause: &str, _downlink: bool) -> &'static str {
         ("24501", "9.11.3.84") => "nas_5gs_ie::RegistrationWaitRange",
         ("24501", "9.11.3.91") => "nas_5gs_ie::PriorityIndicator",
         ("24501", "9.11.3.92") => "nas_5gs_ie::SnpnList",
+        ("24501", "9.11.4.1") => "nas_5gs_ie::FivegsmCapability",
+        ("24501", "9.11.4.2") => "nas_5gs_ie::FivegsmCause",
+        ("24501", "9.11.4.3") => "nas_5gs_ie::AlwaysOnIndication",
+        ("24501", "9.11.4.4") => "nas_5gs_ie::AlwaysOnRequested",
+        ("24501", "9.11.4.5") => "nas_5gs_ie::AllowedSscMode",
+        ("24501", "9.11.4.7") => "nas_5gs_ie::IntegrityMaximumDataRate",
+        ("24501", "9.11.4.8") => "nas_5gs_ie::MappedEpsBearerContexts",
+        ("24501", "9.11.4.9") => "nas_5gs_ie::MaximumPacketFilters",
+        ("24501", "9.11.4.10") => "nas_5gs_ie::PduAddress",
+        ("24501", "9.11.4.11") => "nas_5gs_ie::PduSessionType",
+        ("24501", "9.11.4.12") => "nas_5gs_ie::QosFlowDescriptions",
+        ("24501", "9.11.4.13") => "nas_5gs_ie::QosRules",
+        ("24501", "9.11.4.14") => "nas_5gs_ie::SessionAmbr",
+        ("24501", "9.11.4.15") => "nas_5gs_ie::DnRequestContainer",
+        ("24501", "9.11.4.16") => "nas_5gs_ie::SscMode",
+        ("24501", "9.11.4.17") => "nas_5gs_ie::ReAttemptIndicator",
+        ("24501", "9.11.4.18") => "nas_5gs_ie::FivegsmNetworkFeatureSupport",
+        ("24501", "9.11.4.21") => "nas_5gs_ie::CongestionReAttemptIndicator",
+        // the extended protocol configuration options depend on the direction
+        ("24501", "9.11.4.6") if downlink => "nas_common::PcoToUe",
+        ("24501", "9.11.4.6") => "nas_common::PcoToNetwork",
         _ => "Octets",
     }
 }

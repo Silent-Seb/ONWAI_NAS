@@ -258,3 +258,116 @@ fn extended_emergency_numbers() {
     );
     assert_eq!(list.to_value().unwrap(), value);
 }
+
+#[test]
+fn qos_rules_and_flows() {
+    use nas_common::bitrate::{BitRate, unit_bps};
+    use nas_common::tft::Component;
+    // figure 9.11.4.13.2: rule 1, create new, default, one bidirectional match-all filter, precedence 255, QFI 1
+    let rules = QosRules::decode(&[0x01, 0x00, 0x06, 0x31, 0x31, 0x01, 0x01, 0xFF, 0x01]).unwrap();
+    assert_eq!(
+        (
+            rules.0[0].identifier,
+            rules.0[0].operation,
+            rules.0[0].default_rule
+        ),
+        (1, RuleOperation::Create, true)
+    );
+    assert_eq!(rules.0[0].precedence, Some(255));
+    assert_eq!(rules.0[0].segregation_qfi, Some((false, 1)));
+    let RuleFilters::Filters(f) = &rules.0[0].filters else {
+        panic!("filters")
+    };
+    assert_eq!(
+        (f[0].direction, f[0].identifier, f[0].components.clone()),
+        (3, 1, vec![Component::MatchAll])
+    );
+    assert_eq!(
+        rules.to_value().unwrap(),
+        [0x01, 0x00, 0x06, 0x31, 0x31, 0x01, 0x01, 0xFF, 0x01]
+    );
+    // delete the rule: length 1
+    check(
+        &[0x02, 0x00, 0x01, 0x40],
+        QosRules(vec![QosRule {
+            identifier: 2,
+            operation: RuleOperation::Delete,
+            default_rule: false,
+            filters: RuleFilters::Filters(vec![]),
+            precedence: None,
+            segregation_qfi: None,
+        }]),
+    );
+    // figure 9.11.4.12.2: QFI 9, create, E bit, 5QI 9 and GFBR uplink 100 Mbps (unit 6 = 1 Mbps)
+    check(
+        &[
+            0x09, 0x20, 0x42, 0x01, 0x01, 0x09, 0x02, 0x03, 0x06, 0x00, 0x64,
+        ],
+        QosFlowDescriptions(vec![QosFlowDescription {
+            qfi: 9,
+            operation: 1,
+            e_bit: true,
+            parameters: vec![
+                FlowParameter::FiveQi(9),
+                FlowParameter::GfbrUplink(BitRate {
+                    unit: 6,
+                    value: 100,
+                }),
+            ],
+        }]),
+    );
+    check(
+        &[0x06, 0x00, 0x64, 0x06, 0x00, 0x32],
+        SessionAmbr {
+            downlink: BitRate {
+                unit: 6,
+                value: 100,
+            },
+            uplink: BitRate { unit: 6, value: 50 },
+        },
+    );
+    assert_eq!(unit_bps(1), Some(1_000));
+    assert_eq!(unit_bps(5), Some(256_000));
+    assert_eq!(unit_bps(6), Some(1_000_000));
+    assert_eq!(unit_bps(11), Some(1_000_000_000));
+    assert_eq!(unit_bps(0), None);
+    assert_eq!(
+        BitRate::from_bps(100_000_000),
+        BitRate {
+            unit: 2,
+            value: 25000
+        }
+    );
+}
+
+#[test]
+fn session_elements() {
+    use std::net::Ipv4Addr;
+    check(
+        &[0x01, 10, 45, 0, 2],
+        PduAddress {
+            ipv4: Some(Ipv4Addr::new(10, 45, 0, 2)),
+            ipv6_interface_identifier: None,
+            smf_link_local: None,
+        },
+    );
+    check(
+        &[0x03, 1, 2, 3, 4, 5, 6, 7, 8, 10, 45, 0, 2],
+        PduAddress {
+            ipv4: Some(Ipv4Addr::new(10, 45, 0, 2)),
+            ipv6_interface_identifier: Some([1, 2, 3, 4, 5, 6, 7, 8]),
+            smf_link_local: None,
+        },
+    );
+    check(&[0x04, 0x00], MaximumPacketFilters(32));
+    check(
+        &[0xFF, 0xFF],
+        IntegrityMaximumDataRate {
+            uplink: 255,
+            downlink: 255,
+        },
+    );
+    let c = FivegsmCapability::decode(&[0x09]).unwrap();
+    assert!(c.has(FivegsmCapability::RQOS));
+    assert_eq!(c.atsss_st(), 1);
+}

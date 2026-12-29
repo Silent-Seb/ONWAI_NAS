@@ -9,8 +9,10 @@ pub mod cause;
 pub mod identity;
 pub mod indication;
 pub mod psi;
+pub mod qos;
 pub mod registration;
 pub mod security;
+pub mod session;
 pub mod slicing;
 pub mod transport;
 
@@ -18,12 +20,16 @@ pub use areas::{Ladn, LadnIndication, LadnInformation};
 pub use capability::{
     FivegmmCapability, FivegsNetworkFeatureSupport, S1UeSecurityCapability, UeSecurityCapability,
 };
-pub use cause::FivegmmCause;
+pub use cause::{FivegmmCause, FivegsmCause};
 pub use identity::{FivegsIdentityType, FivegsMobileIdentity, Guti, STmsi, Suci};
 pub use indication::{
     ConfigurationUpdateIndication, NetworkSlicingIndication, NssaiInclusionMode, SmsIndication,
 };
 pub use psi::PsiBitmap;
+pub use qos::{
+    FlowParameter, QosFlowDescription, QosFlowDescriptions, QosPacketFilter, QosRule, QosRules,
+    RuleFilters, RuleOperation, SessionAmbr,
+};
 pub use registration::{
     DeregistrationType, FivegsDrxParameters, FivegsRegistrationResult, FivegsRegistrationType,
     FivegsUpdateType, MicoIndication, PayloadContainerType, PduSessionIdentity2, RequestType,
@@ -33,6 +39,12 @@ pub use security::{
     Abba, AdditionalSecurityInformation, AuthenticationFailureParameter,
     AuthenticationParameterAutn, AuthenticationParameterRand, AuthenticationResponseParameter,
     ImeisvRequest, NasKeySetIdentifier, NasSecurityAlgorithms,
+};
+pub use session::{
+    AllowedSscMode, AlwaysOnIndication, AlwaysOnRequested, CongestionReAttemptIndicator,
+    DnRequestContainer, EpsParameter, FivegsmCapability, FivegsmNetworkFeatureSupport,
+    IntegrityMaximumDataRate, MappedEpsBearerContext, MappedEpsBearerContexts,
+    MaximumPacketFilters, PduAddress, PduSessionType, ReAttemptIndicator, SscMode,
 };
 pub use slicing::{Nssai, RejectedNssai, RejectedSNssai, SNssai};
 pub use transport::{

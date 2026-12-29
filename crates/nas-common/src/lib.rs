@@ -12,6 +12,7 @@
 #![forbid(unsafe_code)]
 
 pub mod apn;
+pub mod bitrate;
 mod bits;
 pub mod info;
 mod macros;

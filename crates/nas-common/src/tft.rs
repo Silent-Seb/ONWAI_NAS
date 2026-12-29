@@ -79,6 +79,24 @@ pub enum Component {
     CTagPcpDei(u8),
     STagPcpDei(u8),
     Ethertype(u16),
+    /// Match all packets (5GS only, TS 24.501 Table 9.11.4.13.1).
+    MatchAll,
+    /// Destination MAC address range (5GS only).
+    DestinationMacRange {
+        low: [u8; 6],
+        high: [u8; 6],
+    },
+    /// Source MAC address range (5GS only).
+    SourceMacRange {
+        low: [u8; 6],
+        high: [u8; 6],
+    },
+    /// Extended C-TAG PCP/DEI, with presence bits (5GS only).
+    CTagPcpDeiExtended(u8),
+    /// Extended S-TAG PCP/DEI, with presence bits (5GS only).
+    STagPcpDeiExtended(u8),
+    /// (S)RTP multiplexed media identification information entries, as sent behind their length octets (5GS only).
+    RtpMediaIdentification(Vec<Vec<u8>>),
     /// A reserved type identifier: its length is unknown, so it takes the rest of the filter.
     Unknown {
         kind: u8,
@@ -87,7 +105,8 @@ pub enum Component {
 }
 
 impl Component {
-    fn read(r: &mut Reader<'_>) -> Result<Self, Error> {
+    /// Reads one component: type identifier and value.
+    pub fn read(r: &mut Reader<'_>) -> Result<Self, Error> {
         let kind = r.u8()?;
         let v4 = |r: &mut Reader<'_>| r.array::<4>().map(Ipv4Addr::from);
         let v6 = |r: &mut Reader<'_>| r.array::<16>().map(Ipv6Addr::from);
@@ -136,6 +155,24 @@ impl Component {
             0x85 => Self::CTagPcpDei(r.u8()?),
             0x86 => Self::STagPcpDei(r.u8()?),
             0x87 => Self::Ethertype(r.u16()?),
+            0x01 => Self::MatchAll,
+            0x88 => Self::DestinationMacRange {
+                low: r.array()?,
+                high: r.array()?,
+            },
+            0x89 => Self::SourceMacRange {
+                low: r.array()?,
+                high: r.array()?,
+            },
+            0x8A => Self::CTagPcpDeiExtended(r.u8()?),
+            0x8B => Self::STagPcpDeiExtended(r.u8()?),
+            0x91 => {
+                let count = r.u8()?;
+                let entries = (0..count)
+                    .map(|_| r.lv().map(<[u8]>::to_vec))
+                    .collect::<Result<_, _>>()?;
+                Self::RtpMediaIdentification(entries)
+            }
             kind => Self::Unknown {
                 kind,
                 rest: r.rest().to_vec(),
@@ -143,7 +180,8 @@ impl Component {
         })
     }
 
-    fn write(&self, w: &mut Writer) {
+    /// Writes the type identifier and value. Entries of more than 255 octets are cut to what their length octet can say.
+    pub fn write(&self, w: &mut Writer) {
         match *self {
             Self::Ipv4Remote { address, mask } => {
                 w.u8(0x10);
@@ -225,6 +263,28 @@ impl Component {
             Self::Ethertype(v) => {
                 w.u8(0x87);
                 w.u16(v);
+            }
+            Self::MatchAll => w.u8(0x01),
+            Self::DestinationMacRange { low, high } => {
+                w.u8(0x88);
+                w.bytes(&low);
+                w.bytes(&high);
+            }
+            Self::SourceMacRange { low, high } => {
+                w.u8(0x89);
+                w.bytes(&low);
+                w.bytes(&high);
+            }
+            Self::CTagPcpDeiExtended(v) => w.bytes(&[0x8A, v]),
+            Self::STagPcpDeiExtended(v) => w.bytes(&[0x8B, v]),
+            Self::RtpMediaIdentification(ref entries) => {
+                w.u8(0x91);
+                w.u8(entries.len().min(255) as u8);
+                for e in entries.iter().take(255) {
+                    let e = &e[..e.len().min(255)];
+                    w.u8(e.len() as u8);
+                    w.bytes(e);
+                }
             }
             Self::Unknown { kind, ref rest } => {
                 w.u8(kind);

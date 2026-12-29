@@ -8,21 +8,21 @@ use nas_wire::{Error, Format, IeValue, Octets, RawIe, Reader, Writer};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionEstablishmentRequest {
     /// Integrity protection maximum data rate (clause 9.11.4.7), mandatory.
-    pub integrity_protection_maximum_data_rate: Octets,
+    pub integrity_protection_maximum_data_rate: nas_5gs_ie::IntegrityMaximumDataRate,
     /// PDU session type (clause 9.11.4.11), optional, IEI 9-.
-    pub pdu_session_type: Option<Octets>,
+    pub pdu_session_type: Option<nas_5gs_ie::PduSessionType>,
     /// SSC mode (clause 9.11.4.16), optional, IEI A-.
-    pub ssc_mode: Option<Octets>,
+    pub ssc_mode: Option<nas_5gs_ie::SscMode>,
     /// 5GSM capability (clause 9.11.4.1), optional, IEI 28.
-    pub fivegsm_capability: Option<Octets>,
+    pub fivegsm_capability: Option<nas_5gs_ie::FivegsmCapability>,
     /// Maximum number of supported packet filters (clause 9.11.4.9), optional, IEI 55.
-    pub maximum_number_of_supported_packet_filters: Option<Octets>,
+    pub maximum_number_of_supported_packet_filters: Option<nas_5gs_ie::MaximumPacketFilters>,
     /// Always-on PDU session requested (clause 9.11.4.4), optional, IEI B-.
-    pub always_on_pdu_session_requested: Option<Octets>,
+    pub always_on_pdu_session_requested: Option<nas_5gs_ie::AlwaysOnRequested>,
     /// SM PDU DN request container (clause 9.11.4.15), optional, IEI 39.
-    pub sm_pdu_dn_request_container: Option<Octets>,
+    pub sm_pdu_dn_request_container: Option<nas_5gs_ie::DnRequestContainer>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
     pub ip_header_compression_configuration: Option<Octets>,
     /// DS-TT Ethernet port MAC address (clause 9.11.4.25), optional, IEI 6E.
@@ -34,7 +34,7 @@ pub struct PduSessionEstablishmentRequest {
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
     pub ethernet_header_compression_configuration: Option<Octets>,
     /// Suggested interface identifier (clause 9.11.4.10), optional, IEI 29.
-    pub suggested_interface_identifier: Option<Octets>,
+    pub suggested_interface_identifier: Option<nas_5gs_ie::PduAddress>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// Requested MBS container (clause 9.11.4.30), optional, IEI 70.
@@ -212,7 +212,9 @@ impl PduSessionEstablishmentRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(integrity_protection_maximum_data_rate: Octets) -> Self {
+    pub fn new(
+        integrity_protection_maximum_data_rate: nas_5gs_ie::IntegrityMaximumDataRate,
+    ) -> Self {
         Self {
             integrity_protection_maximum_data_rate,
             pdu_session_type: None,
@@ -376,35 +378,35 @@ impl PduSessionEstablishmentRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionEstablishmentAccept {
     /// Selected PDU session type (clause 9.11.4.11), mandatory.
-    pub selected_pdu_session_type: Octets,
+    pub selected_pdu_session_type: nas_5gs_ie::PduSessionType,
     /// Selected SSC mode (clause 9.11.4.16), mandatory.
-    pub selected_ssc_mode: Octets,
+    pub selected_ssc_mode: nas_5gs_ie::SscMode,
     /// Authorized QoS rules (clause 9.11.4.13), mandatory.
-    pub authorized_qos_rules: Octets,
+    pub authorized_qos_rules: nas_5gs_ie::QosRules,
     /// Session AMBR (clause 9.11.4.14), mandatory.
-    pub session_ambr: Octets,
+    pub session_ambr: nas_5gs_ie::SessionAmbr,
     /// 5GSM cause (clause 9.11.4.2), optional, IEI 59.
-    pub fivegsm_cause: Option<Octets>,
+    pub fivegsm_cause: Option<nas_5gs_ie::FivegsmCause>,
     /// PDU address (clause 9.11.4.10), optional, IEI 29.
-    pub pdu_address: Option<Octets>,
+    pub pdu_address: Option<nas_5gs_ie::PduAddress>,
     /// RQ timer value (clause 9.11.2.3), optional, IEI 56.
     pub rq_timer_value: Option<nas_common::GprsTimer>,
     /// S-NSSAI (clause 9.11.2.8), optional, IEI 22.
     pub s_nssai: Option<nas_5gs_ie::SNssai>,
     /// Always-on PDU session indication (clause 9.11.4.3), optional, IEI 8-.
-    pub always_on_pdu_session_indication: Option<Octets>,
+    pub always_on_pdu_session_indication: Option<nas_5gs_ie::AlwaysOnIndication>,
     /// Mapped EPS bearer contexts (clause 9.11.4.8), optional, IEI 75.
-    pub mapped_eps_bearer_contexts: Option<Octets>,
+    pub mapped_eps_bearer_contexts: Option<nas_5gs_ie::MappedEpsBearerContexts>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// Authorized QoS flow descriptions (clause 9.11.4.12), optional, IEI 79.
-    pub authorized_qos_flow_descriptions: Option<Octets>,
+    pub authorized_qos_flow_descriptions: Option<nas_5gs_ie::QosFlowDescriptions>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// DNN (clause 9.11.2.1B), optional, IEI 25.
     pub dnn: Option<nas_common::Apn>,
     /// 5GSM network feature support (clause 9.11.4.18), optional, IEI 17.
-    pub fivegsm_network_feature_support: Option<Octets>,
+    pub fivegsm_network_feature_support: Option<nas_5gs_ie::FivegsmNetworkFeatureSupport>,
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 18.
     pub serving_plmn_rate_control: Option<Octets>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
@@ -643,10 +645,10 @@ impl PduSessionEstablishmentAccept {
 
     /// The message with its mandatory elements.
     pub fn new(
-        selected_pdu_session_type: Octets,
-        selected_ssc_mode: Octets,
-        authorized_qos_rules: Octets,
-        session_ambr: Octets,
+        selected_pdu_session_type: nas_5gs_ie::PduSessionType,
+        selected_ssc_mode: nas_5gs_ie::SscMode,
+        authorized_qos_rules: nas_5gs_ie::QosRules,
+        session_ambr: nas_5gs_ie::SessionAmbr,
     ) -> Self {
         Self {
             selected_pdu_session_type,
@@ -847,19 +849,19 @@ impl PduSessionEstablishmentAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionEstablishmentReject {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
-    pub fivegsm_cause: Octets,
+    pub fivegsm_cause: nas_5gs_ie::FivegsmCause,
     /// Back-off timer value (clause 9.11.2.5), optional, IEI 37.
     pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Allowed SSC mode (clause 9.11.4.5), optional, IEI F-.
-    pub allowed_ssc_mode: Option<Octets>,
+    pub allowed_ssc_mode: Option<nas_5gs_ie::AllowedSscMode>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// 5GSM congestion re-attempt indicator (clause 9.11.4.21), optional, IEI 61.
-    pub fivegsm_congestion_re_attempt_indicator: Option<Octets>,
+    pub fivegsm_congestion_re_attempt_indicator: Option<nas_5gs_ie::CongestionReAttemptIndicator>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Re-attempt indicator (clause 9.11.4.17), optional, IEI 1D.
-    pub re_attempt_indicator: Option<Octets>,
+    pub re_attempt_indicator: Option<nas_5gs_ie::ReAttemptIndicator>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
@@ -951,7 +953,7 @@ impl PduSessionEstablishmentReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(fivegsm_cause: Octets) -> Self {
+    pub fn new(fivegsm_cause: nas_5gs_ie::FivegsmCause) -> Self {
         Self {
             fivegsm_cause,
             back_off_timer_value: None,
@@ -1043,7 +1045,7 @@ pub struct PduSessionAuthenticationCommand {
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1116,7 +1118,7 @@ pub struct PduSessionAuthenticationComplete {
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1189,7 +1191,7 @@ pub struct PduSessionAuthenticationResult {
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1266,23 +1268,23 @@ impl PduSessionAuthenticationResult {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionModificationRequest {
     /// 5GSM capability (clause 9.11.4.1), optional, IEI 28.
-    pub fivegsm_capability: Option<Octets>,
+    pub fivegsm_capability: Option<nas_5gs_ie::FivegsmCapability>,
     /// 5GSM cause (clause 9.11.4.2), optional, IEI 59.
-    pub fivegsm_cause: Option<Octets>,
+    pub fivegsm_cause: Option<nas_5gs_ie::FivegsmCause>,
     /// Maximum number of supported packet filters (clause 9.11.4.9), optional, IEI 55.
-    pub maximum_number_of_supported_packet_filters: Option<Octets>,
+    pub maximum_number_of_supported_packet_filters: Option<nas_5gs_ie::MaximumPacketFilters>,
     /// Always-on PDU session requested (clause 9.11.4.4), optional, IEI B-.
-    pub always_on_pdu_session_requested: Option<Octets>,
+    pub always_on_pdu_session_requested: Option<nas_5gs_ie::AlwaysOnRequested>,
     /// Integrity protection maximum data rate (clause 9.11.4.7), optional, IEI 13.
-    pub integrity_protection_maximum_data_rate: Option<Octets>,
+    pub integrity_protection_maximum_data_rate: Option<nas_5gs_ie::IntegrityMaximumDataRate>,
     /// Requested QoS rules (clause 9.11.4.13), optional, IEI 7A.
-    pub requested_qos_rules: Option<Octets>,
+    pub requested_qos_rules: Option<nas_5gs_ie::QosRules>,
     /// Requested QoS flow descriptions (clause 9.11.4.12), optional, IEI 79.
-    pub requested_qos_flow_descriptions: Option<Octets>,
+    pub requested_qos_flow_descriptions: Option<nas_5gs_ie::QosFlowDescriptions>,
     /// Mapped EPS bearer contexts (clause 9.11.4.8), optional, IEI 75.
-    pub mapped_eps_bearer_contexts: Option<Octets>,
+    pub mapped_eps_bearer_contexts: Option<nas_5gs_ie::MappedEpsBearerContexts>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
@@ -1600,15 +1602,15 @@ impl PduSessionModificationRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionModificationReject {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
-    pub fivegsm_cause: Octets,
+    pub fivegsm_cause: nas_5gs_ie::FivegsmCause,
     /// Back-off timer value (clause 9.11.2.5), optional, IEI 37.
     pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// 5GSM congestion re-attempt indicator (clause 9.11.4.21), optional, IEI 61.
-    pub fivegsm_congestion_re_attempt_indicator: Option<Octets>,
+    pub fivegsm_congestion_re_attempt_indicator: Option<nas_5gs_ie::CongestionReAttemptIndicator>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Re-attempt indicator (clause 9.11.4.17), optional, IEI 1D.
-    pub re_attempt_indicator: Option<Octets>,
+    pub re_attempt_indicator: Option<nas_5gs_ie::ReAttemptIndicator>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1664,7 +1666,7 @@ impl PduSessionModificationReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(fivegsm_cause: Octets) -> Self {
+    pub fn new(fivegsm_cause: nas_5gs_ie::FivegsmCause) -> Self {
         Self {
             fivegsm_cause,
             back_off_timer_value: None,
@@ -1726,21 +1728,21 @@ impl PduSessionModificationReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionModificationCommand {
     /// 5GSM cause (clause 9.11.4.2), optional, IEI 59.
-    pub fivegsm_cause: Option<Octets>,
+    pub fivegsm_cause: Option<nas_5gs_ie::FivegsmCause>,
     /// Session AMBR (clause 9.11.4.14), optional, IEI 2A.
-    pub session_ambr: Option<Octets>,
+    pub session_ambr: Option<nas_5gs_ie::SessionAmbr>,
     /// RQ timer value (clause 9.11.2.3), optional, IEI 56.
     pub rq_timer_value: Option<nas_common::GprsTimer>,
     /// Always-on PDU session indication (clause 9.11.4.3), optional, IEI 8-.
-    pub always_on_pdu_session_indication: Option<Octets>,
+    pub always_on_pdu_session_indication: Option<nas_5gs_ie::AlwaysOnIndication>,
     /// Authorized QoS rules (clause 9.11.4.13), optional, IEI 7A.
-    pub authorized_qos_rules: Option<Octets>,
+    pub authorized_qos_rules: Option<nas_5gs_ie::QosRules>,
     /// Mapped EPS bearer contexts (clause 9.11.4.8), optional, IEI 75.
-    pub mapped_eps_bearer_contexts: Option<Octets>,
+    pub mapped_eps_bearer_contexts: Option<nas_5gs_ie::MappedEpsBearerContexts>,
     /// Authorized QoS flow descriptions (clause 9.11.4.12), optional, IEI 79.
-    pub authorized_qos_flow_descriptions: Option<Octets>,
+    pub authorized_qos_flow_descriptions: Option<nas_5gs_ie::QosFlowDescriptions>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
     pub atsss_container: Option<Octets>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
@@ -2094,7 +2096,7 @@ impl PduSessionModificationCommand {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionModificationComplete {
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -2173,9 +2175,9 @@ impl PduSessionModificationComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionModificationCommandReject {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
-    pub fivegsm_cause: Octets,
+    pub fivegsm_cause: nas_5gs_ie::FivegsmCause,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2205,7 +2207,7 @@ impl PduSessionModificationCommandReject {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(fivegsm_cause: Octets) -> Self {
+    pub fn new(fivegsm_cause: nas_5gs_ie::FivegsmCause) -> Self {
         Self {
             fivegsm_cause,
             extended_protocol_configuration_options: None,
@@ -2246,9 +2248,9 @@ impl PduSessionModificationCommandReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionReleaseRequest {
     /// 5GSM cause (clause 9.11.4.2), optional, IEI 59.
-    pub fivegsm_cause: Option<Octets>,
+    pub fivegsm_cause: Option<nas_5gs_ie::FivegsmCause>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2325,9 +2327,9 @@ impl PduSessionReleaseRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionReleaseReject {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
-    pub fivegsm_cause: Octets,
+    pub fivegsm_cause: nas_5gs_ie::FivegsmCause,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2357,7 +2359,7 @@ impl PduSessionReleaseReject {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(fivegsm_cause: Octets) -> Self {
+    pub fn new(fivegsm_cause: nas_5gs_ie::FivegsmCause) -> Self {
         Self {
             fivegsm_cause,
             extended_protocol_configuration_options: None,
@@ -2398,15 +2400,15 @@ impl PduSessionReleaseReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionReleaseCommand {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
-    pub fivegsm_cause: Octets,
+    pub fivegsm_cause: nas_5gs_ie::FivegsmCause,
     /// Back-off timer value (clause 9.11.2.5), optional, IEI 37.
     pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// 5GSM congestion re-attempt indicator (clause 9.11.4.21), optional, IEI 61.
-    pub fivegsm_congestion_re_attempt_indicator: Option<Octets>,
+    pub fivegsm_congestion_re_attempt_indicator: Option<nas_5gs_ie::CongestionReAttemptIndicator>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Access type (clause 9.11.2.1A), optional, IEI D-.
     pub access_type: Option<Octets>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
@@ -2492,7 +2494,7 @@ impl PduSessionReleaseCommand {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(fivegsm_cause: Octets) -> Self {
+    pub fn new(fivegsm_cause: nas_5gs_ie::FivegsmCause) -> Self {
         Self {
             fivegsm_cause,
             back_off_timer_value: None,
@@ -2575,9 +2577,9 @@ impl PduSessionReleaseCommand {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PduSessionReleaseComplete {
     /// 5GSM cause (clause 9.11.4.2), optional, IEI 59.
-    pub fivegsm_cause: Option<Octets>,
+    pub fivegsm_cause: Option<nas_5gs_ie::FivegsmCause>,
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
-    pub extended_protocol_configuration_options: Option<Octets>,
+    pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2654,7 +2656,7 @@ impl PduSessionReleaseComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FivegsmStatus {
     /// 5GSM cause (clause 9.11.4.2), mandatory.
-    pub fivegsm_cause: Octets,
+    pub fivegsm_cause: nas_5gs_ie::FivegsmCause,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2677,7 +2679,7 @@ impl FivegsmStatus {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(fivegsm_cause: Octets) -> Self {
+    pub fn new(fivegsm_cause: nas_5gs_ie::FivegsmCause) -> Self {
         Self {
             fivegsm_cause,
             extra: Vec::new(),

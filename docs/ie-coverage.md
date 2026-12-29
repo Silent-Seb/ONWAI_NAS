@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 70 of 171 typed
+## TS 24.501: 89 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -134,19 +134,19 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.98 | Type 6 IE container | - |
 | 9.11.3.99 | Non-3GPP access path switching indication | - |
 | 9.11.3.9A | 5GS update type | `nas_5gs_ie::FivegsUpdateType` |
-| 9.11.4.1 | 5GSM capability | - |
-| 9.11.4.10 | PDU address | - |
-| 9.11.4.11 | PDU session type | - |
-| 9.11.4.12 | QoS flow descriptions | - |
-| 9.11.4.13 | QoS rules | - |
-| 9.11.4.14 | Session-AMBR | - |
-| 9.11.4.15 | SM PDU DN request container | - |
-| 9.11.4.16 | SSC mode | - |
-| 9.11.4.17 | Re-attempt indicator | - |
-| 9.11.4.18 | 5GSM network feature support | - |
-| 9.11.4.2 | 5GSM cause | - |
+| 9.11.4.1 | 5GSM capability | `nas_5gs_ie::FivegsmCapability` |
+| 9.11.4.10 | PDU address | `nas_5gs_ie::PduAddress` |
+| 9.11.4.11 | PDU session type | `nas_5gs_ie::PduSessionType` |
+| 9.11.4.12 | QoS flow descriptions | `nas_5gs_ie::QosFlowDescriptions` |
+| 9.11.4.13 | QoS rules | `nas_5gs_ie::QosRules` |
+| 9.11.4.14 | Session-AMBR | `nas_5gs_ie::SessionAmbr` |
+| 9.11.4.15 | SM PDU DN request container | `nas_5gs_ie::DnRequestContainer` |
+| 9.11.4.16 | SSC mode | `nas_5gs_ie::SscMode` |
+| 9.11.4.17 | Re-attempt indicator | `nas_5gs_ie::ReAttemptIndicator` |
+| 9.11.4.18 | 5GSM network feature support | `nas_5gs_ie::FivegsmNetworkFeatureSupport` |
+| 9.11.4.2 | 5GSM cause | `nas_5gs_ie::FivegsmCause` |
 | 9.11.4.20 | Serving PLMN rate control | - |
-| 9.11.4.21 | 5GSM congestion re-attempt indicator | - |
+| 9.11.4.21 | 5GSM congestion re-attempt indicator | `nas_5gs_ie::CongestionReAttemptIndicator` |
 | 9.11.4.22 | ATSSS container | - |
 | 9.11.4.23 | Control plane only indication | - |
 | 9.11.4.24 | IP header compression configuration | - |
@@ -155,7 +155,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.4.27 | Port management information container | - |
 | 9.11.4.28 | Ethernet header compression configuration | - |
 | 9.11.4.29 | Remote UE context list | - |
-| 9.11.4.3 | Always-on PDU session indication | - |
+| 9.11.4.3 | Always-on PDU session indication | `nas_5gs_ie::AlwaysOnIndication` |
 | 9.11.4.30 | Requested MBS container | - |
 | 9.11.4.31 | Received MBS container | - |
 | 9.11.4.32 | PDU session pair ID | - |
@@ -164,14 +164,14 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.4.37 | Non-3GPP delay budget | - |
 | 9.11.4.38 | URSP rule enforcement reports | - |
 | 9.11.4.39 | Protocol description | - |
-| 9.11.4.4 | Always-on PDU session requested | - |
+| 9.11.4.4 | Always-on PDU session requested | `nas_5gs_ie::AlwaysOnRequested` |
 | 9.11.4.40 | ECN marking for L4S indication | - |
 | 9.11.4.41 | Non-3GPP device information | - |
-| 9.11.4.5 | Allowed SSC mode | - |
-| 9.11.4.6 | Extended protocol configuration options | - |
-| 9.11.4.7 | Integrity protection maximum data rate | - |
-| 9.11.4.8 | Mapped EPS bearer contexts | - |
-| 9.11.4.9 | Maximum number of supported packet filters | - |
+| 9.11.4.5 | Allowed SSC mode | `nas_5gs_ie::AllowedSscMode` |
+| 9.11.4.6 | Extended protocol configuration options | `nas_common::PcoToNetwork` |
+| 9.11.4.7 | Integrity protection maximum data rate | `nas_5gs_ie::IntegrityMaximumDataRate` |
+| 9.11.4.8 | Mapped EPS bearer contexts | `nas_5gs_ie::MappedEpsBearerContexts` |
+| 9.11.4.9 | Maximum number of supported packet filters | `nas_5gs_ie::MaximumPacketFilters` |
 | D.6.2 | UE policy section management list | - |
 | D.6.3 | UE policy section management result | - |
 | D.6.4 | UPSI list | - |
