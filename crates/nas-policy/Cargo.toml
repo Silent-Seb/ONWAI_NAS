@@ -1,0 +1,23 @@
+[package]
+name = "nas-policy"
+description = "UE policies of 5GS: URSP rules of 3GPP TS 24.526"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+nas-5gs-ie = { workspace = true }
+nas-wire.workspace = true
+nas-common.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

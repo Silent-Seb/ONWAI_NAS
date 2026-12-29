@@ -286,6 +286,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nas-policy"
+version = "0.0.1"
+dependencies = [
+ "nas-5gs-ie",
+ "nas-common",
+ "nas-wire",
+ "proptest",
+]
+
+[[package]]
 name = "nas-wire"
 version = "0.0.1"
 dependencies = [

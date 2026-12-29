@@ -104,6 +104,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **11. `onwai-nas` facade and security**: `decode` for either generation, `receive`, `nested` for carried messages, and the `security` feature over `sec-nas`, which also opens the NAS message container of an initial 5GS message.
 - [x] **12. `nas-atsss`** (TS 24.193).
 - [ ] **13. `nas-policy`**: UE policy delivery (24.501 Annex D), URSP (24.526), V2X, ProSe, A2X, ranging policies.
+  Done: Annex D and URSP. Open: ANDSP, V2X, ProSe, A2X and ranging policies (carried as octets).
 - [ ] **14. `nas-containers`**: SMS and supplementary services, location and TSN formats, EAP.
 - [ ] **15. LPP and SLPP** (ASN.1, unaligned PER; approach to be evaluated first).
 - [ ] **16. `nas-tool` CLI and pcap decoding**.
