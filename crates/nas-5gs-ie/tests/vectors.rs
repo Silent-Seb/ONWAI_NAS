@@ -371,3 +371,47 @@ fn session_elements() {
     assert!(c.has(FivegsmCapability::RQOS));
     assert_eq!(c.atsss_st(), 1);
 }
+
+#[test]
+fn ue_policy_section_management() {
+    use nas_5gs_ie::UePolicySectionManagementList as List;
+    use nas_wire::IeValue;
+    // figures D.6.2.3 to D.6.2.7: sublist of PLMN 001/01; instruction for UPSC 5 with one URSP part of two octets
+    let octets = [
+        0x00, 0x0E, 0x00, 0xF1, 0x10, 0x00, 0x07, 0x00, 0x05, 0x00, 0x03, 0x01, 0xAA, 0xBB,
+    ];
+    let v = List::decode(&octets);
+    assert!(
+        v.is_err(),
+        "sublist length counts the PLMN and the instructions"
+    );
+    let octets = [
+        0x00, 0x0C, 0x00, 0xF1, 0x10, 0x00, 0x07, 0x00, 0x05, 0x00, 0x03, 0x01, 0xAA, 0xBB,
+    ];
+    let v = List::decode(&octets).unwrap();
+    assert_eq!(v.0[0].instructions[0].upsc, 5);
+    assert_eq!(v.0[0].instructions[0].parts[0].part_type, 1);
+    assert_eq!(v.to_value().unwrap(), octets);
+}
+
+#[test]
+fn upsi_list_and_vps_ursp_configuration() {
+    use nas_5gs_ie::policy::NetworkDescriptor;
+    use nas_5gs_ie::{UpsiList, VpsUrspConfiguration};
+    use nas_wire::IeValue;
+    let octets = [0x00, 0x07, 0x00, 0xF1, 0x10, 0x00, 0x01, 0x00, 0x02];
+    let v = UpsiList::decode(&octets).unwrap();
+    assert_eq!(v.0[0].upscs, [1, 2]);
+    assert_eq!(v.to_value().unwrap(), octets);
+    // figures D.6.8.7 to D.6.8.9: full list; tuple 9 for the MCCs 234, 310 and 001
+    let octets = [
+        0x02, 0x00, 0x0B, 0x09, 0x01, 0x02, 0x03, 0x32, 0x04, 0x13, 0x00, 0x01, 0x00, 0x07,
+    ];
+    let v = VpsUrspConfiguration::decode(&octets).unwrap();
+    assert_eq!(
+        v.tuples[0].networks[0],
+        NetworkDescriptor::Mccs(vec![[2, 3, 4], [3, 1, 0], [0, 0, 1]])
+    );
+    assert_eq!(v.tuples[0].upscs, [7]);
+    assert_eq!(v.to_value().unwrap(), octets);
+}

@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 89 of 171 typed
+## TS 24.501: 96 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -172,13 +172,13 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.4.7 | Integrity protection maximum data rate | `nas_5gs_ie::IntegrityMaximumDataRate` |
 | 9.11.4.8 | Mapped EPS bearer contexts | `nas_5gs_ie::MappedEpsBearerContexts` |
 | 9.11.4.9 | Maximum number of supported packet filters | `nas_5gs_ie::MaximumPacketFilters` |
-| D.6.2 | UE policy section management list | - |
-| D.6.3 | UE policy section management result | - |
-| D.6.4 | UPSI list | - |
-| D.6.5 | UE policy classmark | - |
-| D.6.6 | OS Id | - |
-| D.6.7 | UE policy network classmark | - |
-| D.6.8 | VPS URSP configuration | - |
+| D.6.2 | UE policy section management list | `nas_5gs_ie::UePolicySectionManagementList` |
+| D.6.3 | UE policy section management result | `nas_5gs_ie::UePolicySectionManagementResult` |
+| D.6.4 | UPSI list | `nas_5gs_ie::UpsiList` |
+| D.6.5 | UE policy classmark | `nas_5gs_ie::UePolicyClassmark` |
+| D.6.6 | OS Id | `nas_5gs_ie::UeOsId` |
+| D.6.7 | UE policy network classmark | `nas_5gs_ie::UePolicyNetworkClassmark` |
+| D.6.8 | VPS URSP configuration | `nas_5gs_ie::VpsUrspConfiguration` |
 
 ## TS 24.301: 67 of 131 typed
 

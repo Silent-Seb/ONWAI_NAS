@@ -8,6 +8,7 @@ pub mod capability;
 pub mod cause;
 pub mod identity;
 pub mod indication;
+pub mod policy;
 pub mod psi;
 pub mod qos;
 pub mod registration;
@@ -24,6 +25,10 @@ pub use cause::{FivegmmCause, FivegsmCause};
 pub use identity::{FivegsIdentityType, FivegsMobileIdentity, Guti, STmsi, Suci};
 pub use indication::{
     ConfigurationUpdateIndication, NetworkSlicingIndication, NssaiInclusionMode, SmsIndication,
+};
+pub use policy::{
+    UeOsId, UePolicyClassmark, UePolicyNetworkClassmark, UePolicySectionManagementList,
+    UePolicySectionManagementResult, UpsiList, VpsUrspConfiguration,
 };
 pub use psi::PsiBitmap;
 pub use qos::{

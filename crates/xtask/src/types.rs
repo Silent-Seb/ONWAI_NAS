@@ -3,6 +3,13 @@
 /// The Rust type of the IE of `clause` in `spec`; `downlink` tells the direction of the message that carries it.
 pub fn rust_type(spec: &str, clause: &str, downlink: bool) -> &'static str {
     match (spec, clause) {
+        ("24501", "D.6.2") => "nas_5gs_ie::UePolicySectionManagementList",
+        ("24501", "D.6.3") => "nas_5gs_ie::UePolicySectionManagementResult",
+        ("24501", "D.6.4") => "nas_5gs_ie::UpsiList",
+        ("24501", "D.6.5") => "nas_5gs_ie::UePolicyClassmark",
+        ("24501", "D.6.6") => "nas_5gs_ie::UeOsId",
+        ("24501", "D.6.7") => "nas_5gs_ie::UePolicyNetworkClassmark",
+        ("24501", "D.6.8") => "nas_5gs_ie::VpsUrspConfiguration",
         ("24501", "9.11.2.3") => "nas_common::GprsTimer",
         ("24501", "9.11.2.4") => "nas_common::GprsTimer2",
         ("24501", "9.11.2.5") => "nas_common::GprsTimer3",

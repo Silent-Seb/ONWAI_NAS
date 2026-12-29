@@ -2,17 +2,17 @@
 #![allow(clippy::too_many_arguments)]
 
 use nas_wire::message::{Decoder, Field, Reject, put_mandatory, put_tagged};
-use nas_wire::{Error, Format, IeValue, Octets, RawIe, Reader, Writer};
+use nas_wire::{Error, Format, IeValue, RawIe, Reader, Writer};
 
 /// MANAGE UE POLICY COMMAND (TS 24.501 clause D.5.1), network to UE.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ManageUePolicyCommand {
     /// UE policy section management list (clause D.6.2), mandatory.
-    pub ue_policy_section_management_list: Octets,
+    pub ue_policy_section_management_list: nas_5gs_ie::UePolicySectionManagementList,
     /// UE policy network classmark (clause D.6.7), optional, IEI 42.
-    pub ue_policy_network_classmark: Option<Octets>,
+    pub ue_policy_network_classmark: Option<nas_5gs_ie::UePolicyNetworkClassmark>,
     /// VPS URSP configuration (clause D.6.8), optional, IEI 70.
-    pub vps_ursp_configuration: Option<Octets>,
+    pub vps_ursp_configuration: Option<nas_5gs_ie::VpsUrspConfiguration>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -52,7 +52,9 @@ impl ManageUePolicyCommand {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(ue_policy_section_management_list: Octets) -> Self {
+    pub fn new(
+        ue_policy_section_management_list: nas_5gs_ie::UePolicySectionManagementList,
+    ) -> Self {
         Self {
             ue_policy_section_management_list,
             ue_policy_network_classmark: None,
@@ -142,7 +144,7 @@ impl ManageUePolicyComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ManageUePolicyCommandReject {
     /// UE policy section management result (clause D.6.3), mandatory.
-    pub ue_policy_section_management_result: Octets,
+    pub ue_policy_section_management_result: nas_5gs_ie::UePolicySectionManagementResult,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -165,7 +167,9 @@ impl ManageUePolicyCommandReject {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(ue_policy_section_management_result: Octets) -> Self {
+    pub fn new(
+        ue_policy_section_management_result: nas_5gs_ie::UePolicySectionManagementResult,
+    ) -> Self {
         Self {
             ue_policy_section_management_result,
             extra: Vec::new(),
@@ -203,11 +207,11 @@ impl ManageUePolicyCommandReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UeStateIndication {
     /// UPSI list (clause D.6.4), mandatory.
-    pub upsi_list: Octets,
+    pub upsi_list: nas_5gs_ie::UpsiList,
     /// UE policy classmark (clause D.6.5), mandatory.
-    pub ue_policy_classmark: Octets,
+    pub ue_policy_classmark: nas_5gs_ie::UePolicyClassmark,
     /// UE OS Id (clause D.6.6), optional, IEI 41.
-    pub ue_os_id: Option<Octets>,
+    pub ue_os_id: Option<nas_5gs_ie::UeOsId>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -247,7 +251,10 @@ impl UeStateIndication {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(upsi_list: Octets, ue_policy_classmark: Octets) -> Self {
+    pub fn new(
+        upsi_list: nas_5gs_ie::UpsiList,
+        ue_policy_classmark: nas_5gs_ie::UePolicyClassmark,
+    ) -> Self {
         Self {
             upsi_list,
             ue_policy_classmark,
