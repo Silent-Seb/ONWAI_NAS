@@ -155,6 +155,17 @@ dependencies = [
 name = "nas-eps"
 version = "0.0.1"
 dependencies = [
+ "nas-common",
+ "nas-eps-ie",
+ "nas-wire",
+ "proptest",
+]
+
+[[package]]
+name = "nas-eps-ie"
+version = "0.0.1"
+dependencies = [
+ "nas-common",
  "nas-wire",
  "proptest",
 ]

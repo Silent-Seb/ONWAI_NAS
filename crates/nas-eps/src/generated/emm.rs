@@ -8,53 +8,53 @@ use nas_wire::{Error, Format, IeValue, Octets, RawIe, Reader, Writer};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AttachAccept {
     /// EPS attach result (clause 9.9.3.10), mandatory.
-    pub eps_attach_result: Octets,
+    pub eps_attach_result: nas_eps_ie::EpsAttachResult,
     /// T3412 value (clause 9.9.3.16), mandatory.
-    pub t3412_value: Octets,
+    pub t3412_value: nas_common::GprsTimer,
     /// TAI list (clause 9.9.3.33), mandatory.
-    pub tai_list: Octets,
+    pub tai_list: nas_common::tai::TaiList<2>,
     /// ESM message container (clause 9.9.3.15), mandatory.
     pub esm_message_container: Octets,
     /// GUTI (clause 9.9.3.12), optional, IEI 50.
-    pub guti: Option<Octets>,
+    pub guti: Option<nas_eps_ie::EpsMobileIdentity>,
     /// Location area identification (clause 9.9.2.2), optional, IEI 13.
-    pub location_area_identification: Option<Octets>,
+    pub location_area_identification: Option<nas_eps_ie::LocationAreaIdentification>,
     /// MS identity (clause 9.9.2.3), optional, IEI 23.
-    pub ms_identity: Option<Octets>,
+    pub ms_identity: Option<nas_eps_ie::MobileIdentity>,
     /// EMM cause (clause 9.9.3.9), optional, IEI 53.
-    pub emm_cause: Option<Octets>,
+    pub emm_cause: Option<nas_eps_ie::EmmCause>,
     /// T3402 value (clause 9.9.3.16), optional, IEI 17.
-    pub t3402_value: Option<Octets>,
+    pub t3402_value: Option<nas_common::GprsTimer>,
     /// T3423 value (clause 9.9.3.16), optional, IEI 59.
-    pub t3423_value: Option<Octets>,
+    pub t3423_value: Option<nas_common::GprsTimer>,
     /// Equivalent PLMNs (clause 9.9.2.8), optional, IEI 4A.
-    pub equivalent_plmns: Option<Octets>,
+    pub equivalent_plmns: Option<nas_common::info::PlmnList>,
     /// Emergency number list (clause 9.9.3.37), optional, IEI 34.
-    pub emergency_number_list: Option<Octets>,
+    pub emergency_number_list: Option<nas_common::info::EmergencyNumberList>,
     /// EPS network feature support (clause 9.9.3.12A), optional, IEI 64.
-    pub eps_network_feature_support: Option<Octets>,
+    pub eps_network_feature_support: Option<nas_eps_ie::EpsNetworkFeatureSupport>,
     /// Additional update result (clause 9.9.3.0A), optional, IEI F-.
-    pub additional_update_result: Option<Octets>,
+    pub additional_update_result: Option<nas_eps_ie::AdditionalUpdateResult>,
     /// T3412 extended value (clause 9.9.3.16B), optional, IEI 5E.
-    pub t3412_extended_value: Option<Octets>,
+    pub t3412_extended_value: Option<nas_common::GprsTimer3>,
     /// T3324 value (clause 9.9.3.16A), optional, IEI 6A.
-    pub t3324_value: Option<Octets>,
+    pub t3324_value: Option<nas_common::GprsTimer2>,
     /// Extended DRX parameters (clause 9.9.3.46), optional, IEI 6E.
-    pub extended_drx_parameters: Option<Octets>,
+    pub extended_drx_parameters: Option<nas_common::info::ExtendedDrxParameters>,
     /// DCN-ID (clause 9.9.3.48), optional, IEI 65.
     pub dcn_id: Option<Octets>,
     /// SMS services status (clause 9.9.3.4B), optional, IEI E-.
-    pub sms_services_status: Option<Octets>,
+    pub sms_services_status: Option<nas_eps_ie::SmsServicesStatus>,
     /// Non-3GPP NW provided policies (clause 9.9.3.49), optional, IEI D-.
     pub non_tgpp_nw_provided_policies: Option<Octets>,
     /// T3448 value (clause 9.9.3.16A), optional, IEI 6B.
-    pub t3448_value: Option<Octets>,
+    pub t3448_value: Option<nas_common::GprsTimer2>,
     /// Network policy (clause 9.9.3.52), optional, IEI C-.
     pub network_policy: Option<Octets>,
     /// T3447 value (clause 9.9.3.16B), optional, IEI 6C.
-    pub t3447_value: Option<Octets>,
+    pub t3447_value: Option<nas_common::GprsTimer3>,
     /// Extended emergency number list (clause 9.9.3.37A), optional, IEI 7A.
-    pub extended_emergency_number_list: Option<Octets>,
+    pub extended_emergency_number_list: Option<nas_common::info::ExtendedEmergencyNumberList>,
     /// Ciphering key data (clause 9.9.3.56), optional, IEI 7C.
     pub ciphering_key_data: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
@@ -68,10 +68,11 @@ pub struct AttachAccept {
     /// Negotiated IMSI offset (clause 9.9.3.64), optional, IEI 38.
     pub negotiated_imsi_offset: Option<Octets>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service" (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// Unavailability configuration (clause 9.9.3.70), optional, IEI 1F.
     pub unavailability_configuration: Option<Octets>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
@@ -83,7 +84,7 @@ pub struct AttachAccept {
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
     pub disaster_return_wait_range: Option<Octets>,
     /// List of PLMNs to be used in disaster condition (clause 9.9.3.76), optional, IEI 25.
-    pub list_of_plmns_to_be_used_in_disaster_condition: Option<Octets>,
+    pub list_of_plmns_to_be_used_in_disaster_condition: Option<nas_common::info::PlmnList>,
     /// MO-SMS2ERC configuration (clause 9.9.3.78), optional, IEI 26.
     pub mo_sms2erc_configuration: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -424,9 +425,9 @@ impl AttachAccept {
 
     /// The message with its mandatory elements.
     pub fn new(
-        eps_attach_result: Octets,
-        t3412_value: Octets,
-        tai_list: Octets,
+        eps_attach_result: nas_eps_ie::EpsAttachResult,
+        t3412_value: nas_common::GprsTimer,
+        tai_list: nas_common::tai::TaiList<2>,
         esm_message_container: Octets,
     ) -> Self {
         Self {
@@ -786,22 +787,23 @@ impl AttachComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AttachReject {
     /// EMM cause (clause 9.9.3.9), mandatory.
-    pub emm_cause: Octets,
+    pub emm_cause: nas_eps_ie::EmmCause,
     /// ESM message container (clause 9.9.3.15), optional, IEI 78.
     pub esm_message_container: Option<Octets>,
     /// T3346 value (clause 9.9.3.16A), optional, IEI 5F.
-    pub t3346_value: Option<Octets>,
+    pub t3346_value: Option<nas_common::GprsTimer2>,
     /// T3402 value (clause 9.9.3.16A), optional, IEI 16.
-    pub t3402_value: Option<Octets>,
+    pub t3402_value: Option<nas_common::GprsTimer2>,
     /// Extended EMM cause (clause 9.9.3.26A), optional, IEI A-.
     pub extended_emm_cause: Option<Octets>,
     /// Lower bound timer value (clause 9.9.3.16B), optional, IEI 1C.
-    pub lower_bound_timer_value: Option<Octets>,
+    pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service" (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
     pub access_technology_utilization_control: Option<Octets>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
@@ -901,7 +903,7 @@ impl AttachReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(emm_cause: Octets) -> Self {
+    pub fn new(emm_cause: nas_eps_ie::EmmCause) -> Self {
         Self {
             emm_cause,
             esm_message_container: None,
@@ -1000,29 +1002,29 @@ impl AttachReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AttachRequest {
     /// EPS attach type (clause 9.9.3.11), mandatory.
-    pub eps_attach_type: Octets,
+    pub eps_attach_type: nas_eps_ie::EpsAttachType,
     /// NAS key set identifier (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifier: Octets,
+    pub nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
     /// EPS mobile identity (clause 9.9.3.12), mandatory.
-    pub eps_mobile_identity: Octets,
+    pub eps_mobile_identity: nas_eps_ie::EpsMobileIdentity,
     /// UE network capability (clause 9.9.3.34), mandatory.
-    pub ue_network_capability: Octets,
+    pub ue_network_capability: nas_eps_ie::UeNetworkCapability,
     /// ESM message container (clause 9.9.3.15), mandatory.
     pub esm_message_container: Octets,
     /// Old P-TMSI signature (clause 9.9.3.26), optional, IEI 19.
     pub old_p_tmsi_signature: Option<Octets>,
     /// Additional GUTI (clause 9.9.3.12), optional, IEI 50.
-    pub additional_guti: Option<Octets>,
+    pub additional_guti: Option<nas_eps_ie::EpsMobileIdentity>,
     /// Last visited registered TAI (clause 9.9.3.32), optional, IEI 52.
-    pub last_visited_registered_tai: Option<Octets>,
+    pub last_visited_registered_tai: Option<nas_common::tai::TaiEps>,
     /// DRX parameter (clause 9.9.3.8), optional, IEI 5C.
     pub drx_parameter: Option<Octets>,
     /// MS network capability (clause 9.9.3.20), optional, IEI 31.
     pub ms_network_capability: Option<Octets>,
     /// Old location area identification (clause 9.9.2.2), optional, IEI 13.
-    pub old_location_area_identification: Option<Octets>,
+    pub old_location_area_identification: Option<nas_eps_ie::LocationAreaIdentification>,
     /// TMSI status (clause 9.9.3.31), optional, IEI 9-.
-    pub tmsi_status: Option<Octets>,
+    pub tmsi_status: Option<nas_eps_ie::TmsiStatus>,
     /// Mobile station classmark 2 (clause 9.9.2.4), optional, IEI 11.
     pub mobile_station_classmark_2: Option<Octets>,
     /// Mobile station classmark 3 (clause 9.9.2.5), optional, IEI 20.
@@ -1030,23 +1032,23 @@ pub struct AttachRequest {
     /// Supported Codecs (clause 9.9.2.10), optional, IEI 40.
     pub supported_codecs: Option<Octets>,
     /// Additional update type (clause 9.9.3.0B), optional, IEI F-.
-    pub additional_update_type: Option<Octets>,
+    pub additional_update_type: Option<nas_eps_ie::AdditionalUpdateType>,
     /// Voice domain preference and UE's usage setting (clause 9.9.3.44), optional, IEI 5D.
-    pub voice_domain_preference_and_ues_usage_setting: Option<Octets>,
+    pub voice_domain_preference_and_ues_usage_setting: Option<nas_eps_ie::VoiceDomainPreference>,
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// Old GUTI type (clause 9.9.3.45), optional, IEI E-.
-    pub old_guti_type: Option<Octets>,
+    pub old_guti_type: Option<nas_eps_ie::GutiType>,
     /// MS network feature support (clause 9.9.3.20A), optional, IEI C-.
     pub ms_network_feature_support: Option<Octets>,
     /// TMSI based NRI container (clause 9.9.3.24A), optional, IEI 10.
     pub tmsi_based_nri_container: Option<Octets>,
     /// T3324 value (clause 9.9.3.16A), optional, IEI 6A.
-    pub t3324_value: Option<Octets>,
+    pub t3324_value: Option<nas_common::GprsTimer2>,
     /// T3412 extended value (clause 9.9.3.16B), optional, IEI 5E.
-    pub t3412_extended_value: Option<Octets>,
+    pub t3412_extended_value: Option<nas_common::GprsTimer3>,
     /// Extended DRX parameters (clause 9.9.3.46), optional, IEI 6E.
-    pub extended_drx_parameters: Option<Octets>,
+    pub extended_drx_parameters: Option<nas_common::info::ExtendedDrxParameters>,
     /// UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
     pub ue_additional_security_capability: Option<Octets>,
     /// UE status (clause 9.9.3.54), optional, IEI 6D.
@@ -1056,7 +1058,7 @@ pub struct AttachRequest {
     /// N1 UE network capability (clause 9.9.3.57), optional, IEI 32.
     pub n1_ue_network_capability: Option<Octets>,
     /// UE radio capability ID availability (clause 9.9.3.58), optional, IEI 34.
-    pub ue_radio_capability_id_availability: Option<Octets>,
+    pub ue_radio_capability_id_availability: Option<nas_eps_ie::RadioCapabilityIdAvailability>,
     /// Requested WUS assistance information (clause 9.9.3.62), optional, IEI 35.
     pub requested_wus_assistance_information: Option<Octets>,
     /// DRX parameter in NB-S1 mode (clause 9.9.3.63), optional, IEI 36.
@@ -1064,7 +1066,7 @@ pub struct AttachRequest {
     /// Requested IMSI offset (clause 9.9.3.64), optional, IEI 38.
     pub requested_imsi_offset: Option<Octets>,
     /// UE determined PLMN with disaster condition (clause 9.9.3.77), optional, IEI 26.
-    pub ue_determined_plmn_with_disaster_condition: Option<Octets>,
+    pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1347,10 +1349,10 @@ impl AttachRequest {
 
     /// The message with its mandatory elements.
     pub fn new(
-        eps_attach_type: Octets,
-        nas_key_set_identifier: Octets,
-        eps_mobile_identity: Octets,
-        ue_network_capability: Octets,
+        eps_attach_type: nas_eps_ie::EpsAttachType,
+        nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
+        eps_mobile_identity: nas_eps_ie::EpsMobileIdentity,
+        ue_network_capability: nas_eps_ie::UeNetworkCapability,
         esm_message_container: Octets,
     ) -> Self {
         Self {
@@ -1608,9 +1610,9 @@ impl AttachRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AuthenticationFailure {
     /// EMM cause (clause 9.9.3.9), mandatory.
-    pub emm_cause: Octets,
+    pub emm_cause: nas_eps_ie::EmmCause,
     /// Authentication failure parameter (clause 9.9.3.1), optional, IEI 30.
-    pub authentication_failure_parameter: Option<Octets>,
+    pub authentication_failure_parameter: Option<nas_eps_ie::Auts>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1640,7 +1642,7 @@ impl AuthenticationFailure {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(emm_cause: Octets) -> Self {
+    pub fn new(emm_cause: nas_eps_ie::EmmCause) -> Self {
         Self {
             emm_cause,
             authentication_failure_parameter: None,
@@ -1719,11 +1721,11 @@ impl AuthenticationReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AuthenticationRequest {
     /// NAS key set identifierASME (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifierasme: Octets,
+    pub nas_key_set_identifierasme: nas_eps_ie::NasKeySetIdentifier,
     /// Authentication parameter RAND (EPS challenge) (clause 9.9.3.3), mandatory.
-    pub authentication_parameter_rand: Octets,
+    pub authentication_parameter_rand: nas_eps_ie::Rand,
     /// Authentication parameter AUTN (EPS challenge) (clause 9.9.3.2), mandatory.
-    pub authentication_parameter_autn: Octets,
+    pub authentication_parameter_autn: nas_eps_ie::Autn,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1773,9 +1775,9 @@ impl AuthenticationRequest {
 
     /// The message with its mandatory elements.
     pub fn new(
-        nas_key_set_identifierasme: Octets,
-        authentication_parameter_rand: Octets,
-        authentication_parameter_autn: Octets,
+        nas_key_set_identifierasme: nas_eps_ie::NasKeySetIdentifier,
+        authentication_parameter_rand: nas_eps_ie::Rand,
+        authentication_parameter_autn: nas_eps_ie::Autn,
     ) -> Self {
         Self {
             nas_key_set_identifierasme,
@@ -1825,7 +1827,7 @@ impl AuthenticationRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AuthenticationResponse {
     /// Authentication response parameter (clause 9.9.3.4), mandatory.
-    pub authentication_response_parameter: Octets,
+    pub authentication_response_parameter: nas_eps_ie::AuthenticationResponseParameter,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1848,7 +1850,9 @@ impl AuthenticationResponse {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(authentication_response_parameter: Octets) -> Self {
+    pub fn new(
+        authentication_response_parameter: nas_eps_ie::AuthenticationResponseParameter,
+    ) -> Self {
         Self {
             authentication_response_parameter,
             extra: Vec::new(),
@@ -2088,11 +2092,11 @@ impl DetachAcceptFromUe {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DetachRequestFromUe {
     /// Detach type (clause 9.9.3.7), mandatory.
-    pub detach_type: Octets,
+    pub detach_type: nas_eps_ie::DetachType,
     /// NAS key set identifier (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifier: Octets,
+    pub nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
     /// EPS mobile identity (clause 9.9.3.12), mandatory.
-    pub eps_mobile_identity: Octets,
+    pub eps_mobile_identity: nas_eps_ie::EpsMobileIdentity,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2134,9 +2138,9 @@ impl DetachRequestFromUe {
 
     /// The message with its mandatory elements.
     pub fn new(
-        detach_type: Octets,
-        nas_key_set_identifier: Octets,
-        eps_mobile_identity: Octets,
+        detach_type: nas_eps_ie::DetachType,
+        nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
+        eps_mobile_identity: nas_eps_ie::EpsMobileIdentity,
     ) -> Self {
         Self {
             detach_type,
@@ -2185,16 +2189,17 @@ impl DetachRequestFromUe {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DetachRequestToUe {
     /// Detach type (clause 9.9.3.7), mandatory.
-    pub detach_type: Octets,
+    pub detach_type: nas_eps_ie::DetachType,
     /// EMM cause (clause 9.9.3.9), optional, IEI 53.
-    pub emm_cause: Option<Octets>,
+    pub emm_cause: Option<nas_eps_ie::EmmCause>,
     /// Lower bound timer value (clause 9.9.3.16B), optional, IEI 1C.
-    pub lower_bound_timer_value: Option<Octets>,
+    pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service" (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
     pub access_technology_utilization_control: Option<Octets>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
@@ -2290,7 +2295,7 @@ impl DetachRequestToUe {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(detach_type: Octets) -> Self {
+    pub fn new(detach_type: nas_eps_ie::DetachType) -> Self {
         Self {
             detach_type,
             emm_cause: None,
@@ -2437,15 +2442,15 @@ impl DownlinkNasTransport {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EmmInformation {
     /// Full name for network (clause 9.9.3.24), optional, IEI 43.
-    pub full_name_for_network: Option<Octets>,
+    pub full_name_for_network: Option<nas_common::info::NetworkName>,
     /// Short name for network (clause 9.9.3.24), optional, IEI 45.
-    pub short_name_for_network: Option<Octets>,
+    pub short_name_for_network: Option<nas_common::info::NetworkName>,
     /// Local time zone (clause 9.9.3.29), optional, IEI 46.
-    pub local_time_zone: Option<Octets>,
+    pub local_time_zone: Option<nas_common::info::TimeZone>,
     /// Universal time and local time zone (clause 9.9.3.30), optional, IEI 47.
-    pub universal_time_and_local_time_zone: Option<Octets>,
+    pub universal_time_and_local_time_zone: Option<nas_common::info::TimeZoneAndTime>,
     /// Network daylight saving time (clause 9.9.3.6), optional, IEI 49.
-    pub network_daylight_saving_time: Option<Octets>,
+    pub network_daylight_saving_time: Option<nas_common::info::DaylightSavingTime>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2567,7 +2572,7 @@ impl EmmInformation {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EmmStatus {
     /// EMM cause (clause 9.9.3.9), mandatory.
-    pub emm_cause: Octets,
+    pub emm_cause: nas_eps_ie::EmmCause,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2590,7 +2595,7 @@ impl EmmStatus {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(emm_cause: Octets) -> Self {
+    pub fn new(emm_cause: nas_eps_ie::EmmCause) -> Self {
         Self {
             emm_cause,
             extra: Vec::new(),
@@ -2624,15 +2629,15 @@ impl EmmStatus {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ExtendedServiceRequest {
     /// Service type (clause 9.9.3.27), mandatory.
-    pub service_type: Octets,
+    pub service_type: nas_eps_ie::ServiceType,
     /// NAS key set identifier (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifier: Octets,
+    pub nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
     /// M-TMSI (clause 9.9.2.3), mandatory.
-    pub m_tmsi: Octets,
+    pub m_tmsi: nas_eps_ie::MobileIdentity,
     /// CSFB response (clause 9.9.3.5), conditional, IEI B-.
-    pub csfb_response: Option<Octets>,
+    pub csfb_response: Option<nas_eps_ie::CsfbResponse>,
     /// EPS bearer context status (clause 9.9.2.1), optional, IEI 57.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_eps_ie::EpsBearerContextStatus>,
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
@@ -2720,7 +2725,11 @@ impl ExtendedServiceRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(service_type: Octets, nas_key_set_identifier: Octets, m_tmsi: Octets) -> Self {
+    pub fn new(
+        service_type: nas_eps_ie::ServiceType,
+        nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
+        m_tmsi: nas_eps_ie::MobileIdentity,
+    ) -> Self {
         Self {
             service_type,
             nas_key_set_identifier,
@@ -2803,9 +2812,9 @@ impl ExtendedServiceRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GutiReallocationCommand {
     /// GUTI (clause 9.9.3.12), mandatory.
-    pub guti: Octets,
+    pub guti: nas_eps_ie::EpsMobileIdentity,
     /// TAI list (clause 9.9.3.33), optional, IEI 54.
-    pub tai_list: Option<Octets>,
+    pub tai_list: Option<nas_common::tai::TaiList<2>>,
     /// DCN-ID (clause 9.9.3.48), optional, IEI 65.
     pub dcn_id: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
@@ -2877,7 +2886,7 @@ impl GutiReallocationCommand {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(guti: Octets) -> Self {
+    pub fn new(guti: nas_eps_ie::EpsMobileIdentity) -> Self {
         Self {
             guti,
             tai_list: None,
@@ -2984,7 +2993,7 @@ impl GutiReallocationComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct IdentityRequest {
     /// Identity type (clause 9.9.3.17), mandatory.
-    pub identity_type: Octets,
+    pub identity_type: nas_eps_ie::IdentityType2,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3017,7 +3026,7 @@ impl IdentityRequest {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(identity_type: Octets) -> Self {
+    pub fn new(identity_type: nas_eps_ie::IdentityType2) -> Self {
         Self {
             identity_type,
             extra: Vec::new(),
@@ -3056,7 +3065,7 @@ impl IdentityRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct IdentityResponse {
     /// Mobile identity (clause 9.9.2.3), mandatory.
-    pub mobile_identity: Octets,
+    pub mobile_identity: nas_eps_ie::MobileIdentity,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3079,7 +3088,7 @@ impl IdentityResponse {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(mobile_identity: Octets) -> Self {
+    pub fn new(mobile_identity: nas_eps_ie::MobileIdentity) -> Self {
         Self {
             mobile_identity,
             extra: Vec::new(),
@@ -3113,17 +3122,17 @@ impl IdentityResponse {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SecurityModeCommand {
     /// Selected NAS security algorithms (clause 9.9.3.23), mandatory.
-    pub selected_nas_security_algorithms: Octets,
+    pub selected_nas_security_algorithms: nas_eps_ie::NasSecurityAlgorithms,
     /// NAS key set identifier (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifier: Octets,
+    pub nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
     /// Replayed UE security capabilities (clause 9.9.3.36), mandatory.
-    pub replayed_ue_security_capabilities: Octets,
+    pub replayed_ue_security_capabilities: nas_eps_ie::UeSecurityCapability,
     /// IMEISV request (clause 9.9.3.18), optional, IEI C-.
-    pub imeisv_request: Option<Octets>,
+    pub imeisv_request: Option<nas_eps_ie::ImeisvRequest>,
     /// Replayed nonceUE (clause 9.9.3.25), optional, IEI 55.
-    pub replayed_nonceue: Option<Octets>,
+    pub replayed_nonceue: Option<nas_eps_ie::Nonce>,
     /// NonceMME (clause 9.9.3.25), optional, IEI 56.
-    pub noncemme: Option<Octets>,
+    pub noncemme: Option<nas_eps_ie::Nonce>,
     /// HashMME (clause 9.9.3.50), optional, IEI 4F.
     pub hashmme: Option<Octets>,
     /// Replayed UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
@@ -3238,9 +3247,9 @@ impl SecurityModeCommand {
 
     /// The message with its mandatory elements.
     pub fn new(
-        selected_nas_security_algorithms: Octets,
-        nas_key_set_identifier: Octets,
-        replayed_ue_security_capabilities: Octets,
+        selected_nas_security_algorithms: nas_eps_ie::NasSecurityAlgorithms,
+        nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
+        replayed_ue_security_capabilities: nas_eps_ie::UeSecurityCapability,
     ) -> Self {
         Self {
             selected_nas_security_algorithms,
@@ -3347,7 +3356,7 @@ impl SecurityModeCommand {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SecurityModeComplete {
     /// IMEISV (clause 9.9.2.3), optional, IEI 23.
-    pub imeisv: Option<Octets>,
+    pub imeisv: Option<nas_eps_ie::MobileIdentity>,
     /// Replayed NAS message container (clause 9.9.3.51), optional, IEI 79.
     pub replayed_nas_message_container: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
@@ -3460,7 +3469,7 @@ impl SecurityModeComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SecurityModeReject {
     /// EMM cause (clause 9.9.3.9), mandatory.
-    pub emm_cause: Octets,
+    pub emm_cause: nas_eps_ie::EmmCause,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3483,7 +3492,7 @@ impl SecurityModeReject {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(emm_cause: Octets) -> Self {
+    pub fn new(emm_cause: nas_eps_ie::EmmCause) -> Self {
         Self {
             emm_cause,
             extra: Vec::new(),
@@ -3517,20 +3526,21 @@ impl SecurityModeReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ServiceReject {
     /// EMM cause (clause 9.9.3.9), mandatory.
-    pub emm_cause: Octets,
+    pub emm_cause: nas_eps_ie::EmmCause,
     /// T3442 value (clause 9.9.3.16), conditional, IEI 5B.
-    pub t3442_value: Option<Octets>,
+    pub t3442_value: Option<nas_common::GprsTimer>,
     /// T3346 value (clause 9.9.3.16A), optional, IEI 5F.
-    pub t3346_value: Option<Octets>,
+    pub t3346_value: Option<nas_common::GprsTimer2>,
     /// T3448 value (clause 9.9.3.16A), optional, IEI 6B.
-    pub t3448_value: Option<Octets>,
+    pub t3448_value: Option<nas_common::GprsTimer2>,
     /// Lower bound timer value (clause 9.9.3.16B), optional, IEI 1C.
-    pub lower_bound_timer_value: Option<Octets>,
+    pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service" (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
     pub access_technology_utilization_control: Option<Octets>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
@@ -3632,7 +3642,7 @@ impl ServiceReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(emm_cause: Octets) -> Self {
+    pub fn new(emm_cause: nas_eps_ie::EmmCause) -> Self {
         Self {
             emm_cause,
             t3442_value: None,
@@ -3731,55 +3741,55 @@ impl ServiceReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrackingAreaUpdateAccept {
     /// EPS update result (clause 9.9.3.13), mandatory.
-    pub eps_update_result: Octets,
+    pub eps_update_result: nas_eps_ie::EpsUpdateResult,
     /// T3412 value (clause 9.9.3.16), optional, IEI 5A.
-    pub t3412_value: Option<Octets>,
+    pub t3412_value: Option<nas_common::GprsTimer>,
     /// GUTI (clause 9.9.3.12), optional, IEI 50.
-    pub guti: Option<Octets>,
+    pub guti: Option<nas_eps_ie::EpsMobileIdentity>,
     /// TAI list (clause 9.9.3.33), optional, IEI 54.
-    pub tai_list: Option<Octets>,
+    pub tai_list: Option<nas_common::tai::TaiList<2>>,
     /// EPS bearer context status (clause 9.9.2.1), optional, IEI 57.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_eps_ie::EpsBearerContextStatus>,
     /// Location area identification (clause 9.9.2.2), optional, IEI 13.
-    pub location_area_identification: Option<Octets>,
+    pub location_area_identification: Option<nas_eps_ie::LocationAreaIdentification>,
     /// MS identity (clause 9.9.2.3), optional, IEI 23.
-    pub ms_identity: Option<Octets>,
+    pub ms_identity: Option<nas_eps_ie::MobileIdentity>,
     /// EMM cause (clause 9.9.3.9), optional, IEI 53.
-    pub emm_cause: Option<Octets>,
+    pub emm_cause: Option<nas_eps_ie::EmmCause>,
     /// T3402 value (clause 9.9.3.16), optional, IEI 17.
-    pub t3402_value: Option<Octets>,
+    pub t3402_value: Option<nas_common::GprsTimer>,
     /// T3423 value (clause 9.9.3.16), optional, IEI 59.
-    pub t3423_value: Option<Octets>,
+    pub t3423_value: Option<nas_common::GprsTimer>,
     /// Equivalent PLMNs (clause 9.9.2.8), optional, IEI 4A.
-    pub equivalent_plmns: Option<Octets>,
+    pub equivalent_plmns: Option<nas_common::info::PlmnList>,
     /// Emergency number list (clause 9.9.3.37), optional, IEI 34.
-    pub emergency_number_list: Option<Octets>,
+    pub emergency_number_list: Option<nas_common::info::EmergencyNumberList>,
     /// EPS network feature support (clause 9.9.3.12A), optional, IEI 64.
-    pub eps_network_feature_support: Option<Octets>,
+    pub eps_network_feature_support: Option<nas_eps_ie::EpsNetworkFeatureSupport>,
     /// Additional update result (clause 9.9.3.0A), optional, IEI F-.
-    pub additional_update_result: Option<Octets>,
+    pub additional_update_result: Option<nas_eps_ie::AdditionalUpdateResult>,
     /// T3412 extended value (clause 9.9.3.16B), optional, IEI 5E.
-    pub t3412_extended_value: Option<Octets>,
+    pub t3412_extended_value: Option<nas_common::GprsTimer3>,
     /// T3324 value (clause 9.9.3.16A), optional, IEI 6A.
-    pub t3324_value: Option<Octets>,
+    pub t3324_value: Option<nas_common::GprsTimer2>,
     /// Extended DRX parameters (clause 9.9.3.46), optional, IEI 6E.
-    pub extended_drx_parameters: Option<Octets>,
+    pub extended_drx_parameters: Option<nas_common::info::ExtendedDrxParameters>,
     /// Header compression configuration status (clause 9.9.4.27), optional, IEI 68.
     pub header_compression_configuration_status: Option<Octets>,
     /// DCN-ID (clause 9.9.3.48), optional, IEI 65.
     pub dcn_id: Option<Octets>,
     /// SMS services status (clause 9.9.3.4B), optional, IEI E-.
-    pub sms_services_status: Option<Octets>,
+    pub sms_services_status: Option<nas_eps_ie::SmsServicesStatus>,
     /// Non-3GPP NW policies (clause 9.9.3.49), optional, IEI D-.
     pub non_tgpp_nw_policies: Option<Octets>,
     /// T3448 value (clause 9.9.3.16A), optional, IEI 6B.
-    pub t3448_value: Option<Octets>,
+    pub t3448_value: Option<nas_common::GprsTimer2>,
     /// Network policy (clause 9.9.3.52), optional, IEI C-.
     pub network_policy: Option<Octets>,
     /// T3447 value (clause 9.9.3.16B), optional, IEI 6C.
-    pub t3447_value: Option<Octets>,
+    pub t3447_value: Option<nas_common::GprsTimer3>,
     /// Extended emergency number list (clause 9.9.3.37A), optional, IEI 7A.
-    pub extended_emergency_number_list: Option<Octets>,
+    pub extended_emergency_number_list: Option<nas_common::info::ExtendedEmergencyNumberList>,
     /// Ciphering key data (clause 9.9.3.56), optional, IEI 7C.
     pub ciphering_key_data: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
@@ -3795,12 +3805,13 @@ pub struct TrackingAreaUpdateAccept {
     /// EPS additional request result (clause 9.9.3.67), optional, IEI 37.
     pub eps_additional_request_result: Option<Octets>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service " (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// Maximum time offset (clause 9.9.3.16B), optional, IEI 39.
-    pub maximum_time_offset: Option<Octets>,
+    pub maximum_time_offset: Option<nas_common::GprsTimer3>,
     /// Unavailability configuration (clause 9.9.3.70), optional, IEI 1F.
     pub unavailability_configuration: Option<Octets>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
@@ -4176,7 +4187,7 @@ impl TrackingAreaUpdateAccept {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(eps_update_result: Octets) -> Self {
+    pub fn new(eps_update_result: nas_eps_ie::EpsUpdateResult) -> Self {
         Self {
             eps_update_result,
             t3412_value: None,
@@ -4542,18 +4553,19 @@ impl TrackingAreaUpdateComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrackingAreaUpdateReject {
     /// EMM cause (clause 9.9.3.9), mandatory.
-    pub emm_cause: Octets,
+    pub emm_cause: nas_eps_ie::EmmCause,
     /// T3346 value (clause 9.9.3.16A), optional, IEI 5F.
-    pub t3346_value: Option<Octets>,
+    pub t3346_value: Option<nas_common::GprsTimer2>,
     /// Extended EMM cause (clause 9.9.3.26A), optional, IEI A-.
     pub extended_emm_cause: Option<Octets>,
     /// Lower bound timer value (clause 9.9.3.16B), optional, IEI 1C.
-    pub lower_bound_timer_value: Option<Octets>,
+    pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service" (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
     pub access_technology_utilization_control: Option<Octets>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
@@ -4647,7 +4659,7 @@ impl TrackingAreaUpdateReject {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(emm_cause: Octets) -> Self {
+    pub fn new(emm_cause: nas_eps_ie::EmmCause) -> Self {
         Self {
             emm_cause,
             t3346_value: None,
@@ -4739,37 +4751,37 @@ impl TrackingAreaUpdateReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrackingAreaUpdateRequest {
     /// EPS update type (clause 9.9.3.14), mandatory.
-    pub eps_update_type: Octets,
+    pub eps_update_type: nas_eps_ie::EpsUpdateType,
     /// NAS key set identifier (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifier: Octets,
+    pub nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
     /// Old GUTI (clause 9.9.3.12), mandatory.
-    pub old_guti: Octets,
+    pub old_guti: nas_eps_ie::EpsMobileIdentity,
     /// Non-current native NAS key set identifier (clause 9.9.3.21), optional, IEI B-.
-    pub non_current_native_nas_key_set_identifier: Option<Octets>,
+    pub non_current_native_nas_key_set_identifier: Option<nas_eps_ie::NasKeySetIdentifier>,
     /// GPRS ciphering key sequence number (clause 9.9.3.4a), optional, IEI 8-.
     pub gprs_ciphering_key_sequence_number: Option<Octets>,
     /// Old P-TMSI signature (clause 9.9.3.26), optional, IEI 19.
     pub old_p_tmsi_signature: Option<Octets>,
     /// Additional GUTI (clause 9.9.3.12), optional, IEI 50.
-    pub additional_guti: Option<Octets>,
+    pub additional_guti: Option<nas_eps_ie::EpsMobileIdentity>,
     /// NonceUE (clause 9.9.3.25), optional, IEI 55.
-    pub nonceue: Option<Octets>,
+    pub nonceue: Option<nas_eps_ie::Nonce>,
     /// UE network capability (clause 9.9.3.34), optional, IEI 58.
-    pub ue_network_capability: Option<Octets>,
+    pub ue_network_capability: Option<nas_eps_ie::UeNetworkCapability>,
     /// Last visited registered TAI (clause 9.9.3.32), optional, IEI 52.
-    pub last_visited_registered_tai: Option<Octets>,
+    pub last_visited_registered_tai: Option<nas_common::tai::TaiEps>,
     /// DRX parameter (clause 9.9.3.8), optional, IEI 5C.
     pub drx_parameter: Option<Octets>,
     /// UE radio capability information update needed (clause 9.9.3.35), optional, IEI A-.
     pub ue_radio_capability_information_update_needed: Option<Octets>,
     /// EPS bearer context status (clause 9.9.2.1), optional, IEI 57.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_eps_ie::EpsBearerContextStatus>,
     /// MS network capability (clause 9.9.3.20), optional, IEI 31.
     pub ms_network_capability: Option<Octets>,
     /// Old location area identification (clause 9.9.2.2), optional, IEI 13.
-    pub old_location_area_identification: Option<Octets>,
+    pub old_location_area_identification: Option<nas_eps_ie::LocationAreaIdentification>,
     /// TMSI status (clause 9.9.3.31), optional, IEI 9-.
-    pub tmsi_status: Option<Octets>,
+    pub tmsi_status: Option<nas_eps_ie::TmsiStatus>,
     /// Mobile station classmark 2 (clause 9.9.2.4), optional, IEI 11.
     pub mobile_station_classmark_2: Option<Octets>,
     /// Mobile station classmark 3 (clause 9.9.2.5), optional, IEI 20.
@@ -4777,11 +4789,11 @@ pub struct TrackingAreaUpdateRequest {
     /// Supported Codecs (clause 9.9.2.10), optional, IEI 40.
     pub supported_codecs: Option<Octets>,
     /// Additional update type (clause 9.9.3.0B), optional, IEI F-.
-    pub additional_update_type: Option<Octets>,
+    pub additional_update_type: Option<nas_eps_ie::AdditionalUpdateType>,
     /// Voice domain preference and UE's usage setting (clause 9.9.3.44), optional, IEI 5D.
-    pub voice_domain_preference_and_ues_usage_setting: Option<Octets>,
+    pub voice_domain_preference_and_ues_usage_setting: Option<nas_eps_ie::VoiceDomainPreference>,
     /// Old GUTI type (clause 9.9.3.45), optional, IEI E-.
-    pub old_guti_type: Option<Octets>,
+    pub old_guti_type: Option<nas_eps_ie::GutiType>,
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// MS network feature support (clause 9.9.3.20A), optional, IEI C-.
@@ -4789,11 +4801,11 @@ pub struct TrackingAreaUpdateRequest {
     /// TMSI based NRI container (clause 9.9.3.24A), optional, IEI 10.
     pub tmsi_based_nri_container: Option<Octets>,
     /// T3324 value (clause 9.9.3.16), optional, IEI 6A.
-    pub t3324_value: Option<Octets>,
+    pub t3324_value: Option<nas_common::GprsTimer>,
     /// T3412 extended value (clause 9.9.3.16B), optional, IEI 5E.
-    pub t3412_extended_value: Option<Octets>,
+    pub t3412_extended_value: Option<nas_common::GprsTimer3>,
     /// Extended DRX parameters (clause 9.9.3.46), optional, IEI 6E.
-    pub extended_drx_parameters: Option<Octets>,
+    pub extended_drx_parameters: Option<nas_common::info::ExtendedDrxParameters>,
     /// UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
     pub ue_additional_security_capability: Option<Octets>,
     /// UE status (clause 9.9.3.54), optional, IEI 6D.
@@ -4803,7 +4815,7 @@ pub struct TrackingAreaUpdateRequest {
     /// N1 UE network capability (clause 9.9.3.57), optional, IEI 32.
     pub n1_ue_network_capability: Option<Octets>,
     /// UE radio capability ID availability (clause 9.9.3.58), optional, IEI 34.
-    pub ue_radio_capability_id_availability: Option<Octets>,
+    pub ue_radio_capability_id_availability: Option<nas_eps_ie::RadioCapabilityIdAvailability>,
     /// Requested WUS assistance information (clause 9.9.3.62), optional, IEI 35.
     pub requested_wus_assistance_information: Option<Octets>,
     /// DRX parameter in NB-S1 mode (clause 9.9.3.63), optional, IEI 36.
@@ -4817,7 +4829,7 @@ pub struct TrackingAreaUpdateRequest {
     /// Unavailability information (clause 9.9.3.69), optional, IEI 30.
     pub unavailability_information: Option<Octets>,
     /// UE determined PLMN with disaster condition (clause 9.9.3.77), optional, IEI 26.
-    pub ue_determined_plmn_with_disaster_condition: Option<Octets>,
+    pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -5155,7 +5167,11 @@ impl TrackingAreaUpdateRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(eps_update_type: Octets, nas_key_set_identifier: Octets, old_guti: Octets) -> Self {
+    pub fn new(
+        eps_update_type: nas_eps_ie::EpsUpdateType,
+        nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
+        old_guti: nas_eps_ie::EpsMobileIdentity,
+    ) -> Self {
         Self {
             eps_update_type,
             nas_key_set_identifier,
@@ -5711,15 +5727,15 @@ impl UplinkGenericNasTransport {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ControlPlaneServiceRequest {
     /// Control plane service type (clause 9.9.3.47), mandatory.
-    pub control_plane_service_type: Octets,
+    pub control_plane_service_type: nas_eps_ie::ControlPlaneServiceType,
     /// NAS key set identifier (clause 9.9.3.21), mandatory.
-    pub nas_key_set_identifier: Octets,
+    pub nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
     /// ESM message container (clause 9.9.3.15), optional, IEI 78.
     pub esm_message_container: Option<Octets>,
     /// NAS message container (clause 9.9.3.22), optional, IEI 67.
     pub nas_message_container: Option<Octets>,
     /// EPS bearer context status (clause 9.9.2.1), optional, IEI 57.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_eps_ie::EpsBearerContextStatus>,
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
@@ -5807,7 +5823,10 @@ impl ControlPlaneServiceRequest {
     ];
 
     /// The message with its mandatory elements.
-    pub fn new(control_plane_service_type: Octets, nas_key_set_identifier: Octets) -> Self {
+    pub fn new(
+        control_plane_service_type: nas_eps_ie::ControlPlaneServiceType,
+        nas_key_set_identifier: nas_eps_ie::NasKeySetIdentifier,
+    ) -> Self {
         Self {
             control_plane_service_type,
             nas_key_set_identifier,
@@ -5892,16 +5911,17 @@ impl ControlPlaneServiceRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ServiceAccept {
     /// EPS bearer context status (clause 9.9.2.1), optional, IEI 57.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_eps_ie::EpsBearerContextStatus>,
     /// T3448 value (clause 9.9.3.16A), optional, IEI 6B.
-    pub t3448_value: Option<Octets>,
+    pub t3448_value: Option<nas_common::GprsTimer2>,
     /// EPS additional request result (clause 9.9.3.67), optional, IEI 37.
     pub eps_additional_request_result: Option<Octets>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<2>>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for regional provision of service" (clause 9.9.3.33), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<2>>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Elements that were received and not used; written back after the others.

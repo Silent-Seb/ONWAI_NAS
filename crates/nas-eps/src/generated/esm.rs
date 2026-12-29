@@ -1040,7 +1040,7 @@ pub struct BearerResourceAllocationReject {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<Octets>,
     /// Back-off timer value (clause 9.9.3.16B), optional, IEI 37.
-    pub back_off_timer_value: Option<Octets>,
+    pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Re-attempt indicator (clause 9.9.4.13A), optional, IEI 6B.
     pub re_attempt_indicator: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
@@ -1375,7 +1375,7 @@ pub struct BearerResourceModificationReject {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<Octets>,
     /// Back-off timer value (clause 9.9.3.16B), optional, IEI 37.
-    pub back_off_timer_value: Option<Octets>,
+    pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Re-attempt indicator (clause 9.9.4.13A), optional, IEI 6B.
     pub re_attempt_indicator: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
@@ -1827,7 +1827,7 @@ pub struct DeactivateEpsBearerContextRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<Octets>,
     /// T3396 value (clause 9.9.3.16B), optional, IEI 37.
-    pub t3396_value: Option<Octets>,
+    pub t3396_value: Option<nas_common::GprsTimer3>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
     pub wlan_offload_indication: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
@@ -2744,7 +2744,7 @@ pub struct PdnConnectivityReject {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<Octets>,
     /// Back-off timer value (clause 9.9.3.16B), optional, IEI 37.
-    pub back_off_timer_value: Option<Octets>,
+    pub back_off_timer_value: Option<nas_common::GprsTimer3>,
     /// Re-attempt indicator (clause 9.9.4.13A), optional, IEI 6B.
     pub re_attempt_indicator: Option<Octets>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.

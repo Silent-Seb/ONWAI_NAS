@@ -180,76 +180,76 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | D.6.7 | UE policy network classmark | - |
 | D.6.8 | VPS URSP configuration | - |
 
-## TS 24.301: 0 of 131 typed
+## TS 24.301: 47 of 131 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
 | 9.3.3.76 | List of PLMNs to be used in disaster condition | - |
 | 9.9.2.0 | Additional information | - |
 | 9.9.2.0A | Device properties | - |
-| 9.9.2.1 | EPS bearer context status | - |
+| 9.9.2.1 | EPS bearer context status | `nas_eps_ie::EpsBearerContextStatus` |
 | 9.9.2.10 | Supported Codec List | - |
-| 9.9.2.2 | Location area identification | - |
-| 9.9.2.3 | Mobile identity | - |
+| 9.9.2.2 | Location area identification | `nas_eps_ie::LocationAreaIdentification` |
+| 9.9.2.3 | Mobile identity | `nas_eps_ie::MobileIdentity` |
 | 9.9.2.4 | Mobile station classmark 2 | - |
 | 9.9.2.5 | Mobile station classmark 3 | - |
-| 9.9.2.8 | PLMN list | - |
-| 9.9.3.0A | Additional update result | - |
-| 9.9.3.0B | Additional update type | - |
-| 9.9.3.1 | Authentication failure parameter | - |
-| 9.9.3.10 | EPS attach result | - |
-| 9.9.3.11 | EPS attach type | - |
-| 9.9.3.12 | EPS mobile identity | - |
-| 9.9.3.12A | EPS network feature support | - |
-| 9.9.3.13 | EPS update result | - |
-| 9.9.3.14 | EPS update type | - |
+| 9.9.2.8 | PLMN list | `nas_common::info::PlmnList` |
+| 9.9.3.0A | Additional update result | `nas_eps_ie::AdditionalUpdateResult` |
+| 9.9.3.0B | Additional update type | `nas_eps_ie::AdditionalUpdateType` |
+| 9.9.3.1 | Authentication failure parameter | `nas_eps_ie::Auts` |
+| 9.9.3.10 | EPS attach result | `nas_eps_ie::EpsAttachResult` |
+| 9.9.3.11 | EPS attach type | `nas_eps_ie::EpsAttachType` |
+| 9.9.3.12 | EPS mobile identity | `nas_eps_ie::EpsMobileIdentity` |
+| 9.9.3.12A | EPS network feature support | `nas_eps_ie::EpsNetworkFeatureSupport` |
+| 9.9.3.13 | EPS update result | `nas_eps_ie::EpsUpdateResult` |
+| 9.9.3.14 | EPS update type | `nas_eps_ie::EpsUpdateType` |
 | 9.9.3.15 | ESM message container | - |
-| 9.9.3.16 | GPRS timer 2 | - |
-| 9.9.3.16A | GPRS timer 2 | - |
-| 9.9.3.16B | GPRS timer 3 | - |
-| 9.9.3.17 | Identity type 2 | - |
-| 9.9.3.18 | IMEISV request | - |
-| 9.9.3.2 | Authentication parameter AUTN | - |
+| 9.9.3.16 | GPRS timer 2 | `nas_common::GprsTimer` |
+| 9.9.3.16A | GPRS timer 2 | `nas_common::GprsTimer2` |
+| 9.9.3.16B | GPRS timer 3 | `nas_common::GprsTimer3` |
+| 9.9.3.17 | Identity type 2 | `nas_eps_ie::IdentityType2` |
+| 9.9.3.18 | IMEISV request | `nas_eps_ie::ImeisvRequest` |
+| 9.9.3.2 | Authentication parameter AUTN | `nas_eps_ie::Autn` |
 | 9.9.3.20 | MS network capability | - |
 | 9.9.3.20A | MS network feature support | - |
-| 9.9.3.21 | NAS key set identifier | - |
+| 9.9.3.21 | NAS key set identifier | `nas_eps_ie::NasKeySetIdentifier` |
 | 9.9.3.22 | NAS message container | - |
-| 9.9.3.23 | NAS security algorithms | - |
-| 9.9.3.24 | Network name | - |
+| 9.9.3.23 | NAS security algorithms | `nas_eps_ie::NasSecurityAlgorithms` |
+| 9.9.3.24 | Network name | `nas_common::info::NetworkName` |
 | 9.9.3.24A | Network resource identifier container | - |
-| 9.9.3.25 | Nonce | - |
+| 9.9.3.25 | Nonce | `nas_eps_ie::Nonce` |
 | 9.9.3.25A | Paging identity | - |
 | 9.9.3.26 | P-TMSI signature | - |
 | 9.9.3.26A | Extended EMM cause | - |
-| 9.9.3.27 | Service type | - |
-| 9.9.3.29 | Time zone | - |
-| 9.9.3.3 | Authentication parameter RAND | - |
-| 9.9.3.30 | Time zone and time | - |
-| 9.9.3.31 | TMSI status | - |
-| 9.9.3.32 | Tracking area identity | - |
-| 9.9.3.33 | Tracking area identity list | - |
-| 9.9.3.34 | UE network capability | - |
+| 9.9.3.27 | Service type | `nas_eps_ie::ServiceType` |
+| 9.9.3.29 | Time zone | `nas_common::info::TimeZone` |
+| 9.9.3.3 | Authentication parameter RAND | `nas_eps_ie::Rand` |
+| 9.9.3.30 | Time zone and time | `nas_common::info::TimeZoneAndTime` |
+| 9.9.3.31 | TMSI status | `nas_eps_ie::TmsiStatus` |
+| 9.9.3.32 | Tracking area identity | `nas_common::tai::TaiEps` |
+| 9.9.3.33 | Tracking area identity list | `nas_common::tai::TaiList<2>` |
+| 9.9.3.34 | UE network capability | `nas_eps_ie::UeNetworkCapability` |
 | 9.9.3.35 | UE radio capability information update needed | - |
-| 9.9.3.36 | UE security capability | - |
-| 9.9.3.37 | Emergency number list | - |
-| 9.9.3.37A | Extended emergency number list | - |
+| 9.9.3.36 | UE security capability | `nas_eps_ie::UeSecurityCapability` |
+| 9.9.3.37 | Emergency number list | `nas_common::info::EmergencyNumberList` |
+| 9.9.3.37A | Extended emergency number list | `nas_common::info::ExtendedEmergencyNumberList` |
 | 9.9.3.38 | CLI | - |
 | 9.9.3.39 | SS Code | - |
 | 9.9.3.3A | Access technology utilization control | - |
-| 9.9.3.4 | Authentication response parameter | - |
+| 9.9.3.4 | Authentication response parameter | `nas_eps_ie::AuthenticationResponseParameter` |
 | 9.9.3.40 | LCS indicator | - |
 | 9.9.3.41 | LCS client identity | - |
 | 9.9.3.42 | Generic message container type | - |
 | 9.9.3.43 | Generic message container | - |
-| 9.9.3.44 | Voice domain preference and UE's usage setting | - |
-| 9.9.3.45 | GUTI type | - |
-| 9.9.3.46 | Extended DRX parameters | - |
-| 9.9.3.47 | Control plane service type | - |
+| 9.9.3.44 | Voice domain preference and UE's usage setting | `nas_eps_ie::VoiceDomainPreference` |
+| 9.9.3.45 | GUTI type | `nas_eps_ie::GutiType` |
+| 9.9.3.46 | Extended DRX parameters | `nas_common::info::ExtendedDrxParameters` |
+| 9.9.3.47 | Control plane service type | `nas_eps_ie::ControlPlaneServiceType` |
 | 9.9.3.48 | DCN-ID | - |
 | 9.9.3.49 | Non-3GPP NW provided policies | - |
-| 9.9.3.4B | SMS services status | - |
+| 9.9.3.4B | SMS services status | `nas_eps_ie::SmsServicesStatus` |
 | 9.9.3.4a | Ciphering key sequence number | - |
-| 9.9.3.5 | CSFB response | - |
+| 9.9.3.5 | CSFB response | `nas_eps_ie::CsfbResponse` |
 | 9.9.3.50 | HashMME | - |
 | 9.9.3.51 | Replayed NAS message container | - |
 | 9.9.3.52 | Network policy | - |
@@ -258,9 +258,9 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.55 | Additional information requested | - |
 | 9.9.3.56 | Ciphering key data | - |
 | 9.9.3.57 | N1 UE network capability | - |
-| 9.9.3.58 | UE radio capability ID availability | - |
+| 9.9.3.58 | UE radio capability ID availability | `nas_eps_ie::RadioCapabilityIdAvailability` |
 | 9.9.3.59 | UE radio capability ID request | - |
-| 9.9.3.6 | Daylight saving time | - |
+| 9.9.3.6 | Daylight saving time | `nas_common::info::DaylightSavingTime` |
 | 9.9.3.60 | UE radio capability ID | - |
 | 9.9.3.61 | UE radio capability ID deletion indication | - |
 | 9.9.3.62 | WUS assistance information | - |
@@ -270,17 +270,17 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.66 | Paging restriction | - |
 | 9.9.3.67 | EPS additional request result | - |
 | 9.9.3.69 | Unavailability information | - |
-| 9.9.3.7 | Detach type | - |
+| 9.9.3.7 | Detach type | `nas_eps_ie::DetachType` |
 | 9.9.3.70 | Unavailability configuration | - |
 | 9.9.3.71 | UE information request | - |
 | 9.9.3.72 | UE coarse location information | - |
 | 9.9.3.73 | S&F satellite operation parameters | - |
 | 9.9.3.75 | Registration wait range | - |
-| 9.9.3.76 | List of PLMNs to be used in disaster condition | - |
-| 9.9.3.77 | PLMN identity | - |
+| 9.9.3.76 | List of PLMNs to be used in disaster condition | `nas_common::info::PlmnList` |
+| 9.9.3.77 | PLMN identity | `nas_common::PlmnId` |
 | 9.9.3.78 | MO-SMS2ERC configuration | - |
 | 9.9.3.8 | DRX parameter | - |
-| 9.9.3.9 | EMM cause | - |
+| 9.9.3.9 | EMM cause | `nas_eps_ie::EmmCause` |
 | 9.9.4.1 | Access point name | - |
 | 9.9.4.10 | PDN type | - |
 | 9.9.4.11 | Protocol configuration options | - |

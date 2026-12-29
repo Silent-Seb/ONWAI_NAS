@@ -98,7 +98,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **5. 5GMM IEs B**: S-NSSAI and NSSAI lists, TAI and service area lists, LADN, network name, time, emergency numbers, payload container (with its multiple-payload entries) and small elements. The remaining elements are carried as octets; [`docs/ie-coverage.md`](docs/ie-coverage.md) lists them.
 - [x] **6. 5GSM IEs**: QoS rules and flow descriptions, session AMBR, PDU address, 5GSM cause and capability, SSC and session types, mapped EPS bearer contexts, protocol configuration options by direction. Containers of later releases stay octets ([`docs/ie-coverage.md`](docs/ie-coverage.md)).
 - [x] **7. `nas-5gs` receive rules and checks**: `receive()` applies clause 7 of TS 24.501 as far as no state is needed and names the cause and the answering message.
-- [ ] **8. EMM IEs**.
+- [x] **8. EMM IEs**: EPS mobile identity, mobile identity, capabilities, EMM cause, security, attach, update, detach and service types (`nas-eps-ie`), with tracking area lists, names, times and timers shared through `nas-common`.
 - [ ] **9. ESM IEs**.
 - [ ] **10. `nas-eps` receive rules and checks**.
 - [ ] **11. `onwai-nas` facade and security**, including initial NAS message containers.
