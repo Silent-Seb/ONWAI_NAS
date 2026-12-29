@@ -12,6 +12,7 @@ pub mod psi;
 pub mod registration;
 pub mod security;
 pub mod slicing;
+pub mod transport;
 
 pub use areas::{Ladn, LadnIndication, LadnInformation};
 pub use capability::{
@@ -34,3 +35,9 @@ pub use security::{
     ImeisvRequest, NasKeySetIdentifier, NasSecurityAlgorithms,
 };
 pub use slicing::{Nssai, RejectedNssai, RejectedSNssai, SNssai};
+pub use transport::{
+    ControlPlaneServiceType, MaPduSessionInformation, NbN1DrxParameters, PayloadContainer,
+    PayloadEntry, PriorityIndicator, RadioCapabilityIdDeletion, ReactivationResultErrorCause,
+    RegistrationWaitRange, ReleaseAssistanceIndication, Snpn, SnpnList,
+    TruncatedStmsiConfiguration,
+};

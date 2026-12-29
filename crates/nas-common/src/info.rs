@@ -286,3 +286,108 @@ impl IeValue for EmergencyNumberList {
         }])
     }
 }
+
+/// One entry of an extended emergency number list: the digits and the sub-services of its emergency service URN.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct ExtendedEmergencyNumber {
+    pub digits: String,
+    /// ASCII labels separated by dots, for example `gas`; empty for plain `urn:service:sos`.
+    pub sub_services: Vec<u8>,
+}
+
+/// Extended emergency number list (TS 24.301 clause 9.9.3.37A).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+pub struct ExtendedEmergencyNumberList {
+    /// The list is valid only in the country of the sending network (EENLV).
+    pub only_in_this_country: bool,
+    pub numbers: Vec<ExtendedEmergencyNumber>,
+}
+
+impl IeValue for ExtendedEmergencyNumberList {
+    fn decode(value: &[u8]) -> Result<Self, Error> {
+        let mut r = Reader::new(value);
+        let only_in_this_country = r.u8()? & 0x01 != 0;
+        let mut numbers = Vec::new();
+        while !r.is_empty() {
+            let digits = bcd::decode(r.lv()?)?;
+            numbers.push(ExtendedEmergencyNumber {
+                digits,
+                sub_services: r.lv()?.to_vec(),
+            });
+        }
+        Ok(Self {
+            only_in_this_country,
+            numbers,
+        })
+    }
+
+    fn encode(&self, w: &mut Writer) -> Result<(), Error> {
+        w.u8(u8::from(self.only_in_this_country));
+        for n in &self.numbers {
+            let digits = bcd::encode(&n.digits)?;
+            w.lv(|w| {
+                w.bytes(&digits);
+                Ok(())
+            })?;
+            w.lv(|w| {
+                w.bytes(&n.sub_services);
+                Ok(())
+            })?;
+        }
+        Ok(())
+    }
+
+    fn sample(_: usize) -> Self {
+        let number = ExtendedEmergencyNumber {
+            digits: "112".into(),
+            sub_services: b"police".to_vec(),
+        };
+        Self {
+            only_in_this_country: false,
+            numbers: vec![number],
+        }
+    }
+}
+
+/// Extended DRX parameters (TS 24.008 clause 10.5.5.32).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct ExtendedDrxParameters {
+    /// Paging time window, 4 bits.
+    pub paging_time_window: u8,
+    /// eDRX value, 4 bits.
+    pub edrx_value: u8,
+    pub extended_paging_time_window: Option<u8>,
+}
+
+impl IeValue for ExtendedDrxParameters {
+    fn decode(value: &[u8]) -> Result<Self, Error> {
+        let mut r = Reader::new(value);
+        let v = r.u8()?;
+        Ok(Self {
+            paging_time_window: v >> 4,
+            edrx_value: v & 0x0F,
+            extended_paging_time_window: r.rest().first().copied(),
+        })
+    }
+
+    fn encode(&self, w: &mut Writer) -> Result<(), Error> {
+        if self.paging_time_window > 0x0F || self.edrx_value > 0x0F {
+            return Err(Error::Invalid {
+                what: "extended DRX parameters",
+            });
+        }
+        w.u8(self.paging_time_window << 4 | self.edrx_value);
+        if let Some(v) = self.extended_paging_time_window {
+            w.u8(v);
+        }
+        Ok(())
+    }
+
+    fn sample(_: usize) -> Self {
+        Self {
+            paging_time_window: 1,
+            edrx_value: 2,
+            extended_paging_time_window: None,
+        }
+    }
+}

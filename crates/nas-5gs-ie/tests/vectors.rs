@@ -218,3 +218,43 @@ fn time_and_names() {
     assert_eq!((e.0[0].category, e.0[0].digits.as_str()), (1, "112"));
     assert_eq!(e.to_value().unwrap(), [0x03, 0x01, 0x11, 0xF2]);
 }
+
+#[test]
+fn transport_elements() {
+    // figures 9.11.3.39.2 to .4: one entry of type 1 (N1 SM information) with PDU session ID (IEI 12) 5
+    let value = [0x01, 0x00, 0x06, 0x11, 0x12, 0x01, 0x05, 0x2E, 0x01];
+    let entry = PayloadEntry {
+        payload_type: 1,
+        optional: vec![(0x12, vec![5])],
+        contents: vec![0x2E, 0x01],
+    };
+    assert_eq!(
+        PayloadContainer(value.to_vec()).entries().unwrap(),
+        vec![entry.clone()]
+    );
+    assert_eq!(PayloadContainer::from_entries(&[entry]).unwrap().0, value);
+    check(&[0x05, 0x1A], ReactivationResultErrorCause(vec![(5, 26)]));
+    check(
+        &[0x32],
+        TruncatedStmsiConfiguration {
+            amf_set_id_bits: 3,
+            amf_pointer_bits: 2,
+        },
+    );
+}
+
+#[test]
+fn extended_emergency_numbers() {
+    use nas_common::info::ExtendedEmergencyNumberList;
+    let value = [0x01, 0x02, 0x11, 0xF2, 0x03, b'g', b'a', b's'];
+    let list = ExtendedEmergencyNumberList::decode(&value).unwrap();
+    assert!(list.only_in_this_country);
+    assert_eq!(
+        (
+            list.numbers[0].digits.as_str(),
+            list.numbers[0].sub_services.as_slice()
+        ),
+        ("112", &b"gas"[..])
+    );
+    assert_eq!(list.to_value().unwrap(), value);
+}

@@ -95,7 +95,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **2. `nas-wire` and `nas-common`**: IE formats and unknown-IEI rules of TS 24.007, message headers; PLMN, GPRS timers, APN/DNN, protocol configuration options, traffic flow template.
 - [x] **3. Generator and message skeletons**: `cargo xtask gen | check` writes `nas-5gs` (61 messages) and `nas-eps` (61 messages) from the model; IE contents are still raw octets; every message round-trips fully populated.
 - [x] **4. 5GMM IEs A**: 5GS mobile identity, identity, registration and de-registration types, service and payload container types, 5GMM cause, ngKSI, security algorithms, authentication parameters, 5GMM and UE security capabilities, network feature support, PDU session bitmaps, GPRS timers (`nas-5gs-ie`).
-- [ ] **5. 5GMM IEs B**: slicing, areas, containers, the rest.
+- [x] **5. 5GMM IEs B**: S-NSSAI and NSSAI lists, TAI and service area lists, LADN, network name, time, emergency numbers, payload container (with its multiple-payload entries) and small elements. The remaining elements are carried as octets; [`docs/ie-coverage.md`](docs/ie-coverage.md) lists them.
 - [ ] **6. 5GSM IEs**: QoS rules and flow descriptions, session AMBR, addresses, containers.
 - [ ] **7. `nas-5gs` receive rules and checks**.
 - [ ] **8. EMM IEs**.

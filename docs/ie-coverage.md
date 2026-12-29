@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 56 of 171 typed
+## TS 24.501: 70 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -45,7 +45,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.18A | CAG information list | - |
 | 9.11.3.18B | CIoT small data container | - |
 | 9.11.3.18C | Ciphering key data | - |
-| 9.11.3.18D | Control plane service type | - |
+| 9.11.3.18D | Control plane service type | `nas_5gs_ie::ControlPlaneServiceType` |
 | 9.11.3.19 | Daylight saving time | `nas_common::info::DaylightSavingTime` |
 | 9.11.3.2 | 5GMM cause | `nas_5gs_ie::FivegmmCause` |
 | 9.11.3.20 | De-registration type | `nas_5gs_ie::DeregistrationType` |
@@ -53,15 +53,15 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.23A | EPS bearer context status | `nas_5gs_ie::PsiBitmap` |
 | 9.11.3.24 | EPS NAS message container | - |
 | 9.11.3.25 | EPS NAS security algorithms | - |
-| 9.11.3.26 | Extended emergency number list | - |
-| 9.11.3.26A | Extended DRX parameters | - |
+| 9.11.3.26 | Extended emergency number list | `nas_common::info::ExtendedEmergencyNumberList` |
+| 9.11.3.26A | Extended DRX parameters | `nas_common::info::ExtendedDrxParameters` |
 | 9.11.3.28 | IMEISV request | `nas_5gs_ie::ImeisvRequest` |
 | 9.11.3.29 | LADN indication | `nas_5gs_ie::LadnIndication` |
 | 9.11.3.2A | 5GS DRX parameters | `nas_5gs_ie::FivegsDrxParameters` |
 | 9.11.3.3 | 5GS identity type | `nas_5gs_ie::FivegsIdentityType` |
 | 9.11.3.30 | LADN information | `nas_5gs_ie::LadnInformation` |
 | 9.11.3.31 | MICO indication | `nas_5gs_ie::MicoIndication` |
-| 9.11.3.31A | MA PDU session information | - |
+| 9.11.3.31A | MA PDU session information | `nas_5gs_ie::MaPduSessionInformation` |
 | 9.11.3.31B | Mapped NSSAI | - |
 | 9.11.3.31C | Mobile station classmark 2 | - |
 | 9.11.3.32 | NAS key set identifier | `nas_5gs_ie::NasKeySetIdentifier` |
@@ -73,16 +73,16 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.37 | NSSAI | `nas_5gs_ie::Nssai` |
 | 9.11.3.37A | NSSAI inclusion mode | `nas_5gs_ie::NssaiInclusionMode` |
 | 9.11.3.38 | Operator-defined access category definitions | - |
-| 9.11.3.39 | Payload container | - |
+| 9.11.3.39 | Payload container | `nas_5gs_ie::PayloadContainer` |
 | 9.11.3.4 | 5GS mobile identity | `nas_5gs_ie::FivegsMobileIdentity` |
 | 9.11.3.40 | Payload container type | `nas_5gs_ie::PayloadContainerType` |
 | 9.11.3.41 | PDU session identity 2 | `nas_5gs_ie::PduSessionIdentity2` |
 | 9.11.3.42 | PDU session reactivation result | `nas_5gs_ie::PsiBitmap` |
-| 9.11.3.43 | PDU session reactivation result error cause | - |
+| 9.11.3.43 | PDU session reactivation result error cause | `nas_5gs_ie::ReactivationResultErrorCause` |
 | 9.11.3.44 | PDU session status | `nas_5gs_ie::PsiBitmap` |
 | 9.11.3.45 | PLMN list | `nas_common::info::PlmnList` |
 | 9.11.3.46 | Rejected NSSAI | `nas_5gs_ie::RejectedNssai` |
-| 9.11.3.46A | Release assistance indication | - |
+| 9.11.3.46A | Release assistance indication | `nas_5gs_ie::ReleaseAssistanceIndication` |
 | 9.11.3.47 | Request type | `nas_5gs_ie::RequestType` |
 | 9.11.3.48 | S1 UE network capability | - |
 | 9.11.3.48A | S1 UE security capability | `nas_5gs_ie::S1UeSecurityCapability` |
@@ -100,12 +100,12 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.57 | Uplink data status | `nas_5gs_ie::PsiBitmap` |
 | 9.11.3.6 | 5GS registration result | `nas_5gs_ie::FivegsRegistrationResult` |
 | 9.11.3.68 | UE radio capability ID | - |
-| 9.11.3.69 | UE radio capability ID deletion indication | - |
+| 9.11.3.69 | UE radio capability ID deletion indication | `nas_5gs_ie::RadioCapabilityIdDeletion` |
 | 9.11.3.7 | 5GS registration type | `nas_5gs_ie::FivegsRegistrationType` |
-| 9.11.3.70 | Truncated 5G-S-TMSI configuration | - |
+| 9.11.3.70 | Truncated 5G-S-TMSI configuration | `nas_5gs_ie::TruncatedStmsiConfiguration` |
 | 9.11.3.71 | WUS assistance information | - |
 | 9.11.3.72 | N5GC indication | - |
-| 9.11.3.73 | NB-N1 mode DRX parameters | - |
+| 9.11.3.73 | NB-N1 mode DRX parameters | `nas_5gs_ie::NbN1DrxParameters` |
 | 9.11.3.74 | Additional configuration indication | - |
 | 9.11.3.75 | Extended rejected NSSAI | - |
 | 9.11.3.76 | UE request type | - |
@@ -115,8 +115,8 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.80 | PEIPS assistance information | - |
 | 9.11.3.81 | 5GS additional request result | - |
 | 9.11.3.82 | NSSRG information | - |
-| 9.11.3.83 | List of PLMNs to be used in disaster condition | - |
-| 9.11.3.84 | Registration wait range | - |
+| 9.11.3.83 | List of PLMNs to be used in disaster condition | `nas_common::info::PlmnList` |
+| 9.11.3.84 | Registration wait range | `nas_5gs_ie::RegistrationWaitRange` |
 | 9.11.3.85 | PLMN identity | `nas_common::PlmnId` |
 | 9.11.3.86 | Extended CAG information list | - |
 | 9.11.3.87 | NSAG information | - |
@@ -124,8 +124,8 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.89 | Relay key request parameters | - |
 | 9.11.3.9 | 5GS tracking area identity list | `nas_common::tai::TaiList<3>` |
 | 9.11.3.90 | Relay key response parameters | - |
-| 9.11.3.91 | Priority indicator | - |
-| 9.11.3.92 | SNPN list | - |
+| 9.11.3.91 | Priority indicator | `nas_5gs_ie::PriorityIndicator` |
+| 9.11.3.92 | SNPN list | `nas_5gs_ie::SnpnList` |
 | 9.11.3.93 | N3IWF identifier | - |
 | 9.11.3.94 | TNAN information | - |
 | 9.11.3.95 | RAN timing synchronization | - |
