@@ -58,15 +58,15 @@ pub struct AttachAccept {
     /// Ciphering key data (clause 9.9.3.56), optional, IEI 7C.
     pub ciphering_key_data: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.9.3.61), optional, IEI B-.
     pub ue_radio_capability_id_deletion_indication: Option<Octets>,
     /// Negotiated WUS assistance information (clause 9.9.3.62), optional, IEI 35.
     pub negotiated_wus_assistance_information: Option<Octets>,
     /// Negotiated DRX parameter in NB-S1 mode (clause 9.9.3.63), optional, IEI 36.
-    pub negotiated_drx_parameter_in_nb_s1_mode: Option<Octets>,
+    pub negotiated_drx_parameter_in_nb_s1_mode: Option<nas_common::small::NbS1DrxParameter>,
     /// Negotiated IMSI offset (clause 9.9.3.64), optional, IEI 38.
-    pub negotiated_imsi_offset: Option<Octets>,
+    pub negotiated_imsi_offset: Option<nas_common::small::ImsiOffset>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming:
         Option<nas_common::tai::TaiList<2>>,
@@ -1062,9 +1062,9 @@ pub struct AttachRequest {
     /// Requested WUS assistance information (clause 9.9.3.62), optional, IEI 35.
     pub requested_wus_assistance_information: Option<Octets>,
     /// DRX parameter in NB-S1 mode (clause 9.9.3.63), optional, IEI 36.
-    pub drx_parameter_in_nb_s1_mode: Option<Octets>,
+    pub drx_parameter_in_nb_s1_mode: Option<nas_common::small::NbS1DrxParameter>,
     /// Requested IMSI offset (clause 9.9.3.64), optional, IEI 38.
-    pub requested_imsi_offset: Option<Octets>,
+    pub requested_imsi_offset: Option<nas_common::small::ImsiOffset>,
     /// UE determined PLMN with disaster condition (clause 9.9.3.77), optional, IEI 26.
     pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Elements that were received and not used; written back after the others.
@@ -2647,7 +2647,7 @@ pub struct ExtendedServiceRequest {
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
-    pub ue_request_type: Option<Octets>,
+    pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
     pub paging_restriction: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -2824,7 +2824,7 @@ pub struct GutiReallocationCommand {
     /// DCN-ID (clause 9.9.3.48), optional, IEI 65.
     pub dcn_id: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.9.3.61), optional, IEI B-.
     pub ue_radio_capability_id_deletion_indication: Option<Octets>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
@@ -3142,7 +3142,7 @@ pub struct SecurityModeCommand {
     /// NonceMME (clause 9.9.3.25), optional, IEI 56.
     pub noncemme: Option<nas_eps_ie::Nonce>,
     /// HashMME (clause 9.9.3.50), optional, IEI 4F.
-    pub hashmme: Option<Octets>,
+    pub hashmme: Option<nas_common::small::HashMme>,
     /// Replayed UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
     pub replayed_ue_additional_security_capability: Option<Octets>,
     /// UE radio capability ID request (clause 9.9.3.59), optional, IEI 37.
@@ -3368,7 +3368,7 @@ pub struct SecurityModeComplete {
     /// Replayed NAS message container (clause 9.9.3.51), optional, IEI 79.
     pub replayed_nas_message_container: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE coarse location information (clause 9.9.3.72), optional, IEI 67.
     pub ue_coarse_location_information: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -3801,15 +3801,15 @@ pub struct TrackingAreaUpdateAccept {
     /// Ciphering key data (clause 9.9.3.56), optional, IEI 7C.
     pub ciphering_key_data: Option<Octets>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.9.3.61), optional, IEI B-.
     pub ue_radio_capability_id_deletion_indication: Option<Octets>,
     /// Negotiated WUS assistance information (clause 9.9.3.62), optional, IEI 35.
     pub negotiated_wus_assistance_information: Option<Octets>,
     /// Negotiated DRX parameter in NB-S1 mode (clause 9.9.3.63), optional, IEI 36.
-    pub negotiated_drx_parameter_in_nb_s1_mode: Option<Octets>,
+    pub negotiated_drx_parameter_in_nb_s1_mode: Option<nas_common::small::NbS1DrxParameter>,
     /// Negotiated IMSI offset (clause 9.9.3.64), optional, IEI 38.
-    pub negotiated_imsi_offset: Option<Octets>,
+    pub negotiated_imsi_offset: Option<nas_common::small::ImsiOffset>,
     /// EPS additional request result (clause 9.9.3.67), optional, IEI 37.
     pub eps_additional_request_result: Option<Octets>,
     /// Forbidden TAI(s) for the list of "forbidden tracking areas for roaming" (clause 9.9.3.33), optional, IEI 1D.
@@ -4829,11 +4829,11 @@ pub struct TrackingAreaUpdateRequest {
     /// Requested WUS assistance information (clause 9.9.3.62), optional, IEI 35.
     pub requested_wus_assistance_information: Option<Octets>,
     /// DRX parameter in NB-S1 mode (clause 9.9.3.63), optional, IEI 36.
-    pub drx_parameter_in_nb_s1_mode: Option<Octets>,
+    pub drx_parameter_in_nb_s1_mode: Option<nas_common::small::NbS1DrxParameter>,
     /// Requested IMSI offset (clause 9.9.3.64), optional, IEI 38.
-    pub requested_imsi_offset: Option<Octets>,
+    pub requested_imsi_offset: Option<nas_common::small::ImsiOffset>,
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
-    pub ue_request_type: Option<Octets>,
+    pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
     pub paging_restriction: Option<Octets>,
     /// Unavailability information (clause 9.9.3.69), optional, IEI 30.
@@ -5749,7 +5749,7 @@ pub struct ControlPlaneServiceRequest {
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// UE request type (clause 9.9.3.65), optional, IEI 29.
-    pub ue_request_type: Option<Octets>,
+    pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
     pub paging_restriction: Option<Octets>,
     /// Elements that were received and not used; written back after the others.

@@ -539,7 +539,7 @@ pub struct RegistrationRequest {
     /// T3324 value (clause 9.11.2.5), optional, IEI 6A.
     pub t3324_value: Option<nas_common::GprsTimer3>,
     /// UE radio capability ID (clause 9.11.3.68), optional, IEI 67.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// Requested mapped NSSAI (clause 9.11.3.31B), optional, IEI 35.
     pub requested_mapped_nssai: Option<Octets>,
     /// Additional information requested (clause 9.11.3.12A), optional, IEI 48.
@@ -551,7 +551,7 @@ pub struct RegistrationRequest {
     /// Requested NB-N1 mode DRX parameters (clause 9.11.3.73), optional, IEI 30.
     pub requested_nb_n1_mode_drx_parameters: Option<nas_5gs_ie::NbN1DrxParameters>,
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
-    pub ue_request_type: Option<Octets>,
+    pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
     pub paging_restriction: Option<Octets>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
@@ -1373,7 +1373,7 @@ pub struct RegistrationAccept {
     /// T3324 value (clause 9.11.2.5), optional, IEI 6A.
     pub t3324_value: Option<nas_common::GprsTimer3>,
     /// UE radio capability ID (clause 9.11.3.68), optional, IEI 67.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.11.3.69), optional, IEI E-.
     pub ue_radio_capability_id_deletion_indication: Option<nas_5gs_ie::RadioCapabilityIdDeletion>,
     /// Pending NSSAI (clause 9.11.3.37), optional, IEI 39.
@@ -3771,7 +3771,7 @@ pub struct ServiceRequest {
     /// NAS message container (clause 9.11.3.33), optional, IEI 71.
     pub nas_message_container: Option<Octets>,
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
-    pub ue_request_type: Option<Octets>,
+    pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
     pub paging_restriction: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -4434,7 +4434,7 @@ pub struct ConfigurationUpdateCommand {
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
     pub cag_information_list: Option<Octets>,
     /// UE radio capability ID (clause 9.11.3.68), optional, IEI 67.
-    pub ue_radio_capability_id: Option<Octets>,
+    pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.11.3.69), optional, IEI A-.
     pub ue_radio_capability_id_deletion_indication: Option<nas_5gs_ie::RadioCapabilityIdDeletion>,
     /// 5GS registration result (clause 9.11.3.6), optional, IEI 44.
@@ -5413,7 +5413,7 @@ impl IdentityResponse {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Notification {
     /// Access type (clause 9.11.2.1A), mandatory.
-    pub access_type: Octets,
+    pub access_type: nas_common::small::AccessType,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -5446,7 +5446,7 @@ impl Notification {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(access_type: Octets) -> Self {
+    pub fn new(access_type: nas_common::small::AccessType) -> Self {
         Self {
             access_type,
             extra: Vec::new(),
@@ -6013,7 +6013,7 @@ pub struct ControlPlaneServiceRequest {
     /// Allowed PDU session status (clause 9.11.3.13), optional, IEI 25.
     pub allowed_pdu_session_status: Option<nas_5gs_ie::PsiBitmap>,
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
-    pub ue_request_type: Option<Octets>,
+    pub ue_request_type: Option<nas_common::small::UeRequestType>,
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
     pub paging_restriction: Option<Octets>,
     /// Elements that were received and not used; written back after the others.

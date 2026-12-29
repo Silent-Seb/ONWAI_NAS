@@ -712,7 +712,7 @@ pub struct ActivateDefaultEpsBearerContextRequest {
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Serving PLMN rate control (clause 9.9.4.28), optional, IEI 6E.
-    pub serving_plmn_rate_control: Option<Octets>,
+    pub serving_plmn_rate_control: Option<nas_common::small::ServingPlmnRateControl>,
     /// Extended APN-AMBR (clause 9.9.4.29), optional, IEI 5F.
     pub extended_apn_ambr: Option<nas_eps_ie::ExtendedApnAmbr>,
     /// Elements that were received and not used; written back after the others.

@@ -18,6 +18,7 @@ pub mod info;
 mod macros;
 pub mod pco;
 pub mod plmn;
+pub mod small;
 pub mod tai;
 pub mod tft;
 pub mod timer;

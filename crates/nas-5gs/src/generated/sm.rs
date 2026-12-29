@@ -26,9 +26,9 @@ pub struct PduSessionEstablishmentRequest {
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
     pub ip_header_compression_configuration: Option<Octets>,
     /// DS-TT Ethernet port MAC address (clause 9.11.4.25), optional, IEI 6E.
-    pub ds_tt_ethernet_port_mac_address: Option<Octets>,
+    pub ds_tt_ethernet_port_mac_address: Option<nas_common::small::DsTtMacAddress>,
     /// UE-DS-TT residence time (clause 9.11.4.26), optional, IEI 6F.
-    pub ue_ds_tt_residence_time: Option<Octets>,
+    pub ue_ds_tt_residence_time: Option<nas_common::small::UeDsTtResidenceTime>,
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
@@ -40,9 +40,9 @@ pub struct PduSessionEstablishmentRequest {
     /// Requested MBS container (clause 9.11.4.30), optional, IEI 70.
     pub requested_mbs_container: Option<Octets>,
     /// PDU session pair ID (clause 9.11.4.32), optional, IEI 34.
-    pub pdu_session_pair_id: Option<Octets>,
+    pub pdu_session_pair_id: Option<nas_common::small::PduSessionPairId>,
     /// RSN (clause 9.11.4.33), optional, IEI 35.
-    pub rsn: Option<Octets>,
+    pub rsn: Option<nas_common::small::Rsn>,
     /// URSP rule enforcement reports (clause 9.11.4.38), optional, IEI 36.
     pub ursp_rule_enforcement_reports: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -408,7 +408,7 @@ pub struct PduSessionEstablishmentAccept {
     /// 5GSM network feature support (clause 9.11.4.18), optional, IEI 17.
     pub fivegsm_network_feature_support: Option<nas_5gs_ie::FivegsmNetworkFeatureSupport>,
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 18.
-    pub serving_plmn_rate_control: Option<Octets>,
+    pub serving_plmn_rate_control: Option<nas_common::small::ServingPlmnRateControl>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
     pub atsss_container: Option<Octets>,
     /// Control plane only indication (clause 9.11.4.23), optional, IEI C-.
@@ -1750,7 +1750,7 @@ pub struct PduSessionModificationCommand {
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 1E.
-    pub serving_plmn_rate_control: Option<Octets>,
+    pub serving_plmn_rate_control: Option<nas_common::small::ServingPlmnRateControl>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
     pub ethernet_header_compression_configuration: Option<Octets>,
     /// Received MBS container (clause 9.11.4.31), optional, IEI 71.
@@ -2410,7 +2410,7 @@ pub struct PduSessionReleaseCommand {
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Access type (clause 9.11.2.1A), optional, IEI D-.
-    pub access_type: Option<Octets>,
+    pub access_type: Option<nas_common::small::AccessType>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
