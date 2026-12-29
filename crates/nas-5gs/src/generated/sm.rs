@@ -390,7 +390,7 @@ pub struct PduSessionEstablishmentAccept {
     /// RQ timer value (clause 9.11.2.3), optional, IEI 56.
     pub rq_timer_value: Option<nas_common::GprsTimer>,
     /// S-NSSAI (clause 9.11.2.8), optional, IEI 22.
-    pub s_nssai: Option<Octets>,
+    pub s_nssai: Option<nas_5gs_ie::SNssai>,
     /// Always-on PDU session indication (clause 9.11.4.3), optional, IEI 8-.
     pub always_on_pdu_session_indication: Option<Octets>,
     /// Mapped EPS bearer contexts (clause 9.11.4.8), optional, IEI 75.
@@ -402,7 +402,7 @@ pub struct PduSessionEstablishmentAccept {
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<Octets>,
     /// DNN (clause 9.11.2.1B), optional, IEI 25.
-    pub dnn: Option<Octets>,
+    pub dnn: Option<nas_common::Apn>,
     /// 5GSM network feature support (clause 9.11.4.18), optional, IEI 17.
     pub fivegsm_network_feature_support: Option<Octets>,
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 18.
@@ -1756,7 +1756,7 @@ pub struct PduSessionModificationCommand {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
-    pub alternative_s_nssai: Option<Octets>,
+    pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// N3QAI (clause 9.11.4.36), optional, IEI 70.
     pub n3qai: Option<Octets>,
     /// Protocol description (clause 9.11.4.39), optional, IEI 73.
@@ -2412,7 +2412,7 @@ pub struct PduSessionReleaseCommand {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
-    pub alternative_s_nssai: Option<Octets>,
+    pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

@@ -493,9 +493,9 @@ pub struct RegistrationRequest {
     /// UE security capability (clause 9.11.3.54), optional, IEI 2E.
     pub ue_security_capability: Option<nas_5gs_ie::UeSecurityCapability>,
     /// Requested NSSAI (clause 9.11.3.37), optional, IEI 2F.
-    pub requested_nssai: Option<Octets>,
+    pub requested_nssai: Option<nas_5gs_ie::Nssai>,
     /// Last visited registered TAI (clause 9.11.3.8), optional, IEI 52.
-    pub last_visited_registered_tai: Option<Octets>,
+    pub last_visited_registered_tai: Option<nas_common::tai::Tai5gs>,
     /// S1 UE network capability (clause 9.11.3.48), optional, IEI 17.
     pub s1_ue_network_capability: Option<Octets>,
     /// Uplink data status (clause 9.11.3.57), optional, IEI 40.
@@ -517,13 +517,13 @@ pub struct RegistrationRequest {
     /// EPS NAS message container (clause 9.11.3.24), optional, IEI 70.
     pub eps_nas_message_container: Option<Octets>,
     /// LADN indication (clause 9.11.3.29), optional, IEI 74.
-    pub ladn_indication: Option<Octets>,
+    pub ladn_indication: Option<nas_5gs_ie::LadnIndication>,
     /// Payload container type (clause 9.11.3.40), optional, IEI 8-.
     pub payload_container_type: Option<nas_5gs_ie::PayloadContainerType>,
     /// Payload container (clause 9.11.3.39), optional, IEI 7B.
     pub payload_container: Option<Octets>,
     /// Network slicing indication (clause 9.11.3.36), optional, IEI 9-.
-    pub network_slicing_indication: Option<Octets>,
+    pub network_slicing_indication: Option<nas_5gs_ie::NetworkSlicingIndication>,
     /// 5GS update type (clause 9.11.3.9A), optional, IEI 53.
     pub fivegs_update_type: Option<nas_5gs_ie::FivegsUpdateType>,
     /// Mobile station classmark 2 (clause 9.11.3.31C), optional, IEI 41.
@@ -533,7 +533,7 @@ pub struct RegistrationRequest {
     /// NAS message container (clause 9.11.3.33), optional, IEI 71.
     pub nas_message_container: Option<Octets>,
     /// EPS bearer context status (clause 9.11.3.23A), optional, IEI 60.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_5gs_ie::PsiBitmap>,
     /// Requested extended DRX parameters (clause 9.11.3.26A), optional, IEI 6E.
     pub requested_extended_drx_parameters: Option<Octets>,
     /// T3324 value (clause 9.11.2.5), optional, IEI 6A.
@@ -559,7 +559,7 @@ pub struct RegistrationRequest {
     /// NID (clause 9.11.3.79), optional, IEI 32.
     pub nid: Option<Octets>,
     /// UE determined PLMN with disaster condition (clause 9.11.3.85), optional, IEI 16.
-    pub ue_determined_plmn_with_disaster_condition: Option<Octets>,
+    pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Requested PEIPS assistance information (clause 9.11.3.80), optional, IEI 2A.
     pub requested_peips_assistance_information: Option<Octets>,
     /// Requested T3512 value (clause 9.11.2.5), optional, IEI 3B.
@@ -1314,15 +1314,15 @@ pub struct RegistrationAccept {
     /// 5G-GUTI (clause 9.11.3.4), optional, IEI 77.
     pub fiveg_guti: Option<nas_5gs_ie::FivegsMobileIdentity>,
     /// Equivalent PLMNs (clause 9.11.3.45), optional, IEI 4A.
-    pub equivalent_plmns: Option<Octets>,
+    pub equivalent_plmns: Option<nas_common::info::PlmnList>,
     /// TAI list (clause 9.11.3.9), optional, IEI 54.
-    pub tai_list: Option<Octets>,
+    pub tai_list: Option<nas_common::tai::TaiList<3>>,
     /// Allowed NSSAI (clause 9.11.3.37), optional, IEI 15.
-    pub allowed_nssai: Option<Octets>,
+    pub allowed_nssai: Option<nas_5gs_ie::Nssai>,
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 11.
-    pub rejected_nssai: Option<Octets>,
+    pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// Configured NSSAI (clause 9.11.3.37), optional, IEI 31.
-    pub configured_nssai: Option<Octets>,
+    pub configured_nssai: Option<nas_5gs_ie::Nssai>,
     /// 5GS network feature support (clause 9.11.3.5), optional, IEI 21.
     pub fivegs_network_feature_support: Option<nas_5gs_ie::FivegsNetworkFeatureSupport>,
     /// PDU session status (clause 9.11.3.44), optional, IEI 50.
@@ -1332,13 +1332,13 @@ pub struct RegistrationAccept {
     /// PDU session reactivation result error cause (clause 9.11.3.43), optional, IEI 72.
     pub pdu_session_reactivation_result_error_cause: Option<Octets>,
     /// LADN information (clause 9.11.3.30), optional, IEI 79.
-    pub ladn_information: Option<Octets>,
+    pub ladn_information: Option<nas_5gs_ie::LadnInformation>,
     /// MICO indication (clause 9.11.3.31), optional, IEI B-.
     pub mico_indication: Option<nas_5gs_ie::MicoIndication>,
     /// Network slicing indication (clause 9.11.3.36), optional, IEI 9-.
-    pub network_slicing_indication: Option<Octets>,
+    pub network_slicing_indication: Option<nas_5gs_ie::NetworkSlicingIndication>,
     /// Service area list (clause 9.11.3.49), optional, IEI 27.
-    pub service_area_list: Option<Octets>,
+    pub service_area_list: Option<nas_common::tai::ServiceAreaList<3>>,
     /// T3512 value (clause 9.11.2.5), optional, IEI 5E.
     pub t3512_value: Option<nas_common::GprsTimer3>,
     /// Non-3GPP de-registration timer value (clause 9.11.2.4), optional, IEI 5D.
@@ -1346,7 +1346,7 @@ pub struct RegistrationAccept {
     /// T3502 value (clause 9.11.2.4), optional, IEI 16.
     pub t3502_value: Option<nas_common::GprsTimer2>,
     /// Emergency number list (clause 9.11.3.23), optional, IEI 34.
-    pub emergency_number_list: Option<Octets>,
+    pub emergency_number_list: Option<nas_common::info::EmergencyNumberList>,
     /// Extended emergency number list (clause 9.11.3.26), optional, IEI 7A.
     pub extended_emergency_number_list: Option<Octets>,
     /// SOR transparent container (clause 9.11.3.51), optional, IEI 73.
@@ -1354,7 +1354,7 @@ pub struct RegistrationAccept {
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// NSSAI inclusion mode (clause 9.11.3.37A), optional, IEI A-.
-    pub nssai_inclusion_mode: Option<Octets>,
+    pub nssai_inclusion_mode: Option<nas_5gs_ie::NssaiInclusionMode>,
     /// Operator-defined access category definitions (clause 9.11.3.38), optional, IEI 76.
     pub operator_defined_access_category_definitions: Option<Octets>,
     /// Negotiated DRX parameters (clause 9.11.3.2A), optional, IEI 51.
@@ -1362,7 +1362,7 @@ pub struct RegistrationAccept {
     /// Non-3GPP NW policies (clause 9.11.3.36A), optional, IEI D-.
     pub non_tgpp_nw_policies: Option<Octets>,
     /// EPS bearer context status (clause 9.11.3.23A), optional, IEI 60.
-    pub eps_bearer_context_status: Option<Octets>,
+    pub eps_bearer_context_status: Option<nas_5gs_ie::PsiBitmap>,
     /// Negotiated extended DRX parameters (clause 9.11.3.26A), optional, IEI 6E.
     pub negotiated_extended_drx_parameters: Option<Octets>,
     /// T3447 value (clause 9.11.2.5), optional, IEI 6C.
@@ -1376,7 +1376,7 @@ pub struct RegistrationAccept {
     /// UE radio capability ID deletion indication (clause 9.11.3.69), optional, IEI E-.
     pub ue_radio_capability_id_deletion_indication: Option<Octets>,
     /// Pending NSSAI (clause 9.11.3.37), optional, IEI 39.
-    pub pending_nssai: Option<Octets>,
+    pub pending_nssai: Option<nas_5gs_ie::Nssai>,
     /// Ciphering key data (clause 9.11.3.18C), optional, IEI 74.
     pub ciphering_key_data: Option<Octets>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
@@ -1404,10 +1404,11 @@ pub struct RegistrationAccept {
     /// List of PLMNs to be used in disaster condition (clause 9.11.3.83), optional, IEI 13.
     pub list_of_plmns_to_be_used_in_disaster_condition: Option<Octets>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<3>>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for regional provision of service" (clause 9.11.3.9), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<3>>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
     pub extended_cag_information_list: Option<Octets>,
     /// NSAG information (clause 9.11.3.87), optional, IEI 7C.
@@ -2512,7 +2513,7 @@ pub struct RegistrationReject {
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 69.
-    pub rejected_nssai: Option<Octets>,
+    pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
     pub cag_information_list: Option<Octets>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
@@ -2524,10 +2525,11 @@ pub struct RegistrationReject {
     /// Lower bound timer value (clause 9.11.2.5), optional, IEI 3A.
     pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<3>>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for regional provision of service" (clause 9.11.3.9), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<3>>,
     /// N3IWF identifier (clause 9.11.3.93), optional, IEI 3E.
     pub n3iwf_identifier: Option<Octets>,
     /// TNAN information (clause 9.11.3.94), optional, IEI 4D.
@@ -2832,9 +2834,9 @@ pub struct UlNasTransport {
     /// Request type (clause 9.11.3.47), optional, IEI 8-.
     pub request_type: Option<nas_5gs_ie::RequestType>,
     /// S-NSSAI (clause 9.11.2.8), optional, IEI 22.
-    pub s_nssai: Option<Octets>,
+    pub s_nssai: Option<nas_5gs_ie::SNssai>,
     /// DNN (clause 9.11.2.1B), optional, IEI 25.
-    pub dnn: Option<Octets>,
+    pub dnn: Option<nas_common::Apn>,
     /// Additional information (clause 9.11.2.1), optional, IEI 24.
     pub additional_information: Option<Octets>,
     /// MA PDU session information (clause 9.11.3.31A), optional, IEI A-.
@@ -2844,7 +2846,7 @@ pub struct UlNasTransport {
     /// Non-3GPP access path switching indication (clause 9.11.3.99), optional, IEI 4E.
     pub non_tgpp_access_path_switching_indication: Option<Octets>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
-    pub alternative_s_nssai: Option<Octets>,
+    pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// Payload container information (clause 9.11.3.106), optional, IEI 9-.
     pub payload_container_information: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -3452,7 +3454,7 @@ pub struct DeregistrationRequestToUe {
     /// T3346 value (clause 9.11.2.4), optional, IEI 5F.
     pub t3346_value: Option<nas_common::GprsTimer2>,
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 6D.
-    pub rejected_nssai: Option<Octets>,
+    pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
     pub cag_information_list: Option<Octets>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
@@ -3464,10 +3466,11 @@ pub struct DeregistrationRequestToUe {
     /// Lower bound timer value (clause 9.11.2.5), optional, IEI 3A.
     pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<3>>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for regional provision of service" (clause 9.11.3.9), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<3>>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -3961,10 +3964,11 @@ pub struct ServiceAccept {
     /// 5GS additional request result (clause 9.11.3.81), optional, IEI 34.
     pub fivegs_additional_request_result: Option<Octets>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<3>>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for regional provision of service" (clause 9.11.3.9), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<3>>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -4153,10 +4157,11 @@ pub struct ServiceReject {
     /// Lower bound timer value (clause 9.11.2.5), optional, IEI 3A.
     pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
-    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming: Option<Octets>,
+    pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming:
+        Option<nas_common::tai::TaiList<3>>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for regional provision of service" (clause 9.11.3.9), optional, IEI 1E.
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
-        Option<Octets>,
+        Option<nas_common::tai::TaiList<3>>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -4385,39 +4390,39 @@ impl ServiceReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConfigurationUpdateCommand {
     /// Configuration update indication (clause 9.11.3.18), optional, IEI D-.
-    pub configuration_update_indication: Option<Octets>,
+    pub configuration_update_indication: Option<nas_5gs_ie::ConfigurationUpdateIndication>,
     /// 5G-GUTI (clause 9.11.3.4), optional, IEI 77.
     pub fiveg_guti: Option<nas_5gs_ie::FivegsMobileIdentity>,
     /// TAI list (clause 9.11.3.9), optional, IEI 54.
-    pub tai_list: Option<Octets>,
+    pub tai_list: Option<nas_common::tai::TaiList<3>>,
     /// Allowed NSSAI (clause 9.11.3.37), optional, IEI 15.
-    pub allowed_nssai: Option<Octets>,
+    pub allowed_nssai: Option<nas_5gs_ie::Nssai>,
     /// Service area list (clause 9.11.3.49), optional, IEI 27.
-    pub service_area_list: Option<Octets>,
+    pub service_area_list: Option<nas_common::tai::ServiceAreaList<3>>,
     /// Full name for network (clause 9.11.3.35), optional, IEI 43.
-    pub full_name_for_network: Option<Octets>,
+    pub full_name_for_network: Option<nas_common::info::NetworkName>,
     /// Short name for network (clause 9.11.3.35), optional, IEI 45.
-    pub short_name_for_network: Option<Octets>,
+    pub short_name_for_network: Option<nas_common::info::NetworkName>,
     /// Local time zone (clause 9.11.3.52), optional, IEI 46.
-    pub local_time_zone: Option<Octets>,
+    pub local_time_zone: Option<nas_common::info::TimeZone>,
     /// Universal time and local time zone (clause 9.11.3.53), optional, IEI 47.
-    pub universal_time_and_local_time_zone: Option<Octets>,
+    pub universal_time_and_local_time_zone: Option<nas_common::info::TimeZoneAndTime>,
     /// Network daylight saving time (clause 9.11.3.19), optional, IEI 49.
-    pub network_daylight_saving_time: Option<Octets>,
+    pub network_daylight_saving_time: Option<nas_common::info::DaylightSavingTime>,
     /// LADN information (clause 9.11.3.30), optional, IEI 79.
-    pub ladn_information: Option<Octets>,
+    pub ladn_information: Option<nas_5gs_ie::LadnInformation>,
     /// MICO indication (clause 9.11.3.31), optional, IEI B-.
     pub mico_indication: Option<nas_5gs_ie::MicoIndication>,
     /// Network slicing indication (clause 9.11.3.36), optional, IEI 9-.
-    pub network_slicing_indication: Option<Octets>,
+    pub network_slicing_indication: Option<nas_5gs_ie::NetworkSlicingIndication>,
     /// Configured NSSAI (clause 9.11.3.37), optional, IEI 31.
-    pub configured_nssai: Option<Octets>,
+    pub configured_nssai: Option<nas_5gs_ie::Nssai>,
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 11.
-    pub rejected_nssai: Option<Octets>,
+    pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// Operator-defined access category definitions (clause 9.11.3.38), optional, IEI 76.
     pub operator_defined_access_category_definitions: Option<Octets>,
     /// SMS indication (clause 9.11.3.50A), optional, IEI F-.
-    pub sms_indication: Option<Octets>,
+    pub sms_indication: Option<nas_5gs_ie::SmsIndication>,
     /// T3447 value (clause 9.11.2.5), optional, IEI 6C.
     pub t3447_value: Option<nas_common::GprsTimer3>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
@@ -6259,7 +6264,7 @@ impl ControlPlaneServiceRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NetworkSliceSpecificAuthenticationCommand {
     /// S-NSSAI (clause 9.11.2.8), mandatory.
-    pub s_nssai: Octets,
+    pub s_nssai: nas_5gs_ie::SNssai,
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Elements that were received and not used; written back after the others.
@@ -6294,7 +6299,7 @@ impl NetworkSliceSpecificAuthenticationCommand {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(s_nssai: Octets, eap_message: Octets) -> Self {
+    pub fn new(s_nssai: nas_5gs_ie::SNssai, eap_message: Octets) -> Self {
         Self {
             s_nssai,
             eap_message,
@@ -6333,7 +6338,7 @@ impl NetworkSliceSpecificAuthenticationCommand {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NetworkSliceSpecificAuthenticationComplete {
     /// S-NSSAI (clause 9.11.2.8), mandatory.
-    pub s_nssai: Octets,
+    pub s_nssai: nas_5gs_ie::SNssai,
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Elements that were received and not used; written back after the others.
@@ -6368,7 +6373,7 @@ impl NetworkSliceSpecificAuthenticationComplete {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(s_nssai: Octets, eap_message: Octets) -> Self {
+    pub fn new(s_nssai: nas_5gs_ie::SNssai, eap_message: Octets) -> Self {
         Self {
             s_nssai,
             eap_message,
@@ -6407,7 +6412,7 @@ impl NetworkSliceSpecificAuthenticationComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NetworkSliceSpecificAuthenticationResult {
     /// S-NSSAI (clause 9.11.2.8), mandatory.
-    pub s_nssai: Octets,
+    pub s_nssai: nas_5gs_ie::SNssai,
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Elements that were received and not used; written back after the others.
@@ -6442,7 +6447,7 @@ impl NetworkSliceSpecificAuthenticationResult {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(s_nssai: Octets, eap_message: Octets) -> Self {
+    pub fn new(s_nssai: nas_5gs_ie::SNssai, eap_message: Octets) -> Self {
         Self {
             s_nssai,
             eap_message,

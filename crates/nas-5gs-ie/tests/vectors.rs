@@ -152,3 +152,69 @@ proptest! {
         }
     }
 }
+
+#[test]
+fn slices_and_areas() {
+    use nas_common::tai::{PartialList, ServiceAreaList, TaiList};
+    // Table 9.11.2.8.1: SST; SST and SD
+    check(&[0x01], SNssai::new(1, None));
+    check(&[0x01, 0x01, 0x02, 0x03], SNssai::new(1, Some(0x010203)));
+    assert!(SNssai::decode(&[1, 2, 3]).is_err());
+    check(
+        &[0x01, 0x01, 0x04, 0x02, 0xFF, 0xFF, 0xFF],
+        Nssai(vec![SNssai::new(1, None), SNssai::new(2, Some(0xFF_FFFF))]),
+    );
+    check(
+        &[0x10, 0x01],
+        RejectedNssai(vec![RejectedSNssai {
+            cause: 0,
+            sst: 1,
+            sd: None,
+        }]),
+    );
+    let plmn = PlmnId::new("001", "01").unwrap();
+    // type "00", two codes; then type "01", three consecutive
+    check(
+        &[
+            0x01, 0x00, 0xF1, 0x10, 0, 0, 1, 0, 0, 5, 0x22, 0x00, 0xF1, 0x10, 0, 1, 0,
+        ],
+        TaiList::<3>(vec![
+            PartialList::Codes {
+                plmn,
+                tacs: vec![1, 5],
+            },
+            PartialList::Consecutive {
+                plmn,
+                first: 0x100,
+                count: 3,
+            },
+        ]),
+    );
+    check(
+        &[0xE0, 0x00, 0xF1, 0x10],
+        ServiceAreaList::<3> {
+            non_allowed: true,
+            lists: vec![PartialList::AllOfPlmn(plmn)],
+        },
+    );
+    assert!(TaiList::<3>::decode(&[0x60, 0x00, 0xF1, 0x10]).is_err());
+}
+
+#[test]
+fn time_and_names() {
+    use nas_common::info::{EmergencyNumberList, NetworkName, TimeZone, TimeZoneAndTime};
+    // +02:00 is 8 quarters: units in bits 5 to 8, tens and sign in bits 1 to 4
+    assert_eq!(TimeZone(0x80).minutes(), Some(120));
+    assert_eq!(TimeZone::from_minutes(-300), Some(TimeZone(0x0A)));
+    assert_eq!(TimeZone(0x0A).minutes(), Some(-300));
+    let t = TimeZoneAndTime::decode(&[0x62, 0x21, 0x03, 0x41, 0x95, 0x95, 0x80]).unwrap();
+    assert_eq!(
+        (t.year, t.month, t.day, t.hour, t.minute, t.second),
+        (26, 12, 30, 14, 59, 59)
+    );
+    let n = NetworkName::decode(&[0x90, 0x00, b'O', 0x00, b'N']).unwrap();
+    assert_eq!(n.ucs2().unwrap(), "ON");
+    let e = EmergencyNumberList::decode(&[0x03, 0x01, 0x11, 0xF2]).unwrap();
+    assert_eq!((e.0[0].category, e.0[0].digits.as_str()), (1, "112"));
+    assert_eq!(e.to_value().unwrap(), [0x03, 0x01, 0x11, 0xF2]);
+}

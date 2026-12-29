@@ -48,5 +48,6 @@ pub fn generate() -> std::io::Result<Vec<(String, String)>> {
             files.push((path, rustfmt(&source)?));
         }
     }
+    files.push(("docs/ie-coverage.md".to_string(), emit::coverage(&messages)));
     Ok(files)
 }
