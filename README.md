@@ -100,7 +100,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **7. `nas-5gs` receive rules and checks**: `receive()` applies clause 7 of TS 24.501 as far as no state is needed and names the cause and the answering message.
 - [x] **8. EMM IEs**: EPS mobile identity, mobile identity, capabilities, EMM cause, security, attach, update, detach and service types (`nas-eps-ie`), with tracking area lists, names, times and timers shared through `nas-common`.
 - [x] **9. ESM IEs**: APN, EPS QoS and APN-AMBR, PDN address and type, ESM cause, TFT, protocol configuration options by direction and the small elements.
-- [ ] **10. `nas-eps` receive rules and checks**.
+- [x] **10. `nas-eps` receive rules and checks**: `receive()` applies clause 7 of TS 24.301 as far as no state is needed.
 - [ ] **11. `onwai-nas` facade and security**, including initial NAS message containers.
 - [ ] **12. `nas-atsss`** (TS 24.193).
 - [ ] **13. `nas-policy`**: UE policy delivery (24.501 Annex D), URSP (24.526), V2X, ProSe, A2X, ranging policies.

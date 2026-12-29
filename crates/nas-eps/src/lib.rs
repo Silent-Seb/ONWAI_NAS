@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 mod generated;
+mod receive;
 
 use std::fmt;
 
@@ -20,6 +21,7 @@ pub mod msg {
     pub use crate::generated::*;
 }
 pub use generated::{Body, Protocol};
+pub use receive::{Ignored, Outcome, Reason, Rejection, receive};
 
 /// The fields of the header other than the message type.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
