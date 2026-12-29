@@ -30,3 +30,7 @@ sec-ciphers = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a5
 
 [lints]
 workspace = true
+
+[[example]]
+name = "protect"
+required-features = ["security"]

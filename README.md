@@ -3,14 +3,15 @@
 A Rust library for **NAS, the Non-Access Stratum protocols** between the UE and the core network: **5GS NAS** (5GMM and 5GSM, TS 24.501,
 with ATSSS of TS 24.193) and **4G EPS NAS** (EMM and ESM, TS 24.301): information element (TLV) layer, encode, decode and verification.
 
-> **Status: under construction.** See the checklist at the end for what exists. Nothing is published to crates.io (`publish = false`).
+> **Status: usable, not finished.** 5GS and EPS messages decode, encode and are checked; some containers are still octets. See the
+> [checklist](#implementation-checklist-one-commit-per-step) and [limits](#limits). Nothing is published to crates.io (`publish = false`).
 
 **It is a library, not a network function.** It has no 5GMM/5GSM/EMM/ESM state machines or timers: you plug it into an AMF, SMF, MME,
 UE simulator, gNB test tool or analyser and keep ownership of state.
 
 ---
 
-## What it will contain
+## What it contains
 
 | Layer | Content | Spec |
 |---|---|---|
@@ -18,9 +19,9 @@ UE simulator, gNB test tool or analyser and keep ownership of state.
 | **IEs** | the information element contents, hand-written | TS 24.501 clause 9, TS 24.301 clause 9, TS 24.008 |
 | **Messages** | every message with presence, format and length rules, generated from the specification tables | TS 24.501 clause 8 and Annex D, TS 24.301 clause 8 |
 | **Verification** | receive rules (too short, unknown message type, invalid mandatory IE, unknown or repeated IEs, conditional errors) with the cause the spec asks for; checks that need no state | clause 7 of TS 24.501 / 24.301 |
-| **Containers** | ATSSS rules and PMFP, UE policy delivery and URSP, V2X / ProSe / A2X policies, SMS, location formats, LPP, SLPP, ... | TS 24.193, 24.526, 24.011, 23.040, 37.355, ... |
+| **Containers** | ATSSS rules and PMFP, UE policy delivery and URSP, SMS | TS 24.193, 24.526, 24.011, 23.040, 23.038 |
 | **Security** (optional) | integrity, ciphering and NAS COUNT through `sec-nas` of ONWAI_security | TS 33.501, 33.401 |
-| **Tool** | `onwai-nas` CLI: decode, encode, check, pcap | this repo |
+| **Tool** | `onwai-nas` CLI: decode, check, pcap | this repo |
 
 **Not included:** state machines and timers, NGAP (see ONWAI_ngap), S1AP, SCTP (ONWAI_sctp), authentication key derivation
 (ONWAI_security), PFCP (ONWAI_PFCP).
@@ -29,8 +30,6 @@ Where this README and a specification disagree, **the specification wins**. The 
 versions in [`docs/specs.md`](docs/specs.md)). The code is written from the specifications, not translated from another implementation.
 
 ## Repository structure
-
-Entries marked *(planned)* do not exist yet.
 
 ```
 ONWAI_NAS/
@@ -42,21 +41,21 @@ ONWAI_NAS/
   specs/model/         structure tables extracted from the specifications (committed JSON)
   codegen/             spec-source.toml: versions and hashes of the documents and the model
   crates/
-    nas-wire/          Reader/Writer and IE formats
+    nas-wire/          Reader/Writer, IE formats, message decoding rules
     nas-common/        types shared by 4G and 5G (TS 24.008, 23.003)
     nas-5gs-ie/        5GS information elements
-    nas-5gs/           GENERATED 5GMM/5GSM messages; decode and encode
-    nas-eps-ie/        EPS information elements                                                    (planned)
-    nas-eps/           GENERATED EMM/ESM messages; decode and encode
-    nas-atsss/         TS 24.193                                                                   (planned)
-    nas-policy/        UE policy delivery, URSP, V2X / ProSe / A2X policies                        (planned)
-    nas-containers/    SMS, location, LPP, SLPP, TSN and other containers                          (planned)
-    onwai-nas/         facade: decode any NAS PDU (4G or 5G), optional security                    (planned)
-    nas-tool/          the `onwai-nas` command line tool                                           (planned)
+    nas-5gs/           GENERATED 5GMM/5GSM/UE policy messages; decode, encode, receive
+    nas-eps-ie/        EPS information elements
+    nas-eps/           GENERATED EMM/ESM messages; decode, encode, receive
+    nas-atsss/         TS 24.193: ATSSS parameters and PMFP messages
+    nas-policy/        URSP rules (TS 24.526)
+    nas-containers/    SMS over NAS
+    onwai-nas/         facade: decode any NAS PDU (4G or 5G), nested messages, optional security
+    nas-tool/          the `onwai-nas` command line tool
     xtask/             cargo xtask gen | check
-  tools/               docx_text.py, extraction and oracle scripts
-  testdata/  fuzz/     (planned)
-  docs/                specs.md; architecture, verification, testing                              (partly planned)
+  fuzz/                cargo-fuzz targets (nightly)
+  tools/               docx_text.py, model extraction, README and Wireshark checks
+  docs/                architecture, testing, verification, specs, spec-model, ie-coverage, open-items
 ```
 
 **Design.** (1) Message layouts (which IEs, presence, format, length) come from the specification tables through a generator; IE
@@ -65,15 +64,116 @@ step. (3) Pure, synchronous functions: no sockets, no clock, no state.
 
 ## Using it
 
-The library is not usable yet. The intended shape (names may change; this section will be replaced by excerpts of examples that CI runs):
+Add the facade crate from git (nothing is on crates.io):
 
-```rust
-let pdu = onwai_nas::decode(&bytes, Direction::Uplink)?;      // 5GS or EPS, plain or protected
-let out = nas_5gs::receive(&plain, Direction::Uplink);        // message + findings, or a cause
-let wire = RegistrationRequest::new(reg_type, ngksi, id).encode()?;
+```toml
+[dependencies]
+onwai-nas = { git = "https://github.com/Silent-Seb/ONWAI_NAS", features = ["security"] }
 ```
 
-With ONWAI_ngap the input is the `NAS-PDU` of an Initial UE Message or NAS Transport message (`&m.nas_pdu.0`).
+The blocks below are excerpts of examples that CI builds: `cargo run -p onwai-nas --example usage`.
+
+**Build and encode** a message. Mandatory elements are arguments of `new`; the others are `Option` fields.
+
+<!-- from: crates/onwai-nas/examples/usage.rs -->
+```rust
+// build a message: a SUCI with the null protection scheme for IMSI 001-01-012345
+let identity = FivegsMobileIdentity::decode(&[
+    0x01, 0x00, 0xF1, 0x10, 0x21, 0xF3, 0x00, 0x00, 0x10, 0x32, 0x54,
+])?;
+let request = RegistrationRequest::new(
+    FivegsRegistrationType {
+        follow_on_request: true,
+        value: 1,
+    },
+    NasKeySetIdentifier {
+        mapped: false,
+        ksi: 7,
+    },
+    identity,
+);
+let wire = Message::mm(request).encode()?;
+```
+
+**Decode** any NAS PDU. `findings` lists what was ignored or odd in an accepted message; unknown elements stay in `extra` and are
+written back.
+
+<!-- from: crates/onwai-nas/examples/usage.rs -->
+```rust
+// decode: 4G or 5G, plain or protected
+match decode(&wire, Direction::Uplink)? {
+    Pdu::FiveGs(d) => println!("{}: {:?}", d.message.body.name(), d.findings),
+    Pdu::Eps(d) => println!("{}: {:?}", d.message.body.name(), d.findings),
+    other => println!("security protected: {other:?}"),
+}
+```
+
+**Receive** with the error handling of the specification: a message is accepted, ignored, or rejected with a cause and, where one
+exists, the message to answer with.
+
+<!-- from: crates/onwai-nas/examples/usage.rs -->
+```rust
+// receive as clause 7 of TS 24.501 says
+match nas_5gs::receive(&wire, Direction::Uplink) {
+    Outcome::Accept(d) => {
+        if let Body::RegistrationRequest(r) = &d.message.body {
+            println!("registration type {}", r.fivegs_registration_type.value);
+        }
+    }
+    Outcome::Ignore(why) => println!("ignored: {why:?}"),
+    Outcome::Reject(r) => println!("cause {}, answer with {:?}", r.cause, r.reply),
+}
+```
+
+**Open containers**: payload, NAS message and ESM message containers.
+
+<!-- from: crates/onwai-nas/examples/usage.rs -->
+```rust
+// messages carried inside a message
+let pdu = decode(&wire, Direction::Uplink)?;
+for n in nested(&pdu, Direction::Uplink) {
+    println!("{}: {:?}", n.place, n.message);
+}
+```
+
+**Protect and unprotect** (feature `security`, over `sec-nas`):
+
+<!-- from: crates/onwai-nas/examples/protect.rs -->
+```rust
+let mut ue = Session::new(Generation::FiveGs, Role::Ue, keys(), Connection::ThreeGpp);
+let mut amf = Session::new(
+    Generation::FiveGs,
+    Role::Network,
+    keys(),
+    Connection::ThreeGpp,
+);
+
+let plain = [0x7E, 0x00, 0x64, 0x60]; // 5GMM STATUS
+let wire = ue.protect(HeaderType::IntegrityProtectedAndCiphered, &plain)?;
+let opened = amf.open(&wire)?;
+assert_eq!(opened.bytes, plain);
+```
+
+With [ONWAI_ngap](https://github.com/Silent-Seb/ONWAI_ngap) the input is the `NAS-PDU` of an Initial UE Message or a NAS Transport
+message.
+
+**Other containers** have their own crates: `nas_atsss::container::AtsssContainer` (ATSSS), `nas_policy::ursp::Ursp` (URSP rules of a UE
+policy part), `nas_containers::sms::cp::CpMessage` (SMS over NAS).
+
+**Command line** (`cargo run -p nas-tool --`, binary `onwai-nas`):
+
+```sh
+onwai-nas decode 7e00646f                  # show the message and what it carries
+onwai-nas check --downlink 7e00646f        # apply the receive rules
+onwai-nas pcap capture.pcap                # NAS messages of an NGAP or S1AP capture (needs tshark)
+```
+
+### Limits
+
+- No state: nothing checks that a message fits the procedure in progress.
+- Containers not listed above (LPP, location, supplementary services, ANDSP, V2X, ProSe, A2X, ranging) are octets.
+- EPS security header types 5 and 11 cannot be unprotected (`sec-nas`); see [`docs/open-items.md`](docs/open-items.md).
+- No 4G capture and no second implementation have been compared yet ([`docs/verification.md`](docs/verification.md)).
 
 ## Building and testing
 
@@ -84,7 +184,11 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
 cargo deny check
+cargo xtask check
+python3 -I tools/check_readme_examples.py
 ```
+
+Fuzzing and the other checks: [`docs/testing.md`](docs/testing.md). Design: [`docs/architecture.md`](docs/architecture.md).
 
 Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported version).
 
@@ -112,4 +216,4 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
   There is no `encode` command: the library has no text form of a message to read.
 - [ ] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.
   Done: Wireshark and a 5G capture ([`docs/verification.md`](docs/verification.md)). Open: a second implementation, a 4G capture.
-- [ ] **18. Hardening and housekeeping**: fuzzing, property tests, documentation.
+- [x] **18. Hardening and housekeeping**: property tests, fuzz targets, README examples checked by CI, documentation.

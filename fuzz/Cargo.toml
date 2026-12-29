@@ -1,0 +1,33 @@
+[package]
+name = "onwai-nas-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+nas-atsss = { path = "../crates/nas-atsss" }
+nas-containers = { path = "../crates/nas-containers" }
+nas-policy = { path = "../crates/nas-policy" }
+nas-wire = { path = "../crates/nas-wire" }
+onwai-nas = { path = "../crates/onwai-nas" }
+
+# its own workspace: the fuzz crate needs nightly and must not be built by `cargo test --workspace`
+[workspace]
+
+[[bin]]
+name = "decode_message"
+path = "fuzz_targets/decode_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_containers"
+path = "fuzz_targets/decode_containers.rs"
+test = false
+doc = false
+bench = false
