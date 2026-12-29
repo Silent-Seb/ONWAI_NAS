@@ -1357,7 +1357,7 @@ pub struct RegistrationAccept {
     /// NSSAI inclusion mode (clause 9.11.3.37A), optional, IEI A-.
     pub nssai_inclusion_mode: Option<nas_5gs_ie::NssaiInclusionMode>,
     /// Operator-defined access category definitions (clause 9.11.3.38), optional, IEI 76.
-    pub operator_defined_access_category_definitions: Option<Octets>,
+    pub operator_defined_access_category_definitions: Option<nas_5gs_ie::AccessCategoryDefinitions>,
     /// Negotiated DRX parameters (clause 9.11.3.2A), optional, IEI 51.
     pub negotiated_drx_parameters: Option<nas_5gs_ie::FivegsDrxParameters>,
     /// Non-3GPP NW policies (clause 9.11.3.36A), optional, IEI D-.
@@ -1381,7 +1381,7 @@ pub struct RegistrationAccept {
     /// Ciphering key data (clause 9.11.3.18C), optional, IEI 74.
     pub ciphering_key_data: Option<Octets>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
-    pub cag_information_list: Option<Octets>,
+    pub cag_information_list: Option<nas_5gs_ie::CagInformationList>,
     /// Truncated 5G-S-TMSI configuration (clause 9.11.3.70), optional, IEI 1B.
     pub truncated_fiveg_s_tmsi_configuration: Option<nas_5gs_ie::TruncatedStmsiConfiguration>,
     /// Negotiated WUS assistance information (clause 9.11.3.71), optional, IEI 1C.
@@ -1389,7 +1389,7 @@ pub struct RegistrationAccept {
     /// Negotiated NB-N1 mode DRX parameters (clause 9.11.3.73), optional, IEI 29.
     pub negotiated_nb_n1_mode_drx_parameters: Option<nas_5gs_ie::NbN1DrxParameters>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
-    pub extended_rejected_nssai: Option<Octets>,
+    pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 7B.
     pub service_level_aa_container: Option<Octets>,
     /// Negotiated PEIPS assistance information (clause 9.11.3.80), optional, IEI 33.
@@ -2516,9 +2516,9 @@ pub struct RegistrationReject {
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 69.
     pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
-    pub cag_information_list: Option<Octets>,
+    pub cag_information_list: Option<nas_5gs_ie::CagInformationList>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
-    pub extended_rejected_nssai: Option<Octets>,
+    pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
@@ -3459,9 +3459,9 @@ pub struct DeregistrationRequestToUe {
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 6D.
     pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
-    pub cag_information_list: Option<Octets>,
+    pub cag_information_list: Option<nas_5gs_ie::CagInformationList>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
-    pub extended_rejected_nssai: Option<Octets>,
+    pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
@@ -4155,7 +4155,7 @@ pub struct ServiceReject {
     /// T3448 value (clause 9.11.2.4), optional, IEI 6B.
     pub t3448_value: Option<nas_common::GprsTimer2>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
-    pub cag_information_list: Option<Octets>,
+    pub cag_information_list: Option<nas_5gs_ie::CagInformationList>,
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
@@ -4426,13 +4426,13 @@ pub struct ConfigurationUpdateCommand {
     /// Rejected NSSAI (clause 9.11.3.46), optional, IEI 11.
     pub rejected_nssai: Option<nas_5gs_ie::RejectedNssai>,
     /// Operator-defined access category definitions (clause 9.11.3.38), optional, IEI 76.
-    pub operator_defined_access_category_definitions: Option<Octets>,
+    pub operator_defined_access_category_definitions: Option<nas_5gs_ie::AccessCategoryDefinitions>,
     /// SMS indication (clause 9.11.3.50A), optional, IEI F-.
     pub sms_indication: Option<nas_5gs_ie::SmsIndication>,
     /// T3447 value (clause 9.11.2.5), optional, IEI 6C.
     pub t3447_value: Option<nas_common::GprsTimer3>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
-    pub cag_information_list: Option<Octets>,
+    pub cag_information_list: Option<nas_5gs_ie::CagInformationList>,
     /// UE radio capability ID (clause 9.11.3.68), optional, IEI 67.
     pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.11.3.69), optional, IEI A-.
@@ -4444,7 +4444,7 @@ pub struct ConfigurationUpdateCommand {
     /// Additional configuration indication (clause 9.11.3.74), optional, IEI C-.
     pub additional_configuration_indication: Option<Octets>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
-    pub extended_rejected_nssai: Option<Octets>,
+    pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// NSSRG information (clause 9.11.3.82), optional, IEI 70.

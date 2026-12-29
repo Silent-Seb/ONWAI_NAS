@@ -434,3 +434,25 @@ fn mapped_and_alternative_nssai() {
         octets
     );
 }
+
+#[test]
+fn access_categories_rejected_slices_and_cag() {
+    use nas_5gs_ie::{AccessCategoryDefinitions, CagInformationList, ExtendedRejectedNssai};
+    use nas_wire::IeValue;
+    // figure 9.11.3.38.2: category 33 for the DNN "a" (in labels), with standardized access category 7
+    let octets = [0x09, 0x05, 0x81, 0x05, 0x00, 0x01, 0x02, 0x01, 0x61, 0x07];
+    let v = AccessCategoryDefinitions::decode(&octets).unwrap();
+    assert_eq!((v.0[0].number, v.0[0].standardized), (33, Some(7)));
+    assert_eq!(v.to_value().unwrap(), octets);
+    // figures 9.11.3.75.3 and 9.11.3.75.4: one entry with a back-off timer, SST 1 and SD
+    let octets = [0x10, 0x21, 0x43, 0x01, 0x00, 0x00, 0x05];
+    let v = ExtendedRejectedNssai::decode(&octets).unwrap();
+    assert_eq!((v.0[0].back_off, v.0[0].entries[0].cause), (Some(0x21), 3));
+    assert_eq!(v.to_value().unwrap(), octets);
+    // figure 9.11.3.18A.2: PLMN 001/01, CAG cells only, one CAG-ID
+    let octets = [0x08, 0x00, 0xF1, 0x10, 0x01, 0x00, 0x00, 0x00, 0x07];
+    let v = CagInformationList::decode(&octets).unwrap();
+    assert!(v.0[0].cag_only());
+    assert_eq!(v.0[0].cag_ids, [7]);
+    assert_eq!(v.to_value().unwrap(), octets);
+}

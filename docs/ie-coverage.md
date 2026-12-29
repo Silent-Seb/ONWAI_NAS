@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 109 of 171 typed
+## TS 24.501: 112 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -42,7 +42,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.16 | Authentication parameter RAND | `nas_5gs_ie::AuthenticationParameterRand` |
 | 9.11.3.17 | Authentication response parameter | `nas_5gs_ie::AuthenticationResponseParameter` |
 | 9.11.3.18 | Configuration update indication | `nas_5gs_ie::ConfigurationUpdateIndication` |
-| 9.11.3.18A | CAG information list | - |
+| 9.11.3.18A | CAG information list | `nas_5gs_ie::CagInformationList` |
 | 9.11.3.18B | CIoT small data container | - |
 | 9.11.3.18C | Ciphering key data | - |
 | 9.11.3.18D | Control plane service type | `nas_5gs_ie::ControlPlaneServiceType` |
@@ -72,7 +72,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.36A | Non-3GPP NW provided policies | - |
 | 9.11.3.37 | NSSAI | `nas_5gs_ie::Nssai` |
 | 9.11.3.37A | NSSAI inclusion mode | `nas_5gs_ie::NssaiInclusionMode` |
-| 9.11.3.38 | Operator-defined access category definitions | - |
+| 9.11.3.38 | Operator-defined access category definitions | `nas_5gs_ie::AccessCategoryDefinitions` |
 | 9.11.3.39 | Payload container | `nas_5gs_ie::PayloadContainer` |
 | 9.11.3.4 | 5GS mobile identity | `nas_5gs_ie::FivegsMobileIdentity` |
 | 9.11.3.40 | Payload container type | `nas_5gs_ie::PayloadContainerType` |
@@ -107,7 +107,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.72 | N5GC indication | - |
 | 9.11.3.73 | NB-N1 mode DRX parameters | `nas_5gs_ie::NbN1DrxParameters` |
 | 9.11.3.74 | Additional configuration indication | - |
-| 9.11.3.75 | Extended rejected NSSAI | - |
+| 9.11.3.75 | Extended rejected NSSAI | `nas_5gs_ie::ExtendedRejectedNssai` |
 | 9.11.3.76 | UE request type | `nas_common::small::UeRequestType` |
 | 9.11.3.77 | Paging restriction | `nas_common::small::PagingRestriction` |
 | 9.11.3.79 | NID | - |

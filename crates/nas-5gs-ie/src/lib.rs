@@ -3,6 +3,7 @@
 //! Spare bits are ignored on decoding and sent as zero, except in the fields of named bits, which keep every octet.
 #![forbid(unsafe_code)]
 
+pub mod access;
 pub mod areas;
 pub mod capability;
 pub mod cause;
@@ -17,6 +18,7 @@ pub mod session;
 pub mod slicing;
 pub mod transport;
 
+pub use access::{AccessCategoryDefinitions, CagInformationList, ExtendedRejectedNssai};
 pub use areas::{Ladn, LadnIndication, LadnInformation};
 pub use capability::{
     FivegmmCapability, FivegsNetworkFeatureSupport, S1UeSecurityCapability, UeSecurityCapability,
