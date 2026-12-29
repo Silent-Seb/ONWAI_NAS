@@ -72,7 +72,7 @@ impl ManageUePolicyCommand {
             ue_policy_section_management_list,
             ue_policy_network_classmark,
             vps_ursp_configuration,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -127,7 +127,9 @@ impl ManageUePolicyComplete {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -181,7 +183,7 @@ impl ManageUePolicyCommandReject {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             ue_policy_section_management_result,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -272,7 +274,7 @@ impl UeStateIndication {
             upsi_list,
             ue_policy_classmark,
             ue_os_id,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 

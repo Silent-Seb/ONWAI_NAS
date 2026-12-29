@@ -280,7 +280,7 @@ impl PduSessionEstablishmentRequest {
             pdu_session_pair_id,
             rsn,
             ursp_rule_enforcement_reports,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -734,7 +734,7 @@ impl PduSessionEstablishmentAccept {
             n3qai,
             protocol_description,
             ecn_marking_for_l4s_indication,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -989,7 +989,7 @@ impl PduSessionEstablishmentReject {
             re_attempt_indicator,
             service_level_aa_container,
             atsss_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1090,7 +1090,7 @@ impl PduSessionAuthenticationCommand {
         Ok(Self {
             eap_message,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1163,7 +1163,7 @@ impl PduSessionAuthenticationComplete {
         Ok(Self {
             eap_message,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1240,7 +1240,7 @@ impl PduSessionAuthenticationResult {
         Ok(Self {
             eap_message,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1514,7 +1514,7 @@ impl PduSessionModificationRequest {
             non_tgpp_delay_budget,
             ursp_rule_enforcement_reports,
             non_tgpp_device_information,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1690,7 +1690,7 @@ impl PduSessionModificationReject {
             fivegsm_congestion_re_attempt_indicator,
             extended_protocol_configuration_options,
             re_attempt_indicator,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2000,7 +2000,7 @@ impl PduSessionModificationCommand {
             n3qai,
             protocol_description,
             ecn_marking_for_l4s_indication,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2147,7 +2147,7 @@ impl PduSessionModificationComplete {
         Ok(Self {
             extended_protocol_configuration_options,
             port_management_information_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2222,7 +2222,7 @@ impl PduSessionModificationCommandReject {
         Ok(Self {
             fivegsm_cause,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2299,7 +2299,7 @@ impl PduSessionReleaseRequest {
         Ok(Self {
             fivegsm_cause,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2374,7 +2374,7 @@ impl PduSessionReleaseReject {
         Ok(Self {
             fivegsm_cause,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2527,7 +2527,7 @@ impl PduSessionReleaseCommand {
             access_type,
             service_level_aa_container,
             alternative_s_nssai,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2628,7 +2628,7 @@ impl PduSessionReleaseComplete {
         Ok(Self {
             fivegsm_cause,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2691,7 +2691,7 @@ impl FivegsmStatus {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             fivegsm_cause,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2748,7 +2748,7 @@ impl ServiceLevelAuthenticationCommand {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             service_level_aa_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2805,7 +2805,7 @@ impl ServiceLevelAuthenticationComplete {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             service_level_aa_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2878,7 +2878,7 @@ impl RemoteUeReport {
         Ok(Self {
             remote_ue_context_connected,
             remote_ue_context_disconnected,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2927,7 +2927,9 @@ impl RemoteUeReportResponse {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {

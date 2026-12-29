@@ -107,7 +107,7 @@ impl AuthenticationRequest {
             authentication_parameter_rand,
             authentication_parameter_autn,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -198,7 +198,7 @@ impl AuthenticationResponse {
         Ok(Self {
             authentication_response_parameter,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -312,7 +312,7 @@ impl AuthenticationResult {
             eap_message,
             abba,
             aun3_device_security_key,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -395,7 +395,7 @@ impl AuthenticationFailure {
         Ok(Self {
             fivegmm_cause,
             authentication_failure_parameter,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -457,7 +457,7 @@ impl AuthenticationReject {
         let eap_message = d.optional(&mut slots, 0);
         Ok(Self {
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1109,7 +1109,7 @@ impl RegistrationRequest {
             non_tgpp_path_switching_information,
             aun3_indication,
             requested_lp_wusps_assistance_information,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2170,7 +2170,7 @@ impl RegistrationAccept {
             access_technology_utilization_control,
             negotiated_lp_wusps_assistance_information,
             lp_wus_status,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2482,7 +2482,7 @@ impl RegistrationComplete {
         let sor_transparent_container = d.optional(&mut slots, 0);
         Ok(Self {
             sor_transparent_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2741,7 +2741,7 @@ impl RegistrationReject {
             tnan_information,
             extended_fivegmm_cause,
             access_technology_utilization_control,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3031,7 +3031,7 @@ impl UlNasTransport {
             non_tgpp_access_path_switching_indication,
             alternative_s_nssai,
             payload_container_information,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3231,7 +3231,7 @@ impl DlNasTransport {
             fivegmm_cause,
             back_off_timer_value,
             lower_bound_timer_value,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3374,7 +3374,7 @@ impl DeregistrationRequestFromUe {
             fivegs_mobile_identity,
             unavailability_information,
             nas_message_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3432,7 +3432,9 @@ impl DeregistrationAcceptToUe {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -3643,7 +3645,7 @@ impl DeregistrationRequestToUe {
             forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming,
             forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service,
             access_technology_utilization_control,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3736,7 +3738,9 @@ impl DeregistrationAcceptFromUe {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -3900,7 +3904,7 @@ impl ServiceRequest {
             nas_message_container,
             ue_request_type,
             paging_restriction,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -4087,7 +4091,7 @@ impl ServiceAccept {
             fivegs_additional_request_result,
             forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming,
             forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -4324,7 +4328,7 @@ impl ServiceReject {
             forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming,
             forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service,
             access_technology_utilization_control,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5028,7 +5032,7 @@ impl ConfigurationUpdateCommand {
             access_technology_utilization_control,
             updated_lp_wusps_assistance_information,
             lp_wus_status,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5261,7 +5265,9 @@ impl ConfigurationUpdateComplete {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -5324,7 +5330,7 @@ impl IdentityRequest {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             identity_type,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5385,7 +5391,7 @@ impl IdentityResponse {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             mobile_identity,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5453,7 +5459,7 @@ impl Notification {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             access_type,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5515,7 +5521,7 @@ impl NotificationResponse {
         let pdu_session_status = d.optional(&mut slots, 0);
         Ok(Self {
             pdu_session_status,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5707,7 +5713,7 @@ impl SecurityModeCommand {
             abba,
             replayed_s1_ue_security_capabilities,
             aun3_device_security_key,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5837,7 +5843,7 @@ impl SecurityModeComplete {
             imeisv,
             nas_message_container,
             non_imeisv_pei,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5904,7 +5910,7 @@ impl SecurityModeReject {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             fivegmm_cause,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5961,7 +5967,7 @@ impl FivegmmStatus {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             fivegmm_cause,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6194,7 +6200,7 @@ impl ControlPlaneServiceRequest {
             allowed_pdu_session_status,
             ue_request_type,
             paging_restriction,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6319,7 +6325,7 @@ impl NetworkSliceSpecificAuthenticationCommand {
         Ok(Self {
             s_nssai,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6393,7 +6399,7 @@ impl NetworkSliceSpecificAuthenticationComplete {
         Ok(Self {
             s_nssai,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6467,7 +6473,7 @@ impl NetworkSliceSpecificAuthenticationResult {
         Ok(Self {
             s_nssai,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6541,7 +6547,7 @@ impl RelayKeyRequest {
         Ok(Self {
             prti,
             relay_key_request_parameters,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6627,7 +6633,7 @@ impl RelayKeyAccept {
             prti,
             relay_key_response_parameters,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6702,7 +6708,7 @@ impl RelayKeyReject {
         Ok(Self {
             prti,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6778,7 +6784,7 @@ impl RelayAuthenticationRequest {
         Ok(Self {
             prti,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6852,7 +6858,7 @@ impl RelayAuthenticationResponse {
         Ok(Self {
             prti,
             eap_message,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 

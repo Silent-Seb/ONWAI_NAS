@@ -58,3 +58,29 @@ fn a_session_management_message_inside_a_transport() {
     assert_eq!(inner.len(), 1);
     assert!(matches!(inner[0].message, Ok(Pdu::FiveGs(_))));
 }
+
+#[test]
+fn elements_that_are_not_used_keep_their_order() {
+    // an ATTACH ACCEPT with two copies of an element, neither of which decodes: rewriting used to swap them for ever
+    let hex = [
+    "07420101060000f11000010003010101500bf600f110000101000000011300f11000012505f400000001530217015901",
+    "4a0300f1103404030111f2640100f15e01016a01016e011265020101e1d16b0101c16c01017a000b000211f206706f6c",
+    "6963657c00200101010101010101010101010101010101010101010101010101010101010101660101b1350101360101",
+    "380201011d060000f11000011e060000f11000011f010120020101210101220201012402010125032af11026020101",
+    ]
+    .concat();
+    let bytes: Vec<u8> = (0..hex.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
+        .collect();
+    let rewrite = |b: &[u8]| {
+        let onwai_nas::Pdu::Eps(d) = onwai_nas::decode(b, onwai_nas::Direction::Downlink).unwrap()
+        else {
+            panic!("not an EPS message")
+        };
+        d.message.encode().unwrap()
+    };
+    let first = rewrite(&bytes);
+    let second = rewrite(&first);
+    assert_eq!(rewrite(&second), second);
+}

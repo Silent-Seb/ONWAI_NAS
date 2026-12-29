@@ -24,3 +24,9 @@ the SERVICE REQUEST layout and short MAC, BEARER 0.
   with `nas_atsss::container::AtsssContainer` and `nas_atsss::pco::AtsssRequest`.
 - The measurement assistance information has an IP and an Ethernet form that the octets do not tell apart; the caller picks.
 - A rule with nothing after the rule operation is accepted (a deletion): **verify**.
+
+## Writing back a received message
+
+- An element ignored as out of sequence or repeated is kept and written after the others. Writing it there can put it in
+  sequence, so decoding the re-encoded message may use an element the first decoding ignored. Forwarding the received octets
+  avoids this.

@@ -72,7 +72,7 @@ impl ActivateDedicatedEpsBearerContextAccept {
             protocol_configuration_options,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -179,7 +179,7 @@ impl ActivateDedicatedEpsBearerContextReject {
             protocol_configuration_options,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -433,7 +433,7 @@ impl ActivateDedicatedEpsBearerContextRequest {
             extended_protocol_configuration_options,
             extended_eps_qos,
             extended_eps_qos_2,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -558,7 +558,7 @@ impl ActivateDefaultEpsBearerContextAccept {
         Ok(Self {
             protocol_configuration_options,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -648,7 +648,7 @@ impl ActivateDefaultEpsBearerContextReject {
             esm_cause,
             protocol_configuration_options,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -954,7 +954,7 @@ impl ActivateDefaultEpsBearerContextRequest {
             extended_protocol_configuration_options,
             serving_plmn_rate_control,
             extended_apn_ambr,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1145,7 +1145,7 @@ impl BearerResourceAllocationReject {
             re_attempt_indicator,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1329,7 +1329,7 @@ impl BearerResourceAllocationRequest {
             nbifom_container,
             extended_protocol_configuration_options,
             extended_eps_qos,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1480,7 +1480,7 @@ impl BearerResourceModificationReject {
             re_attempt_indicator,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1689,7 +1689,7 @@ impl BearerResourceModificationRequest {
             header_compression_configuration,
             extended_protocol_configuration_options,
             extended_eps_qos,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1803,7 +1803,7 @@ impl DeactivateEpsBearerContextAccept {
         Ok(Self {
             protocol_configuration_options,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1932,7 +1932,7 @@ impl DeactivateEpsBearerContextRequest {
             wlan_offload_indication,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1995,7 +1995,9 @@ impl EsmDummyMessage {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -2033,7 +2035,9 @@ impl EsmInformationRequest {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -2114,7 +2118,7 @@ impl EsmInformationResponse {
             access_point_name,
             protocol_configuration_options,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2181,7 +2185,7 @@ impl EsmStatus {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             esm_cause,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2267,7 +2271,7 @@ impl ModifyEpsBearerContextAccept {
             protocol_configuration_options,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2374,7 +2378,7 @@ impl ModifyEpsBearerContextReject {
             protocol_configuration_options,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2615,7 +2619,7 @@ impl ModifyEpsBearerContextRequest {
             extended_protocol_configuration_options,
             extended_apn_ambr,
             extended_eps_qos,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2726,7 +2730,7 @@ impl Notification {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             notification_indicator,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2849,7 +2853,7 @@ impl PdnConnectivityReject {
             re_attempt_indicator,
             nbifom_container,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3034,7 +3038,7 @@ impl PdnConnectivityRequest {
             nbifom_container,
             header_compression_configuration,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3151,7 +3155,7 @@ impl PdnDisconnectReject {
             esm_cause,
             protocol_configuration_options,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3254,7 +3258,7 @@ impl PdnDisconnectRequest {
             linked_eps_bearer_identity,
             protocol_configuration_options,
             extended_protocol_configuration_options,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3352,7 +3356,7 @@ impl RemoteUeReport {
             remote_ue_context_connected,
             remote_ue_context_disconnected,
             prose_key_management_function_address,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3405,7 +3409,9 @@ impl RemoteUeReportResponse {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -3469,7 +3475,7 @@ impl EsmDataTransport {
         Ok(Self {
             user_data_container,
             release_assistance_indication,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 

@@ -107,8 +107,18 @@ pub struct Slots<'a> {
     fields: &'static [Field],
     values: Vec<Option<&'a [u8]>>,
     half: Vec<u8>,
-    /// Elements that were not used.
-    pub extra: Vec<RawIe>,
+    /// Position of each value in the order the elements were received.
+    position: Vec<usize>,
+    /// Elements that were not used, with their positions.
+    extra: Vec<(usize, RawIe)>,
+}
+
+impl Slots<'_> {
+    /// The elements that were not used, in the order they were received.
+    pub fn into_extra(mut self) -> Vec<RawIe> {
+        self.extra.sort_by_key(|(position, _)| *position);
+        self.extra.into_iter().map(|(_, ie)| ie).collect()
+    }
 }
 
 impl Decoder {
@@ -177,10 +187,13 @@ impl Decoder {
             fields,
             values: vec![None; fields.len()],
             half: vec![0; fields.len()],
+            position: vec![0; fields.len()],
             extra: Vec::new(),
         };
         let mut last = 0;
+        let mut position = 0;
         while let Some(octet) = r.peek() {
+            position += 1;
             let rest = r.clone().rest();
             let truncated = |d: &mut Self| {
                 d.findings.push(Finding::Truncated {
@@ -203,7 +216,7 @@ impl Decoder {
                     break;
                 };
                 self.findings.push(Finding::UnknownIe { iei: octet });
-                slots.extra.push(raw);
+                slots.extra.push((position, raw));
                 continue;
             };
             let field = &fields[i];
@@ -228,7 +241,7 @@ impl Decoder {
             };
             if slots.values[i].is_some() {
                 self.findings.push(Finding::Repeated { name: field.name });
-                slots.extra.push(match field.format {
+                let raw = match field.format {
                     Format::Tv1 => RawIe {
                         iei: octet,
                         format: Format::T,
@@ -239,7 +252,8 @@ impl Decoder {
                         format,
                         value: value.to_vec(),
                     },
-                });
+                };
+                slots.extra.push((position, raw));
                 continue;
             }
             // an out of sequence element that requires comprehension makes the message unusable (clause 7.5.1)
@@ -257,6 +271,7 @@ impl Decoder {
             }
             last = last.max(i);
             slots.values[i] = Some(value);
+            slots.position[i] = position;
         }
         for (field, value) in fields.iter().zip(&slots.values) {
             if field.mandatory && value.is_none() {
@@ -301,7 +316,7 @@ impl Decoder {
                     error,
                 });
                 let iei = field.iei.unwrap_or_default();
-                slots.extra.push(match field.format {
+                let raw = match field.format {
                     Format::Tv1 => RawIe {
                         iei: iei | slots.half[i],
                         format: Format::T,
@@ -312,7 +327,8 @@ impl Decoder {
                         format,
                         value: value.to_vec(),
                     },
-                });
+                };
+                slots.extra.push((slots.position[i], raw));
                 None
             }
         }

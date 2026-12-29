@@ -558,7 +558,7 @@ impl AttachAccept {
             disaster_return_wait_range,
             list_of_plmns_to_be_used_in_disaster_condition,
             mo_sms2erc_configuration,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -765,7 +765,7 @@ impl AttachComplete {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             esm_message_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -944,7 +944,7 @@ impl AttachReject {
             forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service,
             access_technology_utilization_control,
             s_f_satellite_operation_parameters,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1463,7 +1463,7 @@ impl AttachRequest {
             drx_parameter_in_nb_s1_mode,
             requested_imsi_offset,
             ue_determined_plmn_with_disaster_condition,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1657,7 +1657,7 @@ impl AuthenticationFailure {
         Ok(Self {
             emm_cause,
             authentication_failure_parameter,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1704,7 +1704,9 @@ impl AuthenticationReject {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -1797,7 +1799,7 @@ impl AuthenticationRequest {
             nas_key_set_identifierasme,
             authentication_parameter_rand,
             authentication_parameter_autn,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1864,7 +1866,7 @@ impl AuthenticationResponse {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             authentication_response_parameter,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -1978,7 +1980,7 @@ impl CsServiceNotification {
             ss_code,
             lcs_indicator,
             lcs_client_identity,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2037,7 +2039,9 @@ impl DetachAcceptToUe {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -2075,7 +2079,9 @@ impl DetachAcceptFromUe {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -2160,7 +2166,7 @@ impl DetachRequestFromUe {
             detach_type,
             nas_key_set_identifier,
             eps_mobile_identity,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2331,7 +2337,7 @@ impl DetachRequestToUe {
             access_technology_utilization_control,
             s_f_satellite_operation_parameters,
             disaster_return_wait_range,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2420,7 +2426,7 @@ impl DownlinkNasTransport {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             nas_message_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2532,7 +2538,7 @@ impl EmmInformation {
             local_time_zone,
             universal_time_and_local_time_zone,
             network_daylight_saving_time,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2607,7 +2613,7 @@ impl EmmStatus {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             emm_cause,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2763,7 +2769,7 @@ impl ExtendedServiceRequest {
             device_properties,
             ue_request_type,
             paging_restriction,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2913,7 +2919,7 @@ impl GutiReallocationCommand {
             ue_radio_capability_id,
             ue_radio_capability_id_deletion_indication,
             access_technology_utilization_control,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -2976,7 +2982,9 @@ impl GutiReallocationComplete {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -3039,7 +3047,7 @@ impl IdentityRequest {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             identity_type,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3100,7 +3108,7 @@ impl IdentityResponse {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             mobile_identity,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3290,7 +3298,7 @@ impl SecurityModeCommand {
             replayed_ue_additional_security_capability,
             ue_radio_capability_id_request,
             ue_coarse_location_information_request,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3433,7 +3441,7 @@ impl SecurityModeComplete {
             replayed_nas_message_container,
             ue_radio_capability_id,
             ue_coarse_location_information,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3504,7 +3512,7 @@ impl SecurityModeReject {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             emm_cause,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -3683,7 +3691,7 @@ impl ServiceReject {
             access_technology_utilization_control,
             s_f_satellite_operation_parameters,
             disaster_return_wait_range,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -4325,7 +4333,7 @@ impl TrackingAreaUpdateAccept {
             disaster_return_wait_range,
             list_of_plmns_to_be_used_in_disaster_condition,
             mo_sms2erc_configuration,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -4536,7 +4544,9 @@ impl TrackingAreaUpdateComplete {
 
     pub(crate) fn decode_body(r: &mut Reader<'_>, d: &mut Decoder) -> Result<Self, Reject> {
         let slots = d.tagged(r, Self::TAGGED)?;
-        Ok(Self { extra: slots.extra })
+        Ok(Self {
+            extra: slots.into_extra(),
+        })
     }
 
     pub(crate) fn encode_body(&self, w: &mut Writer) -> Result<(), Error> {
@@ -4697,7 +4707,7 @@ impl TrackingAreaUpdateReject {
             access_technology_utilization_control,
             s_f_satellite_operation_parameters,
             disaster_return_wait_range,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5301,7 +5311,7 @@ impl TrackingAreaUpdateRequest {
             paging_restriction,
             unavailability_information,
             ue_determined_plmn_with_disaster_condition,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5517,7 +5527,7 @@ impl UplinkNasTransport {
         let slots = d.tagged(r, Self::TAGGED)?;
         Ok(Self {
             nas_message_container,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5601,7 +5611,7 @@ impl DownlinkGenericNasTransport {
             generic_message_container_type,
             generic_message_container,
             additional_information,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5695,7 +5705,7 @@ impl UplinkGenericNasTransport {
             generic_message_container_type,
             generic_message_container,
             additional_information,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -5860,7 +5870,7 @@ impl ControlPlaneServiceRequest {
             device_properties,
             ue_request_type,
             paging_restriction,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 
@@ -6018,7 +6028,7 @@ impl ServiceAccept {
             forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_roaming,
             forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service,
             s_f_satellite_operation_parameters,
-            extra: slots.extra,
+            extra: slots.into_extra(),
         })
     }
 

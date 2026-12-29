@@ -280,7 +280,7 @@ fn message(out: &mut String, spec: &str, msg: &Msg<'_>) {
             writeln!(out, "            {f},").unwrap();
         }
     }
-    out.push_str("            extra: slots.extra,\n        })\n    }\n\n");
+    out.push_str("            extra: slots.into_extra(),\n        })\n    }\n\n");
 
     // encode
     writeln!(
