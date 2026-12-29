@@ -39,8 +39,8 @@ ONWAI_NAS/
   CHANGELOG.md  CONTRIBUTING.md  NOTICE.md  LICENSE  deny.toml  rust-toolchain.toml  rustfmt.toml
   Cargo.toml           workspace (edition 2024, unsafe forbidden)
   .github/workflows/   ci.yml
-  specs/model/         structure tables extracted from the specifications (committed JSON)         (planned)
-  codegen/             spec-source.toml: versions and hashes of the documents and the model        (planned)
+  specs/model/         structure tables extracted from the specifications (committed JSON)
+  codegen/             spec-source.toml: versions and hashes of the documents and the model
   crates/
     nas-wire/          Reader/Writer and IE formats                                                (skeleton)
     nas-common/        types shared by 4G and 5G (TS 24.008, 23.003)                               (planned)
@@ -53,7 +53,7 @@ ONWAI_NAS/
     nas-containers/    SMS, location, LPP, SLPP, TSN and other containers                          (planned)
     onwai-nas/         facade: decode any NAS PDU (4G or 5G), optional security                    (planned)
     nas-tool/          the `onwai-nas` command line tool                                           (planned)
-    xtask/             cargo xtask gen | check                                                     (planned)
+    xtask/             cargo xtask gen | check                                                     (model only)
   tools/               docx_text.py, extraction and oracle scripts
   testdata/  fuzz/     (planned)
   docs/                specs.md; architecture, verification, testing                              (partly planned)
@@ -91,7 +91,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 ## Implementation checklist (one commit per step)
 
 - [x] **0. Bootstrap**: specifications downloaded ([`docs/specs.md`](docs/specs.md)), workspace, CI, licence, this README, `CLAUDE.md`.
-- [ ] **1. Model extraction**: message and IE structure of TS 24.501 and 24.301 into `specs/model/*.json`, with invariant tests.
+- [x] **1. Model extraction**: 126 messages of TS 24.501 and 24.301 in `specs/model/*.json` with invariant tests ([`docs/spec-model.md`](docs/spec-model.md)).
 - [ ] **2. `nas-wire` and `nas-common`**.
 - [ ] **3. Generator and message skeletons** with raw IE contents: every message of both generations round-trips.
 - [ ] **4. 5GMM IEs A**: identities, registration, security, capabilities.

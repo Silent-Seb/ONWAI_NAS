@@ -1,0 +1,856 @@
+[
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "ATTACHREQUEST",
+  "type": 65,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "ATTACHACCEPT",
+  "type": 66,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "ATTACHCOMPLETE",
+  "type": 67,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "ATTACHREJECT",
+  "type": 68,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "DETACHREQUEST",
+  "type": 69,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "DETACHACCEPT",
+  "type": 70,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "TRACKINGAREAUPDATEREQUEST",
+  "type": 72,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "TRACKINGAREAUPDATEACCEPT",
+  "type": 73,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "TRACKINGAREAUPDATECOMPLETE",
+  "type": 74,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "TRACKINGAREAUPDATEREJECT",
+  "type": 75,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "EXTENDEDSERVICEREQUEST",
+  "type": 76,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "CONTROLPLANESERVICEREQUEST",
+  "type": 77,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "SERVICEREJECT",
+  "type": 78,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "SERVICEACCEPT",
+  "type": 79,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "GUTIREALLOCATIONCOMMAND",
+  "type": 80,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "GUTIREALLOCATIONCOMPLETE",
+  "type": 81,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "AUTHENTICATIONREQUEST",
+  "type": 82,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "AUTHENTICATIONRESPONSE",
+  "type": 83,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "AUTHENTICATIONREJECT",
+  "type": 84,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "IDENTITYREQUEST",
+  "type": 85,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "IDENTITYRESPONSE",
+  "type": 86,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "AUTHENTICATIONFAILURE",
+  "type": 92,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "SECURITYMODECOMMAND",
+  "type": 93,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "SECURITYMODECOMPLETE",
+  "type": 94,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "SECURITYMODEREJECT",
+  "type": 95,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "EMMSTATUS",
+  "type": 96,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "EMMINFORMATION",
+  "type": 97,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "DOWNLINKNASTRANSPORT",
+  "type": 98,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "UPLINKNASTRANSPORT",
+  "type": 99,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "CSSERVICENOTIFICATION",
+  "type": 100,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "DOWNLINKGENERICNASTRANSPORT",
+  "type": 104,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "emm",
+  "key": "UPLINKGENERICNASTRANSPORT",
+  "type": 105,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ACTIVATEDEFAULTEPSBEARERCONTEXTREQUEST",
+  "type": 193,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ACTIVATEDEFAULTEPSBEARERCONTEXTACCEPT",
+  "type": 194,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ACTIVATEDEFAULTEPSBEARERCONTEXTREJECT",
+  "type": 195,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ACTIVATEDEDICATEDEPSBEARERCONTEXTREQUEST",
+  "type": 197,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ACTIVATEDEDICATEDEPSBEARERCONTEXTACCEPT",
+  "type": 198,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ACTIVATEDEDICATEDEPSBEARERCONTEXTREJECT",
+  "type": 199,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "MODIFYEPSBEARERCONTEXTREQUEST",
+  "type": 201,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "MODIFYEPSBEARERCONTEXTACCEPT",
+  "type": 202,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "MODIFYEPSBEARERCONTEXTREJECT",
+  "type": 203,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "DEACTIVATEEPSBEARERCONTEXTREQUEST",
+  "type": 205,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "DEACTIVATEEPSBEARERCONTEXTACCEPT",
+  "type": 206,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "PDNCONNECTIVITYREQUEST",
+  "type": 208,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "PDNCONNECTIVITYREJECT",
+  "type": 209,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "PDNDISCONNECTREQUEST",
+  "type": 210,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "PDNDISCONNECTREJECT",
+  "type": 211,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "BEARERRESOURCEALLOCATIONREQUEST",
+  "type": 212,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "BEARERRESOURCEALLOCATIONREJECT",
+  "type": 213,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "BEARERRESOURCEMODIFICATIONREQUEST",
+  "type": 214,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "BEARERRESOURCEMODIFICATIONREJECT",
+  "type": 215,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ESMINFORMATIONREQUEST",
+  "type": 217,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ESMINFORMATIONRESPONSE",
+  "type": 218,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "NOTIFICATION",
+  "type": 219,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ESMDUMMY",
+  "type": 220,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ESMSTATUS",
+  "type": 232,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "REMOTEUEREPORT",
+  "type": 233,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "REMOTEUEREPORTRESPONSE",
+  "type": 234,
+  "has_table": true
+ },
+ {
+  "spec": "24301",
+  "protocol": "esm",
+  "key": "ESMDATATRANSPORT",
+  "type": 235,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "REGISTRATIONREQUEST",
+  "type": 65,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "REGISTRATIONACCEPT",
+  "type": 66,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "REGISTRATIONCOMPLETE",
+  "type": 67,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "REGISTRATIONREJECT",
+  "type": 68,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "DEREGISTRATIONREQUEST",
+  "type": 69,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "DEREGISTRATIONACCEPT",
+  "type": 70,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "DEREGISTRATIONREQUEST",
+  "type": 71,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "DEREGISTRATIONACCEPT",
+  "type": 72,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "SERVICEREQUEST",
+  "type": 76,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "SERVICEREJECT",
+  "type": 77,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "SERVICEACCEPT",
+  "type": 78,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "CONTROLPLANESERVICEREQUEST",
+  "type": 79,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "NETWORKSLICESPECIFICAUTHENTICATIONCOMMAND",
+  "type": 80,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "NETWORKSLICESPECIFICAUTHENTICATIONCOMPLETE",
+  "type": 81,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "NETWORKSLICESPECIFICAUTHENTICATIONRESULT",
+  "type": 82,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "CONFIGURATIONUPDATECOMMAND",
+  "type": 84,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "CONFIGURATIONUPDATECOMPLETE",
+  "type": 85,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "AUTHENTICATIONREQUEST",
+  "type": 86,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "AUTHENTICATIONRESPONSE",
+  "type": 87,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "AUTHENTICATIONREJECT",
+  "type": 88,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "AUTHENTICATIONFAILURE",
+  "type": 89,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "AUTHENTICATIONRESULT",
+  "type": 90,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "IDENTITYREQUEST",
+  "type": 91,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "IDENTITYRESPONSE",
+  "type": 92,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "SECURITYMODECOMMAND",
+  "type": 93,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "SECURITYMODECOMPLETE",
+  "type": 94,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "SECURITYMODEREJECT",
+  "type": 95,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "5GMMSTATUS",
+  "type": 100,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "NOTIFICATION",
+  "type": 101,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "NOTIFICATIONRESPONSE",
+  "type": 102,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "ULNASTRANSPORT",
+  "type": 103,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "DLNASTRANSPORT",
+  "type": 104,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "RELAYKEYREQUEST",
+  "type": 105,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "RELAYKEYACCEPT",
+  "type": 106,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "RELAYKEYREJECT",
+  "type": 107,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "RELAYAUTHENTICATIONREQUEST",
+  "type": 108,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gmm",
+  "key": "RELAYAUTHENTICATIONRESPONSE",
+  "type": 109,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONESTABLISHMENTREQUEST",
+  "type": 193,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONESTABLISHMENTACCEPT",
+  "type": 194,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONESTABLISHMENTREJECT",
+  "type": 195,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONAUTHENTICATIONCOMMAND",
+  "type": 197,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONAUTHENTICATIONCOMPLETE",
+  "type": 198,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONAUTHENTICATIONRESULT",
+  "type": 199,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONMODIFICATIONREQUEST",
+  "type": 201,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONMODIFICATIONREJECT",
+  "type": 202,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONMODIFICATIONCOMMAND",
+  "type": 203,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONMODIFICATIONCOMPLETE",
+  "type": 204,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONMODIFICATIONCOMMANDREJECT",
+  "type": 205,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONRELEASEREQUEST",
+  "type": 209,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONRELEASEREJECT",
+  "type": 210,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONRELEASECOMMAND",
+  "type": 211,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "PDUSESSIONRELEASECOMPLETE",
+  "type": 212,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "5GSMSTATUS",
+  "type": 214,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "SERVICELEVELAUTHENTICATIONCOMMAND",
+  "type": 216,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "SERVICELEVELAUTHENTICATIONCOMPLETE",
+  "type": 217,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "REMOTEUEREPORT",
+  "type": 218,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "5gsm",
+  "key": "REMOTEUEREPORTRESPONSE",
+  "type": 219,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "upds",
+  "key": "MANAGEUEPOLICYCOMMAND",
+  "type": 1,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "upds",
+  "key": "MANAGEUEPOLICYCOMPLETE",
+  "type": 2,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "upds",
+  "key": "MANAGEUEPOLICYCOMMANDREJECT",
+  "type": 3,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "upds",
+  "key": "UESTATEINDICATION",
+  "type": 4,
+  "has_table": true
+ },
+ {
+  "spec": "24501",
+  "protocol": "upds",
+  "key": "UEPOLICYPROVISIONINGREQUEST",
+  "type": 5,
+  "has_table": false
+ },
+ {
+  "spec": "24501",
+  "protocol": "upds",
+  "key": "UEPOLICYPROVISIONINGREJECT",
+  "type": 6,
+  "has_table": false
+ }
+]

@@ -1,0 +1,19 @@
+# Pinned inputs and outputs of tools/extract_nas_model.py (rewritten by it with --toml=<this file>).
+# The documents are not vendored: download them, check the hashes, and run the tool to regenerate specs/model/.
+
+[spec.24501]
+version = "20.1.0"
+"24501-k10/24501-k10_1_Main-Body_s00_s04.docx" = "a621c0c2a6b24c7a3b951a019e9e9610e5a04efc6201fb2463a4298d36866beb"
+"24501-k10/24501-k10_2_Main-Body_s05_s0504.docx" = "d0e62b3cb5b8a674c0583291c24c6c866ed7ae6a07ead32e172011599aa67da4"
+"24501-k10/24501-k10_3_Main-Body_s0505_s0506.docx" = "7320c3c313b9a2efb8ac17ab5cc5ec560e7eb3b0192added2efb9fe4102fe550"
+"24501-k10/24501-k10_4_Main-Body_s06_s08.docx" = "bd47e2b33fed322cdb969fd3085180803e87efe6dcc24949fbacec9b9376b6cd"
+"24501-k10/24501-k10_5_Main-Body_s09_s10.docx" = "f31ea90233d99a2dd798f861266661a03350b88d53fb8533fde1aa47118e10be"
+"24501-k10/24501-k10_6_Annexes_sA_sHistory.docx" = "2ba615af0579a5ca5d6184709feaee40d393d8e8bda99c2be347cfb3cfaf9d5c"
+
+[spec.24301]
+version = "20.2.0"
+"24301-k20.docx" = "31988fb2feca6489e65aab4cc90fe81b35e5f6dc78dc99c89139475f6bd8577c"
+
+[model]  # SHA-256 of the committed files in specs/model/
+"messages.json" = "63039d97ccd5325835bc528ed2d30bb01ce98e4618a379722948cd3958b02566"
+"message_types.json" = "cb0ce445bc6c9d9f238a7ef23b497ba5459f1272575973b4ce1079095184aa50"
