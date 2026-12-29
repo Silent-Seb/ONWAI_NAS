@@ -108,6 +108,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [ ] **14. `nas-containers`**: SMS and supplementary services, location and TSN formats, EAP.
   Done: SMS (CP, RP, TPDU, GSM 7 bit alphabet). Open: supplementary services, location, TSN formats, EAP.
 - [ ] **15. LPP and SLPP** (ASN.1, unaligned PER; approach to be evaluated first).
-- [ ] **16. `nas-tool` CLI and pcap decoding**.
+- [x] **16. `nas-tool` CLI and pcap decoding**: `onwai-nas decode | check | pcap` (`pcap` runs `tshark` for the lower layers).
+  There is no `encode` command: the library has no text form of a message to read.
 - [ ] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.
 - [ ] **18. Hardening and housekeeping**: fuzzing, property tests, documentation.

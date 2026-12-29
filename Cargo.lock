@@ -304,6 +304,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "nas-tool"
+version = "0.0.1"
+dependencies = [
+ "onwai-nas",
+]
+
+[[package]]
 name = "nas-wire"
 version = "0.0.1"
 dependencies = [

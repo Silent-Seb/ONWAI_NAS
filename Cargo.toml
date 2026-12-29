@@ -18,6 +18,7 @@ nas-wire = { path = "crates/nas-wire" }
 nas-common = { path = "crates/nas-common" }
 nas-5gs-ie = { path = "crates/nas-5gs-ie" }
 nas-eps-ie = { path = "crates/nas-eps-ie" }
+onwai-nas = { path = "crates/onwai-nas" }
 nas-5gs = { path = "crates/nas-5gs" }
 nas-eps = { path = "crates/nas-eps" }
 sec-nas = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a57bfa83793f5d13f9a9f218222c9583dc2fa9e" }
