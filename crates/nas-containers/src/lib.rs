@@ -1,4 +1,6 @@
-//! What NAS containers carry. So far: SMS over NAS ([`sms`]).
+//! What NAS containers carry: SMS over NAS ([`sms`]) and, with the `eap` feature, the EAP messages of the EAP message element.
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "eap")]
+pub use sec_eps::eap;
 pub mod sms;

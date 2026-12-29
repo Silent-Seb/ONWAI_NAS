@@ -158,7 +158,8 @@ With [ONWAI_ngap](https://github.com/Silent-Seb/ONWAI_ngap) the input is the `NA
 message.
 
 **Other containers** have their own crates: `nas_atsss::container::AtsssContainer` (ATSSS), `nas_policy::ursp::Ursp` (URSP rules of a UE
-policy part), `nas_containers::sms::cp::CpMessage` (SMS over NAS).
+policy part), `nas_containers::sms::cp::CpMessage` (SMS over NAS), `nas_containers::eap::Eap`
+(EAP message element, feature `eap`).
 
 **Command line** (`cargo run -p nas-tool --`, binary `onwai-nas`):
 
@@ -210,8 +211,10 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [ ] **13. `nas-policy`**: UE policy delivery (24.501 Annex D), URSP (24.526), V2X, ProSe, A2X, ranging policies.
   Done: Annex D and URSP. Open: ANDSP, V2X, ProSe, A2X and ranging policies (carried as octets).
 - [ ] **14. `nas-containers`**: SMS and supplementary services, location and TSN formats, EAP.
-  Done: SMS (CP, RP, TPDU, GSM 7 bit alphabet). Open: supplementary services, location, TSN formats, EAP.
+  Done: SMS (CP, RP, TPDU, GSM 7 bit alphabet) and EAP (feature `eap`, over `sec-eps`). Open: supplementary services,
+  location and TSN formats.
 - [ ] **15. LPP and SLPP** (ASN.1, unaligned PER; approach to be evaluated first).
+  Evaluated: LPP has 456 ASN.1 blocks and ONWAI_ngap's codec does aligned PER only. A piece of its own; not started.
 - [x] **16. `nas-tool` CLI and pcap decoding**: `onwai-nas decode | check | pcap` (`pcap` runs `tshark` for the lower layers).
   There is no `encode` command: the library has no text form of a message to read.
 - [ ] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.

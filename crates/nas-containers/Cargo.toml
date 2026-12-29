@@ -11,7 +11,12 @@ keywords.workspace = true
 categories.workspace = true
 publish.workspace = true
 
+[features]
+# EAP messages (EAP-AKA', EAP-AKA) with sec-eps of ONWAI_security
+eap = ["dep:sec-eps"]
+
 [dependencies]
+sec-eps = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a57bfa83793f5d13f9a9f218222c9583dc2fa9e", optional = true }
 nas-wire.workspace = true
 
 [dev-dependencies]
