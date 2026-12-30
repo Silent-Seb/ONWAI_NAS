@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 140 of 171 typed
+## TS 24.501: 148 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -21,15 +21,15 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.2.8 | S-NSSAI | `nas_5gs_ie::SNssai` |
 | 9.11.3.1 | 5GMM capability | `nas_5gs_ie::FivegmmCapability` |
 | 9.11.3.10 | ABBA | `nas_5gs_ie::Abba` |
-| 9.11.3.100 | S-NSSAI location validity information | - |
-| 9.11.3.101 | S-NSSAI time validity information | - |
+| 9.11.3.100 | S-NSSAI location validity information | `nas_5gs_ie::SliceLocationValidity` |
+| 9.11.3.101 | S-NSSAI time validity information | `nas_5gs_ie::SliceTimeValidity` |
 | 9.11.3.102 | Non-3GPP path switching information | `nas_common::records::Non3gppPathSwitchingInformation` |
-| 9.11.3.103 | Partial NSSAI | - |
+| 9.11.3.103 | Partial NSSAI | `nas_5gs_ie::PartialNssai` |
 | 9.11.3.104 | AUN3 indication | `nas_common::records::Aun3Indication` |
 | 9.11.3.105 | Feature authorization indication | `nas_5gs_ie::FeatureAuthorizationIndication` |
 | 9.11.3.106 | Payload container information | `nas_common::records::PayloadContainerInformation` |
 | 9.11.3.107 | AUN3 device security key | `nas_5gs_ie::Aun3DeviceSecurityKey` |
-| 9.11.3.108 | On-demand NSSAI | - |
+| 9.11.3.108 | On-demand NSSAI | `nas_5gs_ie::OnDemandNssai` |
 | 9.11.3.109 | Extended 5GMM cause | `nas_common::small::Extended5gmmCause` |
 | 9.11.3.110 | Access technology utilization control | `nas_common::structured::AccessTechnologyUtilizationControl` |
 | 9.11.3.111 | LP-WUSPS assistance information | `nas_common::records::PagingAssistanceInformation` |
@@ -114,12 +114,12 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.8 | 5GS tracking area identity | `nas_common::tai::Tai5gs` |
 | 9.11.3.80 | PEIPS assistance information | `nas_common::records::PagingAssistanceInformation` |
 | 9.11.3.81 | 5GS additional request result | `nas_common::records::AdditionalRequestResult` |
-| 9.11.3.82 | NSSRG information | - |
+| 9.11.3.82 | NSSRG information | `nas_5gs_ie::NssrgInformation` |
 | 9.11.3.83 | List of PLMNs to be used in disaster condition | `nas_common::info::PlmnList` |
 | 9.11.3.84 | Registration wait range | `nas_5gs_ie::RegistrationWaitRange` |
 | 9.11.3.85 | PLMN identity | `nas_common::PlmnId` |
-| 9.11.3.86 | Extended CAG information list | - |
-| 9.11.3.87 | NSAG information | - |
+| 9.11.3.86 | Extended CAG information list | `nas_5gs_ie::ExtendedCagInformation` |
+| 9.11.3.87 | NSAG information | `nas_5gs_ie::NsagInformation` |
 | 9.11.3.88 | ProSe relay transaction identity | `nas_common::records::ProseRelayTransactionIdentity` |
 | 9.11.3.89 | Relay key request parameters | - |
 | 9.11.3.9 | 5GS tracking area identity list | `nas_common::tai::TaiList<3>` |
@@ -129,7 +129,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.93 | N3IWF identifier | - |
 | 9.11.3.94 | TNAN information | - |
 | 9.11.3.95 | RAN timing synchronization | `nas_common::records::RanTimingSynchronization` |
-| 9.11.3.96 | Extended LADN information | - |
+| 9.11.3.96 | Extended LADN information | `nas_5gs_ie::ExtendedLadnInformation` |
 | 9.11.3.97 | Alternative NSSAI | `nas_5gs_ie::AlternativeNssai` |
 | 9.11.3.98 | Type 6 IE container | - |
 | 9.11.3.99 | Non-3GPP access path switching indication | `nas_common::records::Non3gppPathSwitchingIndication` |

@@ -1403,7 +1403,7 @@ pub struct RegistrationAccept {
     /// 5GS additional request result (clause 9.11.3.81), optional, IEI 35.
     pub fivegs_additional_request_result: Option<nas_common::records::AdditionalRequestResult>,
     /// NSSRG information (clause 9.11.3.82), optional, IEI 70.
-    pub nssrg_information: Option<Octets>,
+    pub nssrg_information: Option<nas_5gs_ie::NssrgInformation>,
     /// Disaster roaming wait range (clause 9.11.3.84), optional, IEI 14.
     pub disaster_roaming_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
@@ -1417,9 +1417,9 @@ pub struct RegistrationAccept {
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<3>>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
-    pub extended_cag_information_list: Option<Octets>,
+    pub extended_cag_information_list: Option<nas_5gs_ie::ExtendedCagInformation>,
     /// NSAG information (clause 9.11.3.87), optional, IEI 7C.
-    pub nsag_information: Option<Octets>,
+    pub nsag_information: Option<nas_5gs_ie::NsagInformation>,
     /// Equivalent SNPNs (clause 9.11.3.92), optional, IEI 3D.
     pub equivalent_snpns: Option<nas_5gs_ie::SnpnList>,
     /// NID (clause 9.11.3.79), optional, IEI 32.
@@ -1433,13 +1433,13 @@ pub struct RegistrationAccept {
     /// Discontinuous coverage maximum time offset (clause 9.11.2.5), optional, IEI 4F.
     pub discontinuous_coverage_maximum_time_offset: Option<nas_common::GprsTimer3>,
     /// S-NSSAI time validity information (clause 9.11.3.101), optional, IEI 5B.
-    pub s_nssai_time_validity_information: Option<Octets>,
+    pub s_nssai_time_validity_information: Option<nas_5gs_ie::SliceTimeValidity>,
     /// Unavailability configuration (clause 9.11.2.21), optional, IEI 3C.
     pub unavailability_configuration: Option<nas_common::structured::UnavailabilityConfiguration>,
     /// Feature authorization indication (clause 9.11.3.105), optional, IEI 5C.
     pub feature_authorization_indication: Option<nas_5gs_ie::FeatureAuthorizationIndication>,
     /// On-demand NSSAI (clause 9.11.3.108), optional, IEI 61.
-    pub on_demand_nssai: Option<Octets>,
+    pub on_demand_nssai: Option<nas_5gs_ie::OnDemandNssai>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
@@ -2530,7 +2530,7 @@ pub struct RegistrationReject {
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
-    pub extended_cag_information_list: Option<Octets>,
+    pub extended_cag_information_list: Option<nas_5gs_ie::ExtendedCagInformation>,
     /// Lower bound timer value (clause 9.11.2.5), optional, IEI 3A.
     pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
@@ -3475,7 +3475,7 @@ pub struct DeregistrationRequestToUe {
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
-    pub extended_cag_information_list: Option<Octets>,
+    pub extended_cag_information_list: Option<nas_5gs_ie::ExtendedCagInformation>,
     /// Lower bound timer value (clause 9.11.2.5), optional, IEI 3A.
     pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
@@ -4170,7 +4170,7 @@ pub struct ServiceReject {
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
-    pub extended_cag_information_list: Option<Octets>,
+    pub extended_cag_information_list: Option<nas_5gs_ie::ExtendedCagInformation>,
     /// Lower bound timer value (clause 9.11.2.5), optional, IEI 3A.
     pub lower_bound_timer_value: Option<nas_common::GprsTimer3>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
@@ -4461,7 +4461,7 @@ pub struct ConfigurationUpdateCommand {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// NSSRG information (clause 9.11.3.82), optional, IEI 70.
-    pub nssrg_information: Option<Octets>,
+    pub nssrg_information: Option<nas_5gs_ie::NssrgInformation>,
     /// Disaster roaming wait range (clause 9.11.3.84), optional, IEI 14.
     pub disaster_roaming_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Disaster return wait range (clause 9.11.3.84), optional, IEI 2C.
@@ -4469,34 +4469,34 @@ pub struct ConfigurationUpdateCommand {
     /// List of PLMNs to be used in disaster condition (clause 9.11.3.83), optional, IEI 13.
     pub list_of_plmns_to_be_used_in_disaster_condition: Option<nas_common::info::PlmnList>,
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
-    pub extended_cag_information_list: Option<Octets>,
+    pub extended_cag_information_list: Option<nas_5gs_ie::ExtendedCagInformation>,
     /// Updated PEIPS assistance information (clause 9.11.3.80), optional, IEI 1F.
     pub updated_peips_assistance_information:
         Option<nas_common::records::PagingAssistanceInformation>,
     /// NSAG information (clause 9.11.3.87), optional, IEI 73.
-    pub nsag_information: Option<Octets>,
+    pub nsag_information: Option<nas_5gs_ie::NsagInformation>,
     /// Priority indicator (clause 9.11.3.91), optional, IEI E-.
     pub priority_indicator: Option<nas_5gs_ie::PriorityIndicator>,
     /// RAN timing synchronization (clause 9.11.3.95), optional, IEI 4B.
     pub ran_timing_synchronization: Option<nas_common::records::RanTimingSynchronization>,
     /// Extended LADN information (clause 9.11.3.96), optional, IEI 78.
-    pub extended_ladn_information: Option<Octets>,
+    pub extended_ladn_information: Option<nas_5gs_ie::ExtendedLadnInformation>,
     /// Alternative NSSAI (clause 9.11.3.97), optional, IEI 4C.
     pub alternative_nssai: Option<nas_5gs_ie::AlternativeNssai>,
     /// S-NSSAI location validity information (clause 9.11.3.100), optional, IEI 7B.
-    pub s_nssai_location_validity_information: Option<Octets>,
+    pub s_nssai_location_validity_information: Option<nas_5gs_ie::SliceLocationValidity>,
     /// S-NSSAI time validity information (clause 9.11.3.101), optional, IEI 5B.
-    pub s_nssai_time_validity_information: Option<Octets>,
+    pub s_nssai_time_validity_information: Option<nas_5gs_ie::SliceTimeValidity>,
     /// Discontinuous coverage maximum time offset (clause 9.11.2.5), optional, IEI 4F.
     pub discontinuous_coverage_maximum_time_offset: Option<nas_common::GprsTimer3>,
     /// Partially allowed NSSAI (clause 9.11.3.103), optional, IEI 74.
-    pub partially_allowed_nssai: Option<Octets>,
+    pub partially_allowed_nssai: Option<nas_5gs_ie::PartialNssai>,
     /// Partially rejected NSSAI (clause 9.11.3.103), optional, IEI 7A.
-    pub partially_rejected_nssai: Option<Octets>,
+    pub partially_rejected_nssai: Option<nas_5gs_ie::PartialNssai>,
     /// Feature authorization indication (clause 9.11.3.105), optional, IEI 5C.
     pub feature_authorization_indication: Option<nas_5gs_ie::FeatureAuthorizationIndication>,
     /// On-demand NSSAI (clause 9.11.3.108), optional, IEI 61.
-    pub on_demand_nssai: Option<Octets>,
+    pub on_demand_nssai: Option<nas_5gs_ie::OnDemandNssai>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,

@@ -16,6 +16,7 @@ pub mod qos;
 pub mod registration;
 pub mod security;
 pub mod session;
+pub mod slice_lists;
 pub mod slicing;
 pub mod transport;
 
@@ -55,6 +56,7 @@ pub use session::{
     IntegrityMaximumDataRate, MappedEpsBearerContext, MappedEpsBearerContexts,
     MaximumPacketFilters, PduAddress, PduSessionType, ReAttemptIndicator, SscMode,
 };
+pub use slice_lists::*;
 pub use slicing::{
     AlternativeNssai, HplmnSNssai, MappedNssai, Nssai, RejectedNssai, RejectedSNssai, SNssai,
 };
