@@ -349,4 +349,10 @@ mod tests {
         let n: Non3gppDeviceInformation = round_trip(&[1, 5, 3, 1, 2, 3, 0]);
         assert_eq!(n, Non3gppDeviceInformation::sample(0));
     }
+    #[test]
+    fn ursp_reports() {
+        // figure 9.11.4.38.2: two connection capabilities, then one
+        let r: UrspEnforcementReports = round_trip(&[2, 1, 2, 1, 8]);
+        assert_eq!(r.0, [vec![1, 2], vec![8]]);
+    }
 }

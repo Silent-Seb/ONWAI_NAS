@@ -594,4 +594,29 @@ mod tests {
         assert_eq!(list.0[0].address.len(), 8);
         assert!(list.0[0].hplmn.is_some());
     }
+    #[test]
+    fn relay_identifiers_and_type_6() {
+        // figure 9.11.3.89.1: service code 5, nonce, CP-PRUK ID type and identifier
+        let mut octets = vec![0, 0, 5];
+        octets.extend([1; 16]);
+        octets.extend([1, 2, 2, 2, 2]);
+        assert_eq!(
+            round_trip::<RelayKeyRequest>(&octets),
+            RelayKeyRequest::sample(0)
+        );
+        // figure 9.11.3.90.1: key, nonce, CP-PRUK ID
+        let mut octets = vec![3; 32];
+        octets.extend([4; 16]);
+        octets.extend([5; 4]);
+        assert_eq!(
+            round_trip::<RelayKeyResponse>(&octets),
+            RelayKeyResponse::sample(0)
+        );
+        // figure 9.11.3.93.2: type IPv4 and the address
+        let n: N3iwfIdentifier = round_trip(&[1, 192, 0, 2, 1]);
+        assert_eq!(n, N3iwfIdentifier::sample(0));
+        // figure 9.11.3.98.2: one element, IEI 71, two-octet length
+        let c: Type6Container = round_trip(&[0x71, 0, 3, 1, 2, 3]);
+        assert_eq!(c, Type6Container::sample(0));
+    }
 }

@@ -712,4 +712,11 @@ mod tests {
         let g: NsagInformation = round_trip(&[5, 1, 2, 1, 1, 9]);
         assert_eq!((g.0[0].id, g.0[0].priority), (1, 9));
     }
+    #[test]
+    fn extended_ladn() {
+        // clause 9.11.3.96: DNN "a", S-NSSAI SST 1, one TAI (PLMN 001/01, TAC 7) behind its length
+        let l: ExtendedLadnInformation =
+            round_trip(&[2, 1, b'a', 1, 1, 7, 0x00, 0x00, 0xF1, 0x10, 0, 0, 7]);
+        assert_eq!(l.0[0].snssai, SNssai::new(1, None));
+    }
 }
