@@ -32,7 +32,8 @@ pub struct PduSessionEstablishmentRequest {
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
-    pub ethernet_header_compression_configuration: Option<Octets>,
+    pub ethernet_header_compression_configuration:
+        Option<nas_common::records::EthernetHeaderCompression>,
     /// Suggested interface identifier (clause 9.11.4.10), optional, IEI 29.
     pub suggested_interface_identifier: Option<nas_5gs_ie::PduAddress>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
@@ -412,11 +413,12 @@ pub struct PduSessionEstablishmentAccept {
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
     pub atsss_container: Option<Octets>,
     /// Control plane only indication (clause 9.11.4.23), optional, IEI C-.
-    pub control_plane_only_indication: Option<Octets>,
+    pub control_plane_only_indication: Option<nas_common::records::ControlPlaneOnlyIndication>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
     pub ip_header_compression_configuration: Option<Octets>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
-    pub ethernet_header_compression_configuration: Option<Octets>,
+    pub ethernet_header_compression_configuration:
+        Option<nas_common::records::EthernetHeaderCompression>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// Received MBS container (clause 9.11.4.31), optional, IEI 71.
@@ -1290,7 +1292,8 @@ pub struct PduSessionModificationRequest {
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
     pub ip_header_compression_configuration: Option<Octets>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
-    pub ethernet_header_compression_configuration: Option<Octets>,
+    pub ethernet_header_compression_configuration:
+        Option<nas_common::records::EthernetHeaderCompression>,
     /// Requested MBS container (clause 9.11.4.30), optional, IEI 70.
     pub requested_mbs_container: Option<Octets>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
@@ -1752,7 +1755,8 @@ pub struct PduSessionModificationCommand {
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 1E.
     pub serving_plmn_rate_control: Option<nas_common::small::ServingPlmnRateControl>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
-    pub ethernet_header_compression_configuration: Option<Octets>,
+    pub ethernet_header_compression_configuration:
+        Option<nas_common::records::EthernetHeaderCompression>,
     /// Received MBS container (clause 9.11.4.31), optional, IEI 71.
     pub received_mbs_container: Option<Octets>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.

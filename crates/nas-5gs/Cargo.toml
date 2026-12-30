@@ -15,6 +15,7 @@ publish.workspace = true
 nas-wire.workspace = true
 nas-common.workspace = true
 nas-5gs-ie.workspace = true
+nas-eps-ie.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true

@@ -545,9 +545,10 @@ pub struct RegistrationRequest {
     /// Additional information requested (clause 9.11.3.12A), optional, IEI 48.
     pub additional_information_requested: Option<nas_common::small::AdditionalInformationRequested>,
     /// Requested WUS assistance information (clause 9.11.3.71), optional, IEI 1A.
-    pub requested_wus_assistance_information: Option<Octets>,
+    pub requested_wus_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// N5GC indication (clause 9.11.3.72), optional, IEI A-.
-    pub n5gc_indication: Option<Octets>,
+    pub n5gc_indication: Option<nas_common::records::N5gcIndication>,
     /// Requested NB-N1 mode DRX parameters (clause 9.11.3.73), optional, IEI 30.
     pub requested_nb_n1_mode_drx_parameters: Option<nas_5gs_ie::NbN1DrxParameters>,
     /// UE request type (clause 9.11.3.76), optional, IEI 29.
@@ -561,17 +562,20 @@ pub struct RegistrationRequest {
     /// UE determined PLMN with disaster condition (clause 9.11.3.85), optional, IEI 16.
     pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Requested PEIPS assistance information (clause 9.11.3.80), optional, IEI 2A.
-    pub requested_peips_assistance_information: Option<Octets>,
+    pub requested_peips_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// Requested T3512 value (clause 9.11.2.5), optional, IEI 3B.
     pub requested_t3512_value: Option<nas_common::GprsTimer3>,
     /// Unavailability information (clause 9.11.2.20), optional, IEI 3C.
     pub unavailability_information: Option<Octets>,
     /// Non-3GPP path switching information (clause 9.11.3.102), optional, IEI 3F.
-    pub non_tgpp_path_switching_information: Option<Octets>,
+    pub non_tgpp_path_switching_information:
+        Option<nas_common::records::Non3gppPathSwitchingInformation>,
     /// AUN3 indication (clause 9.11.3.104), optional, IEI 56.
-    pub aun3_indication: Option<Octets>,
+    pub aun3_indication: Option<nas_common::records::Aun3Indication>,
     /// Requested LP-WUSPS assistance information (clause 9.11.3.111), optional, IEI 64.
-    pub requested_lp_wusps_assistance_information: Option<Octets>,
+    pub requested_lp_wusps_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1361,7 +1365,7 @@ pub struct RegistrationAccept {
     /// Negotiated DRX parameters (clause 9.11.3.2A), optional, IEI 51.
     pub negotiated_drx_parameters: Option<nas_5gs_ie::FivegsDrxParameters>,
     /// Non-3GPP NW policies (clause 9.11.3.36A), optional, IEI D-.
-    pub non_tgpp_nw_policies: Option<Octets>,
+    pub non_tgpp_nw_policies: Option<nas_common::records::Non3gppNwProvidedPolicies>,
     /// EPS bearer context status (clause 9.11.3.23A), optional, IEI 60.
     pub eps_bearer_context_status: Option<nas_5gs_ie::PsiBitmap>,
     /// Negotiated extended DRX parameters (clause 9.11.3.26A), optional, IEI 6E.
@@ -1385,7 +1389,8 @@ pub struct RegistrationAccept {
     /// Truncated 5G-S-TMSI configuration (clause 9.11.3.70), optional, IEI 1B.
     pub truncated_fiveg_s_tmsi_configuration: Option<nas_5gs_ie::TruncatedStmsiConfiguration>,
     /// Negotiated WUS assistance information (clause 9.11.3.71), optional, IEI 1C.
-    pub negotiated_wus_assistance_information: Option<Octets>,
+    pub negotiated_wus_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// Negotiated NB-N1 mode DRX parameters (clause 9.11.3.73), optional, IEI 29.
     pub negotiated_nb_n1_mode_drx_parameters: Option<nas_5gs_ie::NbN1DrxParameters>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
@@ -1393,9 +1398,10 @@ pub struct RegistrationAccept {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 7B.
     pub service_level_aa_container: Option<Octets>,
     /// Negotiated PEIPS assistance information (clause 9.11.3.80), optional, IEI 33.
-    pub negotiated_peips_assistance_information: Option<Octets>,
+    pub negotiated_peips_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// 5GS additional request result (clause 9.11.3.81), optional, IEI 35.
-    pub fivegs_additional_request_result: Option<Octets>,
+    pub fivegs_additional_request_result: Option<nas_common::records::AdditionalRequestResult>,
     /// NSSRG information (clause 9.11.3.82), optional, IEI 70.
     pub nssrg_information: Option<Octets>,
     /// Disaster roaming wait range (clause 9.11.3.84), optional, IEI 14.
@@ -1421,7 +1427,7 @@ pub struct RegistrationAccept {
     /// Registration accept type 6 IE container (clause 9.11.3.98), optional, IEI 7D.
     pub registration_accept_type_6_ie_container: Option<Octets>,
     /// RAN timing synchronization (clause 9.11.3.95), optional, IEI 4B.
-    pub ran_timing_synchronization: Option<Octets>,
+    pub ran_timing_synchronization: Option<nas_common::records::RanTimingSynchronization>,
     /// Alternative NSSAI (clause 9.11.3.97), optional, IEI 4C.
     pub alternative_nssai: Option<nas_5gs_ie::AlternativeNssai>,
     /// Discontinuous coverage maximum time offset (clause 9.11.2.5), optional, IEI 4F.
@@ -1437,9 +1443,10 @@ pub struct RegistrationAccept {
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control: Option<Octets>,
     /// Negotiated LP-WUSPS assistance information (clause 9.11.3.111), optional, IEI 64.
-    pub negotiated_lp_wusps_assistance_information: Option<Octets>,
+    pub negotiated_lp_wusps_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// LP-WUS status (clause 9.11.3.112), optional, IEI 8-.
-    pub lp_wus_status: Option<Octets>,
+    pub lp_wus_status: Option<nas_common::records::LpWusStatus>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2845,11 +2852,12 @@ pub struct UlNasTransport {
     /// Release assistance indication (clause 9.11.3.46A), optional, IEI F-.
     pub release_assistance_indication: Option<nas_5gs_ie::ReleaseAssistanceIndication>,
     /// Non-3GPP access path switching indication (clause 9.11.3.99), optional, IEI 4E.
-    pub non_tgpp_access_path_switching_indication: Option<Octets>,
+    pub non_tgpp_access_path_switching_indication:
+        Option<nas_common::records::Non3gppPathSwitchingIndication>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
     pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// Payload container information (clause 9.11.3.106), optional, IEI 9-.
-    pub payload_container_information: Option<Octets>,
+    pub payload_container_information: Option<nas_common::records::PayloadContainerInformation>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3968,7 +3976,7 @@ pub struct ServiceAccept {
     /// T3448 value (clause 9.11.2.4), optional, IEI 6B.
     pub t3448_value: Option<nas_common::GprsTimer2>,
     /// 5GS additional request result (clause 9.11.3.81), optional, IEI 34.
-    pub fivegs_additional_request_result: Option<Octets>,
+    pub fivegs_additional_request_result: Option<nas_common::records::AdditionalRequestResult>,
     /// Forbidden TAI(s) for the list of "5GS forbidden tracking areas for roaming" (clause 9.11.3.9), optional, IEI 1D.
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_roaming:
         Option<nas_common::tai::TaiList<3>>,
@@ -4442,7 +4450,8 @@ pub struct ConfigurationUpdateCommand {
     /// Truncated 5G-S-TMSI configuration (clause 9.11.3.70), optional, IEI 1B.
     pub truncated_fiveg_s_tmsi_configuration: Option<nas_5gs_ie::TruncatedStmsiConfiguration>,
     /// Additional configuration indication (clause 9.11.3.74), optional, IEI C-.
-    pub additional_configuration_indication: Option<Octets>,
+    pub additional_configuration_indication:
+        Option<nas_common::records::AdditionalConfigurationIndication>,
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
     pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
@@ -4458,13 +4467,14 @@ pub struct ConfigurationUpdateCommand {
     /// Extended CAG information list (clause 9.11.3.86), optional, IEI 71.
     pub extended_cag_information_list: Option<Octets>,
     /// Updated PEIPS assistance information (clause 9.11.3.80), optional, IEI 1F.
-    pub updated_peips_assistance_information: Option<Octets>,
+    pub updated_peips_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// NSAG information (clause 9.11.3.87), optional, IEI 73.
     pub nsag_information: Option<Octets>,
     /// Priority indicator (clause 9.11.3.91), optional, IEI E-.
     pub priority_indicator: Option<nas_5gs_ie::PriorityIndicator>,
     /// RAN timing synchronization (clause 9.11.3.95), optional, IEI 4B.
-    pub ran_timing_synchronization: Option<Octets>,
+    pub ran_timing_synchronization: Option<nas_common::records::RanTimingSynchronization>,
     /// Extended LADN information (clause 9.11.3.96), optional, IEI 78.
     pub extended_ladn_information: Option<Octets>,
     /// Alternative NSSAI (clause 9.11.3.97), optional, IEI 4C.
@@ -4486,9 +4496,10 @@ pub struct ConfigurationUpdateCommand {
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
     pub access_technology_utilization_control: Option<Octets>,
     /// Updated LP-WUSPS assistance information (clause 9.11.3.111), optional, IEI 64.
-    pub updated_lp_wusps_assistance_information: Option<Octets>,
+    pub updated_lp_wusps_assistance_information:
+        Option<nas_common::records::PagingAssistanceInformation>,
     /// LP-WUS status (clause 9.11.3.112), optional, IEI 8-.
-    pub lp_wus_status: Option<Octets>,
+    pub lp_wus_status: Option<nas_common::records::LpWusStatus>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -5553,7 +5564,7 @@ pub struct SecurityModeCommand {
     /// IMEISV request (clause 9.11.3.28), optional, IEI E-.
     pub imeisv_request: Option<nas_5gs_ie::ImeisvRequest>,
     /// Selected EPS NAS security algorithms (clause 9.11.3.25), optional, IEI 57.
-    pub selected_eps_nas_security_algorithms: Option<Octets>,
+    pub selected_eps_nas_security_algorithms: Option<nas_eps_ie::NasSecurityAlgorithms>,
     /// Additional 5G security information (clause 9.11.3.12), optional, IEI 36.
     pub additional_fiveg_security_information: Option<nas_5gs_ie::AdditionalSecurityInformation>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
@@ -6497,7 +6508,7 @@ impl NetworkSliceSpecificAuthenticationResult {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RelayKeyRequest {
     /// PRTI (clause 9.11.3.88), mandatory.
-    pub prti: Octets,
+    pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// Relay key request parameters (clause 9.11.3.89), mandatory.
     pub relay_key_request_parameters: Octets,
     /// Elements that were received and not used; written back after the others.
@@ -6532,7 +6543,10 @@ impl RelayKeyRequest {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(prti: Octets, relay_key_request_parameters: Octets) -> Self {
+    pub fn new(
+        prti: nas_common::records::ProseRelayTransactionIdentity,
+        relay_key_request_parameters: Octets,
+    ) -> Self {
         Self {
             prti,
             relay_key_request_parameters,
@@ -6571,7 +6585,7 @@ impl RelayKeyRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RelayKeyAccept {
     /// PRTI (clause 9.11.3.88), mandatory.
-    pub prti: Octets,
+    pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// Relay key response parameters (clause 9.11.3.90), mandatory.
     pub relay_key_response_parameters: Octets,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
@@ -6615,7 +6629,10 @@ impl RelayKeyAccept {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(prti: Octets, relay_key_response_parameters: Octets) -> Self {
+    pub fn new(
+        prti: nas_common::records::ProseRelayTransactionIdentity,
+        relay_key_response_parameters: Octets,
+    ) -> Self {
         Self {
             prti,
             relay_key_response_parameters,
@@ -6661,7 +6678,7 @@ impl RelayKeyAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RelayKeyReject {
     /// PRTI (clause 9.11.3.88), mandatory.
-    pub prti: Octets,
+    pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -6693,7 +6710,7 @@ impl RelayKeyReject {
     }];
 
     /// The message with its mandatory elements.
-    pub fn new(prti: Octets) -> Self {
+    pub fn new(prti: nas_common::records::ProseRelayTransactionIdentity) -> Self {
         Self {
             prti,
             eap_message: None,
@@ -6734,7 +6751,7 @@ impl RelayKeyReject {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RelayAuthenticationRequest {
     /// PRTI (clause 9.11.3.88), mandatory.
-    pub prti: Octets,
+    pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Elements that were received and not used; written back after the others.
@@ -6769,7 +6786,10 @@ impl RelayAuthenticationRequest {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(prti: Octets, eap_message: Octets) -> Self {
+    pub fn new(
+        prti: nas_common::records::ProseRelayTransactionIdentity,
+        eap_message: Octets,
+    ) -> Self {
         Self {
             prti,
             eap_message,
@@ -6808,7 +6828,7 @@ impl RelayAuthenticationRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RelayAuthenticationResponse {
     /// PRTI (clause 9.11.3.88), mandatory.
-    pub prti: Octets,
+    pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// EAP message (clause 9.11.2.2), mandatory.
     pub eap_message: Octets,
     /// Elements that were received and not used; written back after the others.
@@ -6843,7 +6863,10 @@ impl RelayAuthenticationResponse {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(prti: Octets, eap_message: Octets) -> Self {
+    pub fn new(
+        prti: nas_common::records::ProseRelayTransactionIdentity,
+        eap_message: Octets,
+    ) -> Self {
         Self {
             prti,
             eap_message,

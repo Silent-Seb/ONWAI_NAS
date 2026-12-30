@@ -231,7 +231,7 @@ pub struct ActivateDedicatedEpsBearerContextRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
-    pub wlan_offload_indication: Option<Octets>,
+    pub wlan_offload_indication: Option<nas_common::records::WlanOffloadAcceptability>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
@@ -700,15 +700,15 @@ pub struct ActivateDefaultEpsBearerContextRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Connectivity type (clause 9.9.4.2A), optional, IEI B-.
-    pub connectivity_type: Option<Octets>,
+    pub connectivity_type: Option<nas_common::records::ConnectivityType>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
-    pub wlan_offload_indication: Option<Octets>,
+    pub wlan_offload_indication: Option<nas_common::records::WlanOffloadAcceptability>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
     pub header_compression_configuration: Option<Octets>,
     /// Control plane only indication (clause 9.9.4.23), optional, IEI 9-.
-    pub control_plane_only_indication: Option<Octets>,
+    pub control_plane_only_indication: Option<nas_common::records::ControlPlaneOnlyIndication>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Serving PLMN rate control (clause 9.9.4.28), optional, IEI 6E.
@@ -1195,7 +1195,7 @@ pub struct BearerResourceAllocationRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Device properties (clause 9.9.2.0A), optional, IEI C-.
-    pub device_properties: Option<Octets>,
+    pub device_properties: Option<nas_common::records::DeviceProperties>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
@@ -1532,7 +1532,7 @@ pub struct BearerResourceModificationRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Device properties (clause 9.9.2.0A), optional, IEI C-.
-    pub device_properties: Option<Octets>,
+    pub device_properties: Option<nas_common::records::DeviceProperties>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
@@ -1837,7 +1837,7 @@ pub struct DeactivateEpsBearerContextRequest {
     /// T3396 value (clause 9.9.3.16B), optional, IEI 37.
     pub t3396_value: Option<nas_common::GprsTimer3>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
-    pub wlan_offload_indication: Option<Octets>,
+    pub wlan_offload_indication: Option<nas_common::records::WlanOffloadAcceptability>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
@@ -2428,7 +2428,7 @@ pub struct ModifyEpsBearerContextRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// WLAN offload indication (clause 9.9.4.18), optional, IEI C-.
-    pub wlan_offload_indication: Option<Octets>,
+    pub wlan_offload_indication: Option<nas_common::records::WlanOffloadAcceptability>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
@@ -2905,7 +2905,7 @@ pub struct PdnConnectivityRequest {
     /// Protocol configuration options (clause 9.9.4.11), optional, IEI 27.
     pub protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Device properties (clause 9.9.2.0A), optional, IEI C-.
-    pub device_properties: Option<Octets>,
+    pub device_properties: Option<nas_common::records::DeviceProperties>,
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
