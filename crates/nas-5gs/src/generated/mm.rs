@@ -556,7 +556,7 @@ pub struct RegistrationRequest {
     /// Paging restriction (clause 9.11.3.77), optional, IEI 28.
     pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// NID (clause 9.11.3.79), optional, IEI 32.
     pub nid: Option<nas_5gs_ie::Nid>,
     /// UE determined PLMN with disaster condition (clause 9.11.3.85), optional, IEI 16.
@@ -1355,7 +1355,7 @@ pub struct RegistrationAccept {
     /// Extended emergency number list (clause 9.11.3.26), optional, IEI 7A.
     pub extended_emergency_number_list: Option<nas_common::info::ExtendedEmergencyNumberList>,
     /// SOR transparent container (clause 9.11.3.51), optional, IEI 73.
-    pub sor_transparent_container: Option<Octets>,
+    pub sor_transparent_container: Option<nas_5gs_ie::SorTransparentContainer>,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// NSSAI inclusion mode (clause 9.11.3.37A), optional, IEI A-.
@@ -1396,7 +1396,7 @@ pub struct RegistrationAccept {
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
     pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 7B.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Negotiated PEIPS assistance information (clause 9.11.3.80), optional, IEI 33.
     pub negotiated_peips_assistance_information:
         Option<nas_common::records::PagingAssistanceInformation>,
@@ -1425,7 +1425,7 @@ pub struct RegistrationAccept {
     /// NID (clause 9.11.3.79), optional, IEI 32.
     pub nid: Option<nas_5gs_ie::Nid>,
     /// Registration accept type 6 IE container (clause 9.11.3.98), optional, IEI 7D.
-    pub registration_accept_type_6_ie_container: Option<Octets>,
+    pub registration_accept_type_6_ie_container: Option<nas_5gs_ie::Type6Container>,
     /// RAN timing synchronization (clause 9.11.3.95), optional, IEI 4B.
     pub ran_timing_synchronization: Option<nas_common::records::RanTimingSynchronization>,
     /// Alternative NSSAI (clause 9.11.3.97), optional, IEI 4C.
@@ -2454,7 +2454,7 @@ impl RegistrationAccept {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegistrationComplete {
     /// SOR transparent container (clause 9.11.3.51), optional, IEI 73.
-    pub sor_transparent_container: Option<Octets>,
+    pub sor_transparent_container: Option<nas_5gs_ie::SorTransparentContainer>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2540,9 +2540,9 @@ pub struct RegistrationReject {
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<3>>,
     /// N3IWF identifier (clause 9.11.3.93), optional, IEI 3E.
-    pub n3iwf_identifier: Option<Octets>,
+    pub n3iwf_identifier: Option<nas_5gs_ie::N3iwfIdentifier>,
     /// TNAN information (clause 9.11.3.94), optional, IEI 4D.
-    pub tnan_information: Option<Octets>,
+    pub tnan_information: Option<nas_5gs_ie::TnanInformation>,
     /// Extended 5GMM cause (clause 9.11.3.109), optional, IEI 62.
     pub extended_fivegmm_cause: Option<nas_common::small::Extended5gmmCause>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
@@ -4459,7 +4459,7 @@ pub struct ConfigurationUpdateCommand {
     /// Extended rejected NSSAI (clause 9.11.3.75), optional, IEI 68.
     pub extended_rejected_nssai: Option<nas_5gs_ie::ExtendedRejectedNssai>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// NSSRG information (clause 9.11.3.82), optional, IEI 70.
     pub nssrg_information: Option<nas_5gs_ie::NssrgInformation>,
     /// Disaster roaming wait range (clause 9.11.3.84), optional, IEI 14.
@@ -6009,7 +6009,7 @@ pub struct ControlPlaneServiceRequest {
     /// ngKSI (clause 9.11.3.32), mandatory.
     pub ngksi: nas_5gs_ie::NasKeySetIdentifier,
     /// CIoT small data container (clause 9.11.3.18B), optional, IEI 6F.
-    pub ciot_small_data_container: Option<Octets>,
+    pub ciot_small_data_container: Option<nas_5gs_ie::CiotSmallData>,
     /// Payload container type (clause 9.11.3.40), optional, IEI 8-.
     pub payload_container_type: Option<nas_5gs_ie::PayloadContainerType>,
     /// Payload container (clause 9.11.3.39), optional, IEI 7B.
@@ -6515,7 +6515,7 @@ pub struct RelayKeyRequest {
     /// PRTI (clause 9.11.3.88), mandatory.
     pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// Relay key request parameters (clause 9.11.3.89), mandatory.
-    pub relay_key_request_parameters: Octets,
+    pub relay_key_request_parameters: nas_5gs_ie::RelayKeyRequest,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -6550,7 +6550,7 @@ impl RelayKeyRequest {
     /// The message with its mandatory elements.
     pub fn new(
         prti: nas_common::records::ProseRelayTransactionIdentity,
-        relay_key_request_parameters: Octets,
+        relay_key_request_parameters: nas_5gs_ie::RelayKeyRequest,
     ) -> Self {
         Self {
             prti,
@@ -6592,7 +6592,7 @@ pub struct RelayKeyAccept {
     /// PRTI (clause 9.11.3.88), mandatory.
     pub prti: nas_common::records::ProseRelayTransactionIdentity,
     /// Relay key response parameters (clause 9.11.3.90), mandatory.
-    pub relay_key_response_parameters: Octets,
+    pub relay_key_response_parameters: nas_5gs_ie::RelayKeyResponse,
     /// EAP message (clause 9.11.2.2), optional, IEI 78.
     pub eap_message: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -6636,7 +6636,7 @@ impl RelayKeyAccept {
     /// The message with its mandatory elements.
     pub fn new(
         prti: nas_common::records::ProseRelayTransactionIdentity,
-        relay_key_response_parameters: Octets,
+        relay_key_response_parameters: nas_5gs_ie::RelayKeyResponse,
     ) -> Self {
         Self {
             prti,

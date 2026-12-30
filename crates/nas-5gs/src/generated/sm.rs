@@ -38,9 +38,9 @@ pub struct PduSessionEstablishmentRequest {
     /// Suggested interface identifier (clause 9.11.4.10), optional, IEI 29.
     pub suggested_interface_identifier: Option<nas_5gs_ie::PduAddress>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Requested MBS container (clause 9.11.4.30), optional, IEI 70.
-    pub requested_mbs_container: Option<Octets>,
+    pub requested_mbs_container: Option<nas_5gs_ie::RequestedMbsContainer>,
     /// PDU session pair ID (clause 9.11.4.32), optional, IEI 34.
     pub pdu_session_pair_id: Option<nas_common::small::PduSessionPairId>,
     /// RSN (clause 9.11.4.33), optional, IEI 35.
@@ -422,9 +422,9 @@ pub struct PduSessionEstablishmentAccept {
     pub ethernet_header_compression_configuration:
         Option<nas_common::records::EthernetHeaderCompression>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Received MBS container (clause 9.11.4.31), optional, IEI 71.
-    pub received_mbs_container: Option<Octets>,
+    pub received_mbs_container: Option<nas_5gs_ie::ReceivedMbsContainer>,
     /// N3QAI (clause 9.11.4.36), optional, IEI 70.
     pub n3qai: Option<Octets>,
     /// Protocol description (clause 9.11.4.39), optional, IEI 73.
@@ -867,7 +867,7 @@ pub struct PduSessionEstablishmentReject {
     /// Re-attempt indicator (clause 9.11.4.17), optional, IEI 1D.
     pub re_attempt_indicator: Option<nas_5gs_ie::ReAttemptIndicator>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
     pub atsss_container: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -1298,9 +1298,9 @@ pub struct PduSessionModificationRequest {
     pub ethernet_header_compression_configuration:
         Option<nas_common::records::EthernetHeaderCompression>,
     /// Requested MBS container (clause 9.11.4.30), optional, IEI 70.
-    pub requested_mbs_container: Option<Octets>,
+    pub requested_mbs_container: Option<nas_5gs_ie::RequestedMbsContainer>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Non-3GPP delay budget (clause 9.11.4.37), optional, IEI 73.
     pub non_tgpp_delay_budget: Option<Octets>,
     /// URSP rule enforcement reports (clause 9.11.4.38), optional, IEI 36.
@@ -1762,9 +1762,9 @@ pub struct PduSessionModificationCommand {
     pub ethernet_header_compression_configuration:
         Option<nas_common::records::EthernetHeaderCompression>,
     /// Received MBS container (clause 9.11.4.31), optional, IEI 71.
-    pub received_mbs_container: Option<Octets>,
+    pub received_mbs_container: Option<nas_5gs_ie::ReceivedMbsContainer>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
     pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// N3QAI (clause 9.11.4.36), optional, IEI 70.
@@ -2420,7 +2420,7 @@ pub struct PduSessionReleaseCommand {
     /// Access type (clause 9.11.2.1A), optional, IEI D-.
     pub access_type: Option<nas_common::small::AccessType>,
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
-    pub service_level_aa_container: Option<Octets>,
+    pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
     pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// Elements that were received and not used; written back after the others.
@@ -2721,7 +2721,7 @@ impl FivegsmStatus {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ServiceLevelAuthenticationCommand {
     /// Service-level-AA container (clause 9.11.2.10), mandatory.
-    pub service_level_aa_container: Octets,
+    pub service_level_aa_container: nas_5gs_ie::ServiceLevelAaContainer,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2744,7 +2744,7 @@ impl ServiceLevelAuthenticationCommand {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(service_level_aa_container: Octets) -> Self {
+    pub fn new(service_level_aa_container: nas_5gs_ie::ServiceLevelAaContainer) -> Self {
         Self {
             service_level_aa_container,
             extra: Vec::new(),
@@ -2778,7 +2778,7 @@ impl ServiceLevelAuthenticationCommand {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ServiceLevelAuthenticationComplete {
     /// Service-level-AA container (clause 9.11.2.10), mandatory.
-    pub service_level_aa_container: Octets,
+    pub service_level_aa_container: nas_5gs_ie::ServiceLevelAaContainer,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2801,7 +2801,7 @@ impl ServiceLevelAuthenticationComplete {
     pub const TAGGED: &'static [Field] = &[];
 
     /// The message with its mandatory elements.
-    pub fn new(service_level_aa_container: Octets) -> Self {
+    pub fn new(service_level_aa_container: nas_5gs_ie::ServiceLevelAaContainer) -> Self {
         Self {
             service_level_aa_container,
             extra: Vec::new(),
@@ -2835,9 +2835,9 @@ impl ServiceLevelAuthenticationComplete {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RemoteUeReport {
     /// Remote UE context connected (clause 9.11.4.29), optional, IEI 76.
-    pub remote_ue_context_connected: Option<Octets>,
+    pub remote_ue_context_connected: Option<nas_5gs_ie::RemoteUeContextList>,
     /// Remote UE context disconnected (clause 9.11.4.29), optional, IEI 70.
-    pub remote_ue_context_disconnected: Option<Octets>,
+    pub remote_ue_context_disconnected: Option<nas_5gs_ie::RemoteUeContextList>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

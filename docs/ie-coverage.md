@@ -4,12 +4,12 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 148 of 171 typed
+## TS 24.501: 159 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
 | 9.11.2.1 | Additional information | - |
-| 9.11.2.10 | Service-level-AA container | - |
+| 9.11.2.10 | Service-level-AA container | `nas_5gs_ie::ServiceLevelAaContainer` |
 | 9.11.2.1A | Access type | `nas_common::small::AccessType` |
 | 9.11.2.1B | DNN | `nas_common::Apn` |
 | 9.11.2.2 | EAP message | - |
@@ -43,7 +43,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.17 | Authentication response parameter | `nas_5gs_ie::AuthenticationResponseParameter` |
 | 9.11.3.18 | Configuration update indication | `nas_5gs_ie::ConfigurationUpdateIndication` |
 | 9.11.3.18A | CAG information list | `nas_5gs_ie::CagInformationList` |
-| 9.11.3.18B | CIoT small data container | - |
+| 9.11.3.18B | CIoT small data container | `nas_5gs_ie::CiotSmallData` |
 | 9.11.3.18C | Ciphering key data | - |
 | 9.11.3.18D | Control plane service type | `nas_5gs_ie::ControlPlaneServiceType` |
 | 9.11.3.19 | Daylight saving time | `nas_common::info::DaylightSavingTime` |
@@ -90,7 +90,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.5 | 5GS network feature support | `nas_5gs_ie::FivegsNetworkFeatureSupport` |
 | 9.11.3.50 | Service type | `nas_5gs_ie::ServiceType` |
 | 9.11.3.50A | SMS indication | `nas_5gs_ie::SmsIndication` |
-| 9.11.3.51 | SOR transparent container | - |
+| 9.11.3.51 | SOR transparent container | `nas_5gs_ie::SorTransparentContainer` |
 | 9.11.3.51A | Supported codec list | `nas_common::structured::SupportedCodecList` |
 | 9.11.3.52 | Time zone | `nas_common::info::TimeZone` |
 | 9.11.3.53 | Time zone and time | `nas_common::info::TimeZoneAndTime` |
@@ -121,17 +121,17 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.86 | Extended CAG information list | `nas_5gs_ie::ExtendedCagInformation` |
 | 9.11.3.87 | NSAG information | `nas_5gs_ie::NsagInformation` |
 | 9.11.3.88 | ProSe relay transaction identity | `nas_common::records::ProseRelayTransactionIdentity` |
-| 9.11.3.89 | Relay key request parameters | - |
+| 9.11.3.89 | Relay key request parameters | `nas_5gs_ie::RelayKeyRequest` |
 | 9.11.3.9 | 5GS tracking area identity list | `nas_common::tai::TaiList<3>` |
-| 9.11.3.90 | Relay key response parameters | - |
+| 9.11.3.90 | Relay key response parameters | `nas_5gs_ie::RelayKeyResponse` |
 | 9.11.3.91 | Priority indicator | `nas_5gs_ie::PriorityIndicator` |
 | 9.11.3.92 | SNPN list | `nas_5gs_ie::SnpnList` |
-| 9.11.3.93 | N3IWF identifier | - |
-| 9.11.3.94 | TNAN information | - |
+| 9.11.3.93 | N3IWF identifier | `nas_5gs_ie::N3iwfIdentifier` |
+| 9.11.3.94 | TNAN information | `nas_5gs_ie::TnanInformation` |
 | 9.11.3.95 | RAN timing synchronization | `nas_common::records::RanTimingSynchronization` |
 | 9.11.3.96 | Extended LADN information | `nas_5gs_ie::ExtendedLadnInformation` |
 | 9.11.3.97 | Alternative NSSAI | `nas_5gs_ie::AlternativeNssai` |
-| 9.11.3.98 | Type 6 IE container | - |
+| 9.11.3.98 | Type 6 IE container | `nas_5gs_ie::Type6Container` |
 | 9.11.3.99 | Non-3GPP access path switching indication | `nas_common::records::Non3gppPathSwitchingIndication` |
 | 9.11.3.9A | 5GS update type | `nas_5gs_ie::FivegsUpdateType` |
 | 9.11.4.1 | 5GSM capability | `nas_5gs_ie::FivegsmCapability` |
@@ -154,10 +154,10 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.4.26 | UE-DS-TT residence time | `nas_common::small::UeDsTtResidenceTime` |
 | 9.11.4.27 | Port management information container | - |
 | 9.11.4.28 | Ethernet header compression configuration | `nas_common::records::EthernetHeaderCompression` |
-| 9.11.4.29 | Remote UE context list | - |
+| 9.11.4.29 | Remote UE context list | `nas_5gs_ie::RemoteUeContextList` |
 | 9.11.4.3 | Always-on PDU session indication | `nas_5gs_ie::AlwaysOnIndication` |
-| 9.11.4.30 | Requested MBS container | - |
-| 9.11.4.31 | Received MBS container | - |
+| 9.11.4.30 | Requested MBS container | `nas_5gs_ie::RequestedMbsContainer` |
+| 9.11.4.31 | Received MBS container | `nas_5gs_ie::ReceivedMbsContainer` |
 | 9.11.4.32 | PDU session pair ID | `nas_common::small::PduSessionPairId` |
 | 9.11.4.33 | RSN | `nas_common::small::Rsn` |
 | 9.11.4.36 | N3QAI | - |

@@ -10,11 +10,13 @@ pub mod cause;
 pub mod extra;
 pub mod identity;
 pub mod indication;
+pub mod mbs;
 pub mod policy;
 pub mod psi;
 pub mod qos;
 pub mod registration;
 pub mod security;
+pub mod services;
 pub mod session;
 pub mod slice_lists;
 pub mod slicing;
@@ -31,6 +33,7 @@ pub use identity::{FivegsIdentityType, FivegsMobileIdentity, Guti, STmsi, Suci};
 pub use indication::{
     ConfigurationUpdateIndication, NetworkSlicingIndication, NssaiInclusionMode, SmsIndication,
 };
+pub use mbs::*;
 pub use policy::{
     UeOsId, UePolicyClassmark, UePolicyNetworkClassmark, UePolicySectionManagementList,
     UePolicySectionManagementResult, UpsiList, VpsUrspConfiguration,
@@ -50,6 +53,7 @@ pub use security::{
     AuthenticationParameterAutn, AuthenticationParameterRand, AuthenticationResponseParameter,
     ImeisvRequest, NasKeySetIdentifier, NasSecurityAlgorithms,
 };
+pub use services::*;
 pub use session::{
     AllowedSscMode, AlwaysOnIndication, AlwaysOnRequested, CongestionReAttemptIndicator,
     DnRequestContainer, EpsParameter, FivegsmCapability, FivegsmNetworkFeatureSupport,

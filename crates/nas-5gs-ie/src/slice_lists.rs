@@ -364,6 +364,25 @@ pub struct NrCgi {
 }
 
 impl NrCgi {
+    pub(crate) fn read(r: &mut Reader<'_>) -> Result<Self, Error> {
+        Ok(Self {
+            cell: r.array()?,
+            plmn: PlmnId::decode(r.bytes(3)?)?,
+        })
+    }
+
+    pub(crate) fn write(&self, w: &mut Writer) -> Result<(), Error> {
+        w.bytes(&self.cell);
+        self.plmn.encode(w)
+    }
+
+    pub(crate) fn sample() -> Self {
+        Self {
+            cell: [0, 0, 0, 0, 0x10],
+            plmn: PlmnId::sample(3),
+        }
+    }
+
     /// The 36-bit NR cell identity.
     pub fn cell_identity(&self) -> u64 {
         self.cell.iter().fold(0, |v, &o| v << 8 | u64::from(o)) >> 4
@@ -388,12 +407,7 @@ impl IeValue for SliceLocationValidity {
             let snssai = read_snssai(&mut e)?;
             let count = e.u16()?;
             let cells = (0..count)
-                .map(|_| {
-                    Ok(NrCgi {
-                        cell: e.array()?,
-                        plmn: PlmnId::decode(e.bytes(3)?)?,
-                    })
-                })
+                .map(|_| NrCgi::read(&mut e))
                 .collect::<Result<_, Error>>()?;
             if !e.is_empty() {
                 return Err(Error::Invalid {
@@ -413,11 +427,7 @@ impl IeValue for SliceLocationValidity {
                     length: l.cells.len(),
                     maximum: usize::from(u16::MAX),
                 })?);
-                for c in &l.cells {
-                    w.bytes(&c.cell);
-                    c.plmn.encode(w)?;
-                }
-                Ok(())
+                l.cells.iter().try_for_each(|c| c.write(w))
             })
         })
     }
@@ -425,10 +435,7 @@ impl IeValue for SliceLocationValidity {
     fn sample(_: usize) -> Self {
         Self(vec![SliceLocation {
             snssai: sample_snssai(),
-            cells: vec![NrCgi {
-                cell: [0, 0, 0, 0, 0x10],
-                plmn: PlmnId::sample(3),
-            }],
+            cells: vec![NrCgi::sample()],
         }])
     }
 }
