@@ -177,10 +177,6 @@ onwai-nas pcap capture.pcap                # NAS messages of an NGAP or S1AP cap
 Built with `--features lpp` (`cargo run -p nas-tool --features lpp --`), `decode` and `pcap` also show LPP and SLPP messages
 and what their checks find.
 
-The repository of ONWAI_LPP-SLPP is private. Cargo fetches it even when the feature is off, so building needs access to it;
-with SSH keys, set `CARGO_NET_GIT_FETCH_WITH_CLI=true` and
-`git config --global url.git@github.com:Silent-Seb/ONWAI_LPP-SLPP.insteadOf https://github.com/Silent-Seb/ONWAI_LPP-SLPP`.
-
 ### Limits
 
 - No state: nothing checks that a message fits the procedure in progress.
