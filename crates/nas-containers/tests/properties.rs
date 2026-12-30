@@ -38,3 +38,19 @@ proptest! {
         }
     }
 }
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(4096))]
+
+    #[test]
+    fn arbitrary_tsn(kind in 1u8..7, port in any::<bool>(), body in prop::collection::vec(any::<u8>(), 0..60)) {
+        use nas_containers::tsn::{Message, Service};
+        let service = if port { Service::Port } else { Service::UserPlaneNode };
+        let mut octets = vec![kind];
+        octets.extend(&body);
+        if let Ok(message) = Message::decode(service, &octets) {
+            let written = message.encode(service).unwrap();
+            prop_assert_eq!(Message::decode(service, &written).unwrap(), message);
+        }
+    }
+}
