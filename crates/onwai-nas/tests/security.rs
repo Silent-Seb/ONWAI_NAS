@@ -37,3 +37,27 @@ fn a_message_protected_by_one_end_is_opened_by_the_other() {
         assert!(network.open(&wire).is_err());
     }
 }
+
+#[test]
+fn the_eps_only_header_types() {
+    let mut ue = Session::new(Generation::Eps, Role::Ue, keys(), Connection::ThreeGpp);
+    let mut network = Session::new(Generation::Eps, Role::Network, keys(), Connection::ThreeGpp);
+
+    // CONTROL PLANE SERVICE REQUEST with a NAS message container: only its value is ciphered
+    let plain = [0x07, 0x4D, 0x00, 0x67, 0x04, 0x09, 0x01, 0x04, 0x00];
+    let wire = ue
+        .protect(HeaderType::IntegrityProtectedAndPartiallyCiphered, &plain)
+        .unwrap();
+    assert_eq!(wire[6..11], plain[..5]);
+    assert_ne!(wire[11..], plain[5..]);
+    let opened = network.open(&wire).unwrap();
+    assert_eq!(opened.bytes, plain);
+    assert!(matches!(opened.message, Ok(Pdu::Eps(_))));
+
+    // EMM TRANSPORT: the data container is returned and not read as a message, even if it looks like one
+    let data = [0x07, 0x60, 96];
+    let wire = ue.protect(HeaderType::EmmTransport, &data).unwrap();
+    let opened = network.open(&wire).unwrap();
+    assert_eq!(opened.bytes, data);
+    assert_eq!(opened.message, Err(onwai_nas::Error::DataContainer));
+}

@@ -37,7 +37,8 @@ pub struct Opened {
     pub count: sec_nas::NasCount,
     /// The plain octets.
     pub bytes: Vec<u8>,
-    /// The plain message; an error here comes after the security checks passed.
+    /// The plain message; an error here comes after the security checks passed. For EMM TRANSPORT it is
+    /// [`Error::DataContainer`]: `bytes` then holds the data container.
     pub message: Result<Pdu, Error>,
 }
 
@@ -116,7 +117,11 @@ impl Session {
             self.endpoint.receive(bytes)
         }
         .map_err(SessionError::Security)?;
-        let message = decode(&unprotected.plain, self.receive_direction());
+        let message = if unprotected.header_type == HeaderType::EmmTransport {
+            Err(Error::DataContainer)
+        } else {
+            decode(&unprotected.plain, self.receive_direction())
+        };
         Ok(Opened {
             header_type: unprotected.header_type,
             count: unprotected.count,

@@ -173,7 +173,6 @@ onwai-nas pcap capture.pcap                # NAS messages of an NGAP or S1AP cap
 
 - No state: nothing checks that a message fits the procedure in progress.
 - Containers not listed above (LPP, location, supplementary services, ANDSP, V2X, ProSe, A2X, ranging) are octets.
-- EPS security header types 5 and 11 cannot be unprotected (`sec-nas`); see [`docs/open-items.md`](docs/open-items.md).
 - No 4G capture and no second implementation have been compared yet ([`docs/verification.md`](docs/verification.md)).
 
 ## Building and testing

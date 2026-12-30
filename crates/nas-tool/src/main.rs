@@ -45,6 +45,8 @@ fn describe(pdu: &Pdu, direction: Direction, depth: usize, out: &mut String) {
     // with the null cipher a ciphered body is readable; say what that reading rests on
     if let Pdu::Protected(p) = pdu
         && p.is_ciphered()
+        // the body of EMM TRANSPORT (header type 11) is a data container, not a NAS message
+        && p.security_header_type != 11
         && let Ok(inner @ (Pdu::FiveGs(_) | Pdu::Eps(_))) = decode(&p.body, direction)
     {
         line("body, if the null ciphering algorithm was used:");

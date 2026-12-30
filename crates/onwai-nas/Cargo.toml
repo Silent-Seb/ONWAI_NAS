@@ -26,8 +26,8 @@ sec-nas = { workspace = true, optional = true }
 
 [dev-dependencies]
 proptest.workspace = true
-sec-core = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a57bfa83793f5d13f9a9f218222c9583dc2fa9e" }
-sec-ciphers = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "3a57bfa83793f5d13f9a9f218222c9583dc2fa9e" }
+sec-core = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "b72922eb5c6b16f390938c64e1827e100fce99e2" }
+sec-ciphers = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "b72922eb5c6b16f390938c64e1827e100fce99e2" }
 
 [lints]
 workspace = true

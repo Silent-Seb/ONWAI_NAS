@@ -94,6 +94,8 @@ pub enum Error {
     TooShort,
     /// The first octet is no EPS or 5GS NAS discriminator.
     Discriminator(u8),
+    /// The octets are the data container of an EPS EMM TRANSPORT message, which is not a NAS message.
+    DataContainer,
     FiveGs(nas_5gs::DecodeError),
     Eps(nas_eps::DecodeError),
 }
@@ -102,6 +104,7 @@ impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::TooShort => f.write_str("message too short"),
+            Self::DataContainer => f.write_str("a data container, not a NAS message"),
             Self::Discriminator(d) => write!(f, "0x{d:02x} is not a NAS protocol discriminator"),
             Self::FiveGs(e) => write!(f, "5GS NAS: {e}"),
             Self::Eps(e) => write!(f, "EPS NAS: {e}"),

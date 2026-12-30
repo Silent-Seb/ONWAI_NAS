@@ -417,7 +417,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 [[package]]
 name = "sec-aka"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=3a57bfa83793f5d13f9a9f218222c9583dc2fa9e#3a57bfa83793f5d13f9a9f218222c9583dc2fa9e"
+source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=b72922eb5c6b16f390938c64e1827e100fce99e2#b72922eb5c6b16f390938c64e1827e100fce99e2"
 dependencies = [
  "aes",
  "sec-core",
@@ -429,7 +429,7 @@ dependencies = [
 [[package]]
 name = "sec-ciphers"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=3a57bfa83793f5d13f9a9f218222c9583dc2fa9e#3a57bfa83793f5d13f9a9f218222c9583dc2fa9e"
+source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=b72922eb5c6b16f390938c64e1827e100fce99e2#b72922eb5c6b16f390938c64e1827e100fce99e2"
 dependencies = [
  "aes",
  "sec-core",
@@ -441,7 +441,7 @@ dependencies = [
 [[package]]
 name = "sec-core"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=3a57bfa83793f5d13f9a9f218222c9583dc2fa9e#3a57bfa83793f5d13f9a9f218222c9583dc2fa9e"
+source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=b72922eb5c6b16f390938c64e1827e100fce99e2#b72922eb5c6b16f390938c64e1827e100fce99e2"
 dependencies = [
  "getrandom",
  "hmac",
@@ -454,7 +454,7 @@ dependencies = [
 [[package]]
 name = "sec-eps"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=3a57bfa83793f5d13f9a9f218222c9583dc2fa9e#3a57bfa83793f5d13f9a9f218222c9583dc2fa9e"
+source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=b72922eb5c6b16f390938c64e1827e100fce99e2#b72922eb5c6b16f390938c64e1827e100fce99e2"
 dependencies = [
  "sec-aka",
  "sec-ciphers",
@@ -467,7 +467,7 @@ dependencies = [
 [[package]]
 name = "sec-nas"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=3a57bfa83793f5d13f9a9f218222c9583dc2fa9e#3a57bfa83793f5d13f9a9f218222c9583dc2fa9e"
+source = "git+https://github.com/Silent-Seb/ONWAI_security?rev=b72922eb5c6b16f390938c64e1827e100fce99e2#b72922eb5c6b16f390938c64e1827e100fce99e2"
 dependencies = [
  "sec-ciphers",
  "sec-core",
