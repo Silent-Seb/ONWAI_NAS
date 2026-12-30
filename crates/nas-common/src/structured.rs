@@ -189,7 +189,8 @@ impl IeValue for SupportedCodecList {
 }
 
 bits_ie!(
-    /// Access technology utilization control (TS 24.301 clause 9.9.3.3A): the type of control, then the access technologies.
+    /// Access technology utilization control (TS 24.301 clause 9.9.3.3A): the type of control, then the access technologies. A
+    /// value of one octet, the type without the technologies, is refused: the receiver ignores such an element.
     AccessTechnologyUtilizationControl, {
         GERAN = (1, 1) => "GERAN",
         UTRAN = (1, 2) => "UTRAN",
@@ -197,7 +198,8 @@ bits_ie!(
         NG_RAN = (1, 4) => "NG-RAN",
         SAT_E_UTRAN = (1, 5) => "satellite E-UTRAN",
         SAT_NG_RAN = (1, 6) => "satellite NG-RAN",
-    }
+    },
+    refused_length = 1
 );
 
 /// Three octets of an optional field of the unavailability elements.
@@ -434,5 +436,14 @@ mod tests {
             },
         );
         assert!(UnavailabilityInformation::decode(&[0x08]).is_err());
+    }
+
+    #[test]
+    fn access_technology_utilization_control() {
+        // figure 9.9.3.3A.1: current PLMN, NG-RAN restricted
+        let c = AccessTechnologyUtilizationControl::decode(&[0x00, 0x08]).unwrap();
+        assert!(c.has(AccessTechnologyUtilizationControl::NG_RAN));
+        // octet 3 without octet 4 is ignored by the receiver
+        assert!(AccessTechnologyUtilizationControl::decode(&[0x00]).is_err());
     }
 }

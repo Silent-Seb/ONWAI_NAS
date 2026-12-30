@@ -50,7 +50,8 @@ macro_rules! code_ie {
 /// from 1 (least significant) to 8, as the figures draw it. All octets are kept, also those without a name.
 #[macro_export]
 macro_rules! bits_ie {
-    ($(#[$doc:meta])* $name:ident, { $($constant:ident = ($octet:literal, $bit:literal) => $text:literal),* $(,)? }) => {
+    ($(#[$doc:meta])* $name:ident, { $($constant:ident = ($octet:literal, $bit:literal) => $text:literal),* $(,)? }
+        $(, refused_length = $refused:literal)?) => {
         $(#[$doc])*
         #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
         pub struct $name(pub Vec<u8>);
@@ -82,6 +83,14 @@ macro_rules! bits_ie {
 
         impl ::nas_wire::IeValue for $name {
             fn decode(value: &[u8]) -> Result<Self, ::nas_wire::Error> {
+                $(
+                    if value.len() == $refused {
+                        return Err(::nas_wire::Error::Length {
+                            what: stringify!($name),
+                            length: value.len(),
+                        });
+                    }
+                )?
                 Ok(Self(value.to_vec()))
             }
 
@@ -91,7 +100,9 @@ macro_rules! bits_ie {
             }
 
             fn sample(len: usize) -> Self {
-                Self(vec![0; len.max(1)])
+                let len = len.max(1);
+                $(let len = if len == $refused { len + 1 } else { len };)?
+                Self(vec![0; len])
             }
         }
     };

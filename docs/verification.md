@@ -30,6 +30,33 @@ Run of 2026-12-30 with TShark 4.6.9:
 - **Not every remark has been traced to its octets**; the ones on EMM messages that end in elements the dissector does not know
   are the least examined.
 
+### Each later element on its own (2026-12-30)
+
+The 96 message table entries given a codec after the first run were each put into a message holding only its mandatory
+elements (with a valid inner message or EAP packet where one is mandatory) and dissected with TShark 4.6.9. The harness was
+temporary and is not in the repository.
+
+- 75 dissect without remarks. One defect found and fixed on the way: access technology utilization control accepted a type
+  octet without the technologies octet, which the receiver has to ignore (TS 24.301 clause 9.9.3.3A).
+- 7 are "not dissected yet": N3QAI, delay budget, URSP rule enforcement reports, protocol description, remote UE context list,
+  requested and received MBS containers (5GS). **Unchecked.**
+- 9 have an IEI this dissector does not know, and 1 (type 6 IE container) holds an element it does not know. **Unchecked**
+  beyond the container.
+- SS code: TShark reads the value and then reports extraneous data, with no octet left in the frame. Unexplained.
+
+Where TShark and this library differ, the specification text was read again and the library kept:
+
+| element | TShark | specification |
+|---|---|---|
+| On-demand NSSAI | reads a two octet inactivity timer | value of the Time duration element, three octets (TS 24.301 clause 9.9.3.68) |
+| Extended LADN information | malformed, with or without a length per LADN | no length per LADN (clause 9.11.3.96) |
+| CIoT small data container | malformed, even for a one octet container | clause 9.11.3.18B |
+| S-NSSAI time validity | takes the recurrence pattern from the upper half octet | bits 1 to 4 (clause 9.11.3.101) |
+| Relay key request | shows Nonce_1 from the start of the service code | octets 7 to 22 (clause 9.11.3.89) |
+
+A clean dissection shows that the layouts agree for the sample values, which are small; it does not cover every branch of an
+element.
+
 ## Against a capture
 
 A capture of a 5G registration with PDU session establishment (N2, SCTP and NGAP) decodes completely with `onwai-nas pcap`, with
