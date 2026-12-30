@@ -227,7 +227,7 @@ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 [[package]]
 name = "lpp-types"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=6375fc8610d2b8d58024e3aa3b31e6e3a966bd81#6375fc8610d2b8d58024e3aa3b31e6e3a966bd81"
+source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=250b200511124237d3c2f667cb077eda59bf5d2d#250b200511124237d3c2f667cb077eda59bf5d2d"
 dependencies = [
  "uper",
 ]
@@ -341,7 +341,7 @@ dependencies = [
 [[package]]
 name = "onwai-lpp-slpp"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=6375fc8610d2b8d58024e3aa3b31e6e3a966bd81#6375fc8610d2b8d58024e3aa3b31e6e3a966bd81"
+source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=250b200511124237d3c2f667cb077eda59bf5d2d#250b200511124237d3c2f667cb077eda59bf5d2d"
 dependencies = [
  "lpp-types",
  "slpp-types",
@@ -567,7 +567,7 @@ dependencies = [
 [[package]]
 name = "slpp-types"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=6375fc8610d2b8d58024e3aa3b31e6e3a966bd81#6375fc8610d2b8d58024e3aa3b31e6e3a966bd81"
+source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=250b200511124237d3c2f667cb077eda59bf5d2d#250b200511124237d3c2f667cb077eda59bf5d2d"
 dependencies = [
  "uper",
 ]
@@ -631,7 +631,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 [[package]]
 name = "uper"
 version = "0.0.1"
-source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=6375fc8610d2b8d58024e3aa3b31e6e3a966bd81#6375fc8610d2b8d58024e3aa3b31e6e3a966bd81"
+source = "git+https://github.com/Silent-Seb/ONWAI_LPP-SLPP?rev=250b200511124237d3c2f667cb077eda59bf5d2d#250b200511124237d3c2f667cb077eda59bf5d2d"
 
 [[package]]
 name = "version_check"
