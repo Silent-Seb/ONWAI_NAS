@@ -157,6 +157,11 @@ assert_eq!(opened.bytes, plain);
 With [ONWAI_ngap](https://github.com/Silent-Seb/ONWAI_ngap) the input is the `NAS-PDU` of an Initial UE Message or a NAS Transport
 message.
 
+**Positioning.** With the feature `lpp`, `onwai_nas::positioning(&pdu)` decodes the LPP and SLPP messages in the 5GS payload
+container (alone or among multiple payloads) and LPP in the EPS generic NAS message container, with
+[ONWAI_LPP-SLPP](https://github.com/Silent-Seb/ONWAI_LPP-SLPP), re-exported as `onwai_nas::lpp_slpp`; its `lpp::check` and
+`slpp::check` verify them.
+
 **Other containers** have their own crates: `nas_atsss::container::AtsssContainer` (ATSSS), `nas_policy::ursp::Ursp` (URSP rules of a UE
 policy part), `nas_containers::sms::cp::CpMessage` (SMS over NAS), `nas_containers::eap::Eap`
 (EAP message element, feature `eap`).
@@ -169,10 +174,17 @@ onwai-nas check --downlink 7e00646f        # apply the receive rules
 onwai-nas pcap capture.pcap                # NAS messages of an NGAP or S1AP capture (needs tshark)
 ```
 
+Built with `--features lpp` (`cargo run -p nas-tool --features lpp --`), `decode` and `pcap` also show LPP and SLPP messages
+and what their checks find.
+
+The repository of ONWAI_LPP-SLPP is private. Cargo fetches it even when the feature is off, so building needs access to it;
+with SSH keys, set `CARGO_NET_GIT_FETCH_WITH_CLI=true` and
+`git config --global url.git@github.com:Silent-Seb/ONWAI_LPP-SLPP.insteadOf https://github.com/Silent-Seb/ONWAI_LPP-SLPP`.
+
 ### Limits
 
 - No state: nothing checks that a message fits the procedure in progress.
-- Containers not listed above (LPP, SLPP, V2X, ProSe, A2X, ranging policies) are octets.
+- Containers not listed above (V2X, ProSe, A2X, ranging policies) are octets.
 - One 4G attach trace has been compared, and Release 17 and later additions have no second implementation to compare with ([`docs/verification.md`](docs/verification.md)).
 
 ## Building and testing
@@ -212,8 +224,7 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **14. `nas-containers`**: SMS (CP, RP, TPDU, GSM 7 bit alphabet), supplementary service messages and components
   (TS 24.080), geographical area descriptions (TS 23.032), TSN port and node management (TS 24.539) and EAP (feature `eap`,
   over `sec-eps`). Limits in [`docs/open-items.md`](docs/open-items.md).
-- [ ] **15. LPP and SLPP** (ASN.1, unaligned PER; approach to be evaluated first).
-  Evaluated: LPP has 456 ASN.1 blocks and ONWAI_ngap's codec does aligned PER only. A piece of its own; not started.
+- [x] **15. LPP and SLPP**: the codec is its own library, ONWAI_LPP-SLPP; feature `lpp` decodes the containers with it.
 - [x] **16. `nas-tool` CLI and pcap decoding**: `onwai-nas decode | check | pcap` (`pcap` runs `tshark` for the lower layers).
   There is no `encode` command: the library has no text form of a message to read.
 - [x] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.

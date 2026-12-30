@@ -14,6 +14,8 @@ publish.workspace = true
 [features]
 # NAS integrity protection and ciphering with sec-nas of ONWAI_security
 security = ["dep:sec-nas"]
+# decoding of the LPP and SLPP containers with ONWAI_LPP-SLPP
+lpp = ["dep:onwai-lpp-slpp"]
 
 [dependencies]
 nas-wire.workspace = true
@@ -24,6 +26,7 @@ nas-5gs-ie.workspace = true
 nas-eps-ie.workspace = true
 nas-atsss.workspace = true
 sec-nas = { workspace = true, optional = true }
+onwai-lpp-slpp = { workspace = true, optional = true }
 
 [dev-dependencies]
 proptest.workspace = true

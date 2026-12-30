@@ -1,7 +1,8 @@
 //! Messages inside messages: payload containers, NAS message containers and ESM message containers.
 //!
 //! Containers that are ciphered inside the message (the NAS message container of an initial message) are not opened; the
-//! `security` feature deciphers them when the message is received. Other container contents (SMS, LPP and so on) stay octets.
+//! `security` feature deciphers them when the message is received. LPP and SLPP are not NAS messages and
+//! come from `positioning` (feature `lpp`); other container contents (SMS and so on) stay octets.
 
 use nas_5gs::Body as Body5g;
 use nas_5gs::msg::DlNasTransport;

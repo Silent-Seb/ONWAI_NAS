@@ -23,6 +23,8 @@ onwai-nas = { path = "crates/onwai-nas" }
 nas-5gs = { path = "crates/nas-5gs" }
 nas-eps = { path = "crates/nas-eps" }
 sec-nas = { git = "https://github.com/Silent-Seb/ONWAI_security", rev = "b72922eb5c6b16f390938c64e1827e100fce99e2" }
+# LPP and SLPP, the contents of the positioning containers (feature `lpp`)
+onwai-lpp-slpp = { git = "https://github.com/Silent-Seb/ONWAI_LPP-SLPP", rev = "6375fc8610d2b8d58024e3aa3b31e6e3a966bd81" }
 # external crates are added as each step starts using them
 proptest = { version = "1", default-features = false, features = ["std"] }
 

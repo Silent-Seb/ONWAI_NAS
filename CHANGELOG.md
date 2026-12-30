@@ -7,3 +7,4 @@
 - ATSSS (TS 24.193), UE policy delivery, URSP and ANDSP (TS 24.526).
 - SMS over NAS, supplementary services, geographical area descriptions, TSN port and node management.
 - Property tests, fuzz targets, Wireshark check, comparison with a second implementation.
+- LPP and SLPP containers decoded with ONWAI_LPP-SLPP (feature `lpp`).

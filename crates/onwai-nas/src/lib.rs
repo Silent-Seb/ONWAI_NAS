@@ -6,6 +6,8 @@
 #![forbid(unsafe_code)]
 
 mod nested;
+#[cfg(feature = "lpp")]
+mod positioning;
 #[cfg(feature = "security")]
 mod security;
 
@@ -19,6 +21,11 @@ pub use nas_eps_ie;
 pub use nas_wire::IeValue;
 pub use nas_wire::message::{Direction, Finding};
 pub use nested::{Nested, nested};
+/// The LPP and SLPP library the positioning containers are decoded with.
+#[cfg(feature = "lpp")]
+pub use onwai_lpp_slpp as lpp_slpp;
+#[cfg(feature = "lpp")]
+pub use positioning::{Positioning, PositioningMessage, positioning};
 #[cfg(feature = "security")]
 pub use sec_nas;
 #[cfg(feature = "security")]

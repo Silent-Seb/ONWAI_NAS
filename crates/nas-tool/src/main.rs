@@ -53,10 +53,40 @@ fn describe(pdu: &Pdu, direction: Direction, depth: usize, out: &mut String) {
         describe(&inner, direction, depth + 1, out);
         return;
     }
+    #[cfg(feature = "lpp")]
+    positioning_lines(pdu, &pad, out);
     for n in nested(pdu, direction) {
         out.push_str(&format!("{pad}{}:\n", n.place));
         match n.message {
             Ok(inner) => describe(&inner, direction, depth + 1, out),
+            Err(e) => out.push_str(&format!("{pad}  not decoded: {e}\n")),
+        }
+    }
+}
+
+/// The LPP and SLPP messages carried by `pdu`, each with the findings of its checks.
+#[cfg(feature = "lpp")]
+fn positioning_lines(pdu: &Pdu, pad: &str, out: &mut String) {
+    use onwai_nas::PositioningMessage::{Lpp, Slpp};
+    use onwai_nas::lpp_slpp::{lpp, slpp};
+
+    for p in onwai_nas::positioning(pdu) {
+        out.push_str(&format!("{pad}{}:\n", p.place));
+        let (text, findings) = match &p.message {
+            Lpp(Ok(m)) => (Ok(format!("{m:#?}")), lpp::check(m)),
+            Slpp(Ok(m)) => (Ok(format!("{m:#?}")), slpp::check(m)),
+            Lpp(Err(e)) | Slpp(Err(e)) => (Err(e.to_string()), Ok(Vec::new())),
+        };
+        match text {
+            Ok(text) => {
+                for line in text.lines() {
+                    out.push_str(&format!("{pad}  {line}\n"));
+                }
+                // what decodes can be encoded, which is all a check needs
+                for finding in findings.unwrap_or_default() {
+                    out.push_str(&format!("{pad}  finding: {finding}\n"));
+                }
+            }
             Err(e) => out.push_str(&format!("{pad}  not decoded: {e}\n")),
         }
     }
@@ -158,6 +188,15 @@ mod tests {
         );
         assert!(run(&args(&["decode", "7e0"])).is_err());
         assert!(run(&args(&["nothing"])).is_err());
+    }
+
+    #[cfg(feature = "lpp")]
+    #[test]
+    fn decode_shows_lpp() {
+        // DL NAS TRANSPORT with an LPP RequestCapabilities
+        let out = run(&args(&["decode", "--downlink", "7e006803000490020000"])).unwrap();
+        assert!(out.contains("payload container: LPP:"), "{out}");
+        assert!(out.contains("RequestCapabilities"), "{out}");
     }
 
     #[test]
