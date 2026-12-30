@@ -1,6 +1,6 @@
 [package]
 name = "nas-containers"
-description = "Contents of NAS containers: SMS (TS 24.011, TS 23.040, TS 23.038)"
+description = "Contents of NAS containers: SMS, supplementary services, location shapes, TSN management"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

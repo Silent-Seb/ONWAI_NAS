@@ -54,3 +54,24 @@ proptest! {
         }
     }
 }
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(4096))]
+
+    #[test]
+    fn arbitrary_supplementary_services(octets in prop::collection::vec(any::<u8>(), 0..80)) {
+        use nas_containers::ss::{Message, components};
+        if let Ok(message) = Message::decode(&octets) {
+            let written = message.encode().unwrap();
+            prop_assert_eq!(Message::decode(&written).unwrap(), message);
+        }
+        if let Ok(list) = components(&octets) {
+            for component in list {
+                // a rebuilt component can exceed what was read only in its length forms
+                if let Ok(built) = component.encode() {
+                    prop_assert_eq!(components(&built).unwrap(), vec![component]);
+                }
+            }
+        }
+    }
+}
