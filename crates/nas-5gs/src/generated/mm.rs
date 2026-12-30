@@ -1383,7 +1383,7 @@ pub struct RegistrationAccept {
     /// Pending NSSAI (clause 9.11.3.37), optional, IEI 39.
     pub pending_nssai: Option<nas_5gs_ie::Nssai>,
     /// Ciphering key data (clause 9.11.3.18C), optional, IEI 74.
-    pub ciphering_key_data: Option<Octets>,
+    pub ciphering_key_data: Option<nas_common::ciphering::FivegsCipheringKeyData>,
     /// CAG information list (clause 9.11.3.18A), optional, IEI 75.
     pub cag_information_list: Option<nas_5gs_ie::CagInformationList>,
     /// Truncated 5G-S-TMSI configuration (clause 9.11.3.70), optional, IEI 1B.

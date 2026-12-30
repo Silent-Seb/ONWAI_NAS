@@ -221,7 +221,7 @@ pub struct ActivateDedicatedEpsBearerContextRequest {
     /// Transaction identifier (clause 9.9.4.17), optional, IEI 5D.
     pub transaction_identifier: Option<nas_eps_ie::TransactionIdentifier>,
     /// Negotiated QoS (clause 9.9.4.12), optional, IEI 30.
-    pub negotiated_qos: Option<Octets>,
+    pub negotiated_qos: Option<nas_eps_ie::QualityOfService>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
     pub negotiated_llc_sapi: Option<nas_eps_ie::LlcSapi>,
     /// Radio priority (clause 9.9.4.13), optional, IEI 8-.
@@ -686,7 +686,7 @@ pub struct ActivateDefaultEpsBearerContextRequest {
     /// Transaction identifier (clause 9.9.4.17), optional, IEI 5D.
     pub transaction_identifier: Option<nas_eps_ie::TransactionIdentifier>,
     /// Negotiated QoS (clause 9.9.4.12), optional, IEI 30.
-    pub negotiated_qos: Option<Octets>,
+    pub negotiated_qos: Option<nas_eps_ie::QualityOfService>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
     pub negotiated_llc_sapi: Option<nas_eps_ie::LlcSapi>,
     /// Radio priority (clause 9.9.4.13), optional, IEI 8-.
@@ -2418,7 +2418,7 @@ pub struct ModifyEpsBearerContextRequest {
     /// TFT (clause 9.9.4.16), optional, IEI 36.
     pub tft: Option<nas_common::tft::Tft>,
     /// New QoS (clause 9.9.4.12), optional, IEI 30.
-    pub new_qos: Option<Octets>,
+    pub new_qos: Option<nas_eps_ie::QualityOfService>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
     pub negotiated_llc_sapi: Option<nas_eps_ie::LlcSapi>,
     /// Radio priority (clause 9.9.4.13), optional, IEI 8-.
@@ -3296,9 +3296,9 @@ impl PdnDisconnectRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RemoteUeReport {
     /// Remote UE Context Connected (clause 9.9.4.20), optional, IEI 79.
-    pub remote_ue_context_connected: Option<Octets>,
+    pub remote_ue_context_connected: Option<nas_eps_ie::EpsRemoteUeContextList>,
     /// Remote UE Context Disconnected (clause 9.9.4.20), optional, IEI 7A.
-    pub remote_ue_context_disconnected: Option<Octets>,
+    pub remote_ue_context_disconnected: Option<nas_eps_ie::EpsRemoteUeContextList>,
     /// ProSe Key Management Function address (clause 9.9.4.21), optional, IEI 6F.
     pub prose_key_management_function_address: Option<nas_eps_ie::PkmfAddress>,
     /// Elements that were received and not used; written back after the others.

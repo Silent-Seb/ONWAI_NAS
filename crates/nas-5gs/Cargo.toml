@@ -16,6 +16,7 @@ nas-wire.workspace = true
 nas-common.workspace = true
 nas-5gs-ie.workspace = true
 nas-eps-ie.workspace = true
+nas-atsss.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true

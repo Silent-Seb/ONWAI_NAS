@@ -11,6 +11,7 @@ pub mod extra;
 pub mod identity;
 pub mod indication;
 pub mod mbs;
+pub mod n3;
 pub mod policy;
 pub mod psi;
 pub mod qos;
@@ -34,6 +35,7 @@ pub use indication::{
     ConfigurationUpdateIndication, NetworkSlicingIndication, NssaiInclusionMode, SmsIndication,
 };
 pub use mbs::*;
+pub use n3::*;
 pub use policy::{
     UeOsId, UePolicyClassmark, UePolicyNetworkClassmark, UePolicySectionManagementList,
     UePolicySectionManagementResult, UpsiList, VpsUrspConfiguration,

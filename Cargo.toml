@@ -17,6 +17,7 @@ publish = false
 nas-wire = { path = "crates/nas-wire" }
 nas-common = { path = "crates/nas-common" }
 nas-5gs-ie = { path = "crates/nas-5gs-ie" }
+nas-atsss = { path = "crates/nas-atsss" }
 nas-eps-ie = { path = "crates/nas-eps-ie" }
 onwai-nas = { path = "crates/onwai-nas" }
 nas-5gs = { path = "crates/nas-5gs" }

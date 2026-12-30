@@ -14,6 +14,7 @@
 pub mod apn;
 pub mod bitrate;
 mod bits;
+pub mod ciphering;
 pub mod info;
 mod macros;
 pub mod pco;

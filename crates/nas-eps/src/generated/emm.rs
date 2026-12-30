@@ -56,7 +56,7 @@ pub struct AttachAccept {
     /// Extended emergency number list (clause 9.9.3.37A), optional, IEI 7A.
     pub extended_emergency_number_list: Option<nas_common::info::ExtendedEmergencyNumberList>,
     /// Ciphering key data (clause 9.9.3.56), optional, IEI 7C.
-    pub ciphering_key_data: Option<Octets>,
+    pub ciphering_key_data: Option<nas_common::ciphering::EpsCipheringKeyData>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
     pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.9.3.61), optional, IEI B-.
@@ -80,7 +80,7 @@ pub struct AttachAccept {
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Disaster roaming wait range (clause 9.9.3.75), optional, IEI 22.
     pub disaster_roaming_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
@@ -810,7 +810,7 @@ pub struct AttachReject {
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2214,7 +2214,7 @@ pub struct DetachRequestToUe {
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Elements that were received and not used; written back after the others.
@@ -3560,7 +3560,7 @@ pub struct ServiceReject {
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Elements that were received and not used; written back after the others.
@@ -3808,7 +3808,7 @@ pub struct TrackingAreaUpdateAccept {
     /// Extended emergency number list (clause 9.9.3.37A), optional, IEI 7A.
     pub extended_emergency_number_list: Option<nas_common::info::ExtendedEmergencyNumberList>,
     /// Ciphering key data (clause 9.9.3.56), optional, IEI 7C.
-    pub ciphering_key_data: Option<Octets>,
+    pub ciphering_key_data: Option<nas_common::ciphering::EpsCipheringKeyData>,
     /// UE radio capability ID (clause 9.9.3.60), optional, IEI 66.
     pub ue_radio_capability_id: Option<nas_common::small::UeRadioCapabilityId>,
     /// UE radio capability ID deletion indication (clause 9.9.3.61), optional, IEI B-.
@@ -3836,7 +3836,7 @@ pub struct TrackingAreaUpdateAccept {
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Disaster roaming wait range (clause 9.9.3.75), optional, IEI 22.
     pub disaster_roaming_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
@@ -4591,7 +4591,7 @@ pub struct TrackingAreaUpdateReject {
     pub access_technology_utilization_control:
         Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// Elements that were received and not used; written back after the others.
@@ -5953,7 +5953,7 @@ pub struct ServiceAccept {
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<2>>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
-    pub s_f_satellite_operation_parameters: Option<Octets>,
+    pub s_f_satellite_operation_parameters: Option<nas_eps_ie::SfSatelliteOperation>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

@@ -161,6 +161,231 @@ impl IeValue for PkmfAddress {
     }
 }
 
+/// S&F satellite operation parameters (TS 24.301 clause 9.9.3.73).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+pub struct SfSatelliteOperation {
+    /// Seconds.
+    pub wait_time: Option<u16>,
+    /// Seconds, 24 bits.
+    pub uplink_delivery_time: Option<u32>,
+    pub monitoring_list: Option<Vec<u8>>,
+    /// Delete any monitoring list received before.
+    pub delete_monitoring_list: bool,
+    /// Bits 8 to 5 of octet 3.
+    pub spare: u8,
+}
+
+impl IeValue for SfSatelliteOperation {
+    fn decode(value: &[u8]) -> Result<Self, Error> {
+        let mut r = Reader::new(value);
+        let flags = r.u8()?;
+        let wait_time = if flags & 1 != 0 { Some(r.u16()?) } else { None };
+        let uplink_delivery_time = if flags & 2 != 0 { Some(r.u24()?) } else { None };
+        let list = flags >> 2 & 3;
+        let monitoring_list = if list == 2 {
+            Some(r.lv()?.to_vec())
+        } else {
+            None
+        };
+        if !r.is_empty() || list == 3 {
+            return Err(Error::Invalid {
+                what: "S&F satellite operation parameters",
+            });
+        }
+        Ok(Self {
+            wait_time,
+            uplink_delivery_time,
+            monitoring_list,
+            delete_monitoring_list: list == 1,
+            spare: flags >> 4,
+        })
+    }
+
+    fn encode(&self, w: &mut Writer) -> Result<(), Error> {
+        let invalid = Error::Invalid {
+            what: "S&F satellite operation parameters",
+        };
+        if self.spare > 15
+            || self.uplink_delivery_time.is_some_and(|t| t > 0x00FF_FFFF)
+            || (self.delete_monitoring_list && self.monitoring_list.is_some())
+        {
+            return Err(invalid);
+        }
+        let list = if self.monitoring_list.is_some() {
+            2
+        } else {
+            u8::from(self.delete_monitoring_list)
+        };
+        w.u8(self.spare << 4
+            | list << 2
+            | u8::from(self.uplink_delivery_time.is_some()) << 1
+            | u8::from(self.wait_time.is_some()));
+        if let Some(t) = self.wait_time {
+            w.u16(t);
+        }
+        if let Some(t) = self.uplink_delivery_time {
+            w.u24(t);
+        }
+        if let Some(ids) = &self.monitoring_list {
+            w.lv(|w| {
+                w.bytes(ids);
+                Ok(())
+            })?;
+        }
+        Ok(())
+    }
+
+    fn sample(_: usize) -> Self {
+        Self {
+            wait_time: Some(60),
+            uplink_delivery_time: Some(3600),
+            monitoring_list: Some(vec![1, 2]),
+            delete_monitoring_list: false,
+            spare: 0,
+        }
+    }
+}
+
+/// One remote UE of the EPS remote UE context list.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+pub struct EpsRemoteUe {
+    /// Each user identity: its first octet holds the type (bits 3 to 1) and the odd/even bit.
+    pub identities: Vec<Vec<u8>>,
+    /// Octet j: address type in bits 3 to 1, TCP and UDP port range indications in bits 4 and 5.
+    pub address_type: u8,
+    /// Address and port information.
+    pub address: Vec<u8>,
+}
+
+/// Remote UE context list (TS 24.301 clause 9.9.4.20).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+pub struct EpsRemoteUeContextList(pub Vec<EpsRemoteUe>);
+
+impl IeValue for EpsRemoteUeContextList {
+    fn decode(value: &[u8]) -> Result<Self, Error> {
+        let mut r = Reader::new(value);
+        let count = r.u8()?;
+        let mut list = Vec::new();
+        for _ in 0..count {
+            let mut c = Reader::new(r.lv()?);
+            let n = c.u8()?;
+            let identities = (0..n)
+                .map(|_| Ok(c.lv()?.to_vec()))
+                .collect::<Result<_, Error>>()?;
+            list.push(EpsRemoteUe {
+                identities,
+                address_type: c.u8()?,
+                address: c.rest().to_vec(),
+            });
+        }
+        if !r.is_empty() {
+            return Err(Error::Invalid {
+                what: "number of remote UE contexts",
+            });
+        }
+        Ok(Self(list))
+    }
+
+    fn encode(&self, w: &mut Writer) -> Result<(), Error> {
+        let count = |length: usize| {
+            u8::try_from(length).map_err(|_| Error::TooLong {
+                length,
+                maximum: 255,
+            })
+        };
+        w.u8(count(self.0.len())?);
+        for ue in &self.0 {
+            w.lv(|w| {
+                w.u8(count(ue.identities.len())?);
+                for id in &ue.identities {
+                    w.lv(|w| {
+                        w.bytes(id);
+                        Ok(())
+                    })?;
+                }
+                w.u8(ue.address_type);
+                w.bytes(&ue.address);
+                Ok(())
+            })?;
+        }
+        Ok(())
+    }
+
+    fn sample(_: usize) -> Self {
+        Self(vec![EpsRemoteUe {
+            identities: vec![vec![0x0A, 0x21, 0x43]],
+            address_type: 1,
+            address: vec![192, 0, 2, 2, 0x10, 0x00],
+        }])
+    }
+}
+
+/// Quality of service (TS 24.008 clause 10.5.6.5), kept as its octets 3 onwards: 3 octets from an
+/// early sender up to 20 with all extensions.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+pub struct QualityOfService(pub Vec<u8>);
+
+impl QualityOfService {
+    fn field(&self, octet: usize, shift: u8, mask: u8) -> Option<u8> {
+        self.0.get(octet - 3).map(|o| o >> shift & mask)
+    }
+
+    pub fn delay_class(&self) -> Option<u8> {
+        self.field(3, 3, 0x07)
+    }
+
+    pub fn reliability_class(&self) -> Option<u8> {
+        self.field(3, 0, 0x07)
+    }
+
+    pub fn peak_throughput(&self) -> Option<u8> {
+        self.field(4, 4, 0x0F)
+    }
+
+    pub fn precedence_class(&self) -> Option<u8> {
+        self.field(4, 0, 0x07)
+    }
+
+    pub fn mean_throughput(&self) -> Option<u8> {
+        self.field(5, 0, 0x1F)
+    }
+
+    pub fn traffic_class(&self) -> Option<u8> {
+        self.field(6, 5, 0x07)
+    }
+
+    /// The coded value of octet 8.
+    pub fn max_bit_rate_uplink(&self) -> Option<u8> {
+        self.field(8, 0, 0xFF)
+    }
+
+    /// The coded value of octet 9.
+    pub fn max_bit_rate_downlink(&self) -> Option<u8> {
+        self.field(9, 0, 0xFF)
+    }
+}
+
+impl IeValue for QualityOfService {
+    fn decode(value: &[u8]) -> Result<Self, Error> {
+        if !(3..=20).contains(&value.len()) {
+            return Err(Error::Length {
+                what: "quality of service",
+                length: value.len(),
+            });
+        }
+        Ok(Self(value.to_vec()))
+    }
+
+    fn encode(&self, w: &mut Writer) -> Result<(), Error> {
+        w.bytes(&self.0);
+        Ok(())
+    }
+
+    fn sample(length: usize) -> Self {
+        Self(vec![0x21; length.clamp(12, 20)])
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -205,5 +430,29 @@ mod tests {
         );
         assert!(PkmfAddress::decode(&[1, 192]).is_err());
         assert!(TransactionIdentifier::decode(&[0x70]).is_err());
+    }
+
+    #[test]
+    fn satellite_remote_ue_and_qos() {
+        // figure 9.9.3.73.1: wait time 60 s and a list of satellites 1 and 2
+        let octets = [0x09, 0, 60, 2, 1, 2];
+        let p = SfSatelliteOperation::decode(&octets).unwrap();
+        assert_eq!(
+            (p.wait_time, p.monitoring_list.as_deref()),
+            (Some(60), Some(&[1, 2][..]))
+        );
+        let mut w = Writer::new();
+        p.encode(&mut w).unwrap();
+        assert_eq!(w.into_vec(), octets);
+        // figure 9.9.4.20.2: one UE, one identity, IPv4 and port
+        let octets = [1, 12, 1, 3, 0x0A, 0x21, 0x43, 1, 192, 0, 2, 2, 0x10, 0x00];
+        let list = EpsRemoteUeContextList::decode(&octets).unwrap();
+        assert_eq!(list, EpsRemoteUeContextList::sample(0));
+        // figure 10.5.138: delay class 4, reliability class 3, traffic class 4
+        let qos = QualityOfService::decode(&[0x23, 0x12, 0x1F, 0x80]).unwrap();
+        assert_eq!(qos.delay_class(), Some(4));
+        assert_eq!(qos.reliability_class(), Some(3));
+        assert_eq!(qos.traffic_class(), Some(4));
+        assert_eq!(qos.max_bit_rate_uplink(), None);
     }
 }

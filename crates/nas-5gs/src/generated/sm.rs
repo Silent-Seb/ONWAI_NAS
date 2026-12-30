@@ -46,7 +46,7 @@ pub struct PduSessionEstablishmentRequest {
     /// RSN (clause 9.11.4.33), optional, IEI 35.
     pub rsn: Option<nas_common::small::Rsn>,
     /// URSP rule enforcement reports (clause 9.11.4.38), optional, IEI 36.
-    pub ursp_rule_enforcement_reports: Option<Octets>,
+    pub ursp_rule_enforcement_reports: Option<nas_5gs_ie::UrspEnforcementReports>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -412,7 +412,7 @@ pub struct PduSessionEstablishmentAccept {
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 18.
     pub serving_plmn_rate_control: Option<nas_common::small::ServingPlmnRateControl>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
-    pub atsss_container: Option<Octets>,
+    pub atsss_container: Option<nas_atsss::container::AtsssContainer>,
     /// Control plane only indication (clause 9.11.4.23), optional, IEI C-.
     pub control_plane_only_indication: Option<nas_common::records::ControlPlaneOnlyIndication>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
@@ -426,9 +426,9 @@ pub struct PduSessionEstablishmentAccept {
     /// Received MBS container (clause 9.11.4.31), optional, IEI 71.
     pub received_mbs_container: Option<nas_5gs_ie::ReceivedMbsContainer>,
     /// N3QAI (clause 9.11.4.36), optional, IEI 70.
-    pub n3qai: Option<Octets>,
+    pub n3qai: Option<nas_5gs_ie::N3qaiList>,
     /// Protocol description (clause 9.11.4.39), optional, IEI 73.
-    pub protocol_description: Option<Octets>,
+    pub protocol_description: Option<nas_5gs_ie::ProtocolDescriptionList>,
     /// ECN marking for L4S indication (clause 9.11.4.40), optional, IEI 38.
     pub ecn_marking_for_l4s_indication: Option<nas_5gs_ie::EcnMarkingRules>,
     /// Elements that were received and not used; written back after the others.
@@ -869,7 +869,7 @@ pub struct PduSessionEstablishmentReject {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
-    pub atsss_container: Option<Octets>,
+    pub atsss_container: Option<nas_atsss::container::AtsssContainer>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1302,11 +1302,11 @@ pub struct PduSessionModificationRequest {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<nas_5gs_ie::ServiceLevelAaContainer>,
     /// Non-3GPP delay budget (clause 9.11.4.37), optional, IEI 73.
-    pub non_tgpp_delay_budget: Option<Octets>,
+    pub non_tgpp_delay_budget: Option<nas_5gs_ie::DelayBudgetList>,
     /// URSP rule enforcement reports (clause 9.11.4.38), optional, IEI 36.
-    pub ursp_rule_enforcement_reports: Option<Octets>,
+    pub ursp_rule_enforcement_reports: Option<nas_5gs_ie::UrspEnforcementReports>,
     /// Non-3GPP device information (clause 9.11.4.41), optional, IEI 7C.
-    pub non_tgpp_device_information: Option<Octets>,
+    pub non_tgpp_device_information: Option<nas_5gs_ie::Non3gppDeviceInformation>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1750,7 +1750,7 @@ pub struct PduSessionModificationCommand {
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
-    pub atsss_container: Option<Octets>,
+    pub atsss_container: Option<nas_atsss::container::AtsssContainer>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
     pub ip_header_compression_configuration:
         Option<nas_common::structured::HeaderCompressionConfiguration>,
@@ -1768,9 +1768,9 @@ pub struct PduSessionModificationCommand {
     /// Alternative S-NSSAI (clause 9.11.2.8), optional, IEI 5A.
     pub alternative_s_nssai: Option<nas_5gs_ie::SNssai>,
     /// N3QAI (clause 9.11.4.36), optional, IEI 70.
-    pub n3qai: Option<Octets>,
+    pub n3qai: Option<nas_5gs_ie::N3qaiList>,
     /// Protocol description (clause 9.11.4.39), optional, IEI 73.
-    pub protocol_description: Option<Octets>,
+    pub protocol_description: Option<nas_5gs_ie::ProtocolDescriptionList>,
     /// ECN marking for L4S indication (clause 9.11.4.40), optional, IEI 38.
     pub ecn_marking_for_l4s_indication: Option<nas_5gs_ie::EcnMarkingRules>,
     /// Elements that were received and not used; written back after the others.
