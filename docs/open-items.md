@@ -25,6 +25,14 @@
 - Non-3GPP delay budget: the figure gives the packet filter list neither a length nor a count, so it is read to the end of
   the element: **verify**.
 
+## Containers (`nas-containers`)
+
+- Supplementary service operation parameters stay as their BER octets; the operations of positioning (TS 24.571) and the user
+  plane positioning messages (TS 24.572) are not typed.
+- Location shapes: the figures of the two high accuracy shapes with a fixed uncertainty range could not be read; their layout
+  is taken from the scalable shapes: **verify**.
+- The (g)PTP extensions of TS 24.535 are not covered; they are not carried in NAS.
+
 ## ATSSS (TS 24.193)
 
 - The ATSSS PCO containers are carried as octets; decode them with `nas_atsss::pco::AtsssRequest`.

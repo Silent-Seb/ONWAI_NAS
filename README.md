@@ -48,8 +48,8 @@ ONWAI_NAS/
     nas-eps-ie/        EPS information elements
     nas-eps/           GENERATED EMM/ESM messages; decode, encode, receive
     nas-atsss/         TS 24.193: ATSSS parameters and PMFP messages
-    nas-policy/        URSP rules (TS 24.526)
-    nas-containers/    SMS over NAS
+    nas-policy/        URSP rules and ANDSP (TS 24.526)
+    nas-containers/    SMS, supplementary services, location shapes, TSN management
     onwai-nas/         facade: decode any NAS PDU (4G or 5G), nested messages, optional security
     nas-tool/          the `onwai-nas` command line tool
     xtask/             cargo xtask gen | check
@@ -172,7 +172,7 @@ onwai-nas pcap capture.pcap                # NAS messages of an NGAP or S1AP cap
 ### Limits
 
 - No state: nothing checks that a message fits the procedure in progress.
-- Containers not listed above (LPP, location, supplementary services, ANDSP, V2X, ProSe, A2X, ranging) are octets.
+- Containers not listed above (LPP, SLPP, V2X, ProSe, A2X, ranging policies) are octets.
 - One 4G attach trace has been compared, and no second implementation ([`docs/verification.md`](docs/verification.md)).
 
 ## Building and testing
@@ -208,10 +208,10 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **11. `onwai-nas` facade and security**: `decode` for either generation, `receive`, `nested` for carried messages, and the `security` feature over `sec-nas`, which also opens the NAS message container of an initial 5GS message.
 - [x] **12. `nas-atsss`** (TS 24.193).
 - [ ] **13. `nas-policy`**: UE policy delivery (24.501 Annex D), URSP (24.526), V2X, ProSe, A2X, ranging policies.
-  Done: Annex D and URSP. Open: ANDSP, V2X, ProSe, A2X and ranging policies (carried as octets).
-- [ ] **14. `nas-containers`**: SMS and supplementary services, location and TSN formats, EAP.
-  Done: SMS (CP, RP, TPDU, GSM 7 bit alphabet) and EAP (feature `eap`, over `sec-eps`). Open: supplementary services,
-  location and TSN formats.
+  Done: Annex D, URSP and ANDSP. Open: V2X, ProSe, A2X and ranging policies (carried as octets).
+- [x] **14. `nas-containers`**: SMS (CP, RP, TPDU, GSM 7 bit alphabet), supplementary service messages and components
+  (TS 24.080), geographical area descriptions (TS 23.032), TSN port and node management (TS 24.539) and EAP (feature `eap`,
+  over `sec-eps`). Limits in [`docs/open-items.md`](docs/open-items.md).
 - [ ] **15. LPP and SLPP** (ASN.1, unaligned PER; approach to be evaluated first).
   Evaluated: LPP has 456 ASN.1 blocks and ONWAI_ngap's codec does aligned PER only. A piece of its own; not started.
 - [x] **16. `nas-tool` CLI and pcap decoding**: `onwai-nas decode | check | pcap` (`pcap` runs `tshark` for the lower layers).
