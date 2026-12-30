@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 130 of 171 typed
+## TS 24.501: 140 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -13,8 +13,8 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.2.1A | Access type | `nas_common::small::AccessType` |
 | 9.11.2.1B | DNN | `nas_common::Apn` |
 | 9.11.2.2 | EAP message | - |
-| 9.11.2.20 | Unavailability information | - |
-| 9.11.2.21 | Unavailability configuration | - |
+| 9.11.2.20 | Unavailability information | `nas_common::structured::UnavailabilityInformation` |
+| 9.11.2.21 | Unavailability configuration | `nas_common::structured::UnavailabilityConfiguration` |
 | 9.11.2.3 | GPRS timer | `nas_common::GprsTimer` |
 | 9.11.2.4 | GPRS timer 2 | `nas_common::GprsTimer2` |
 | 9.11.2.5 | GPRS timer 3 | `nas_common::GprsTimer3` |
@@ -26,12 +26,12 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.102 | Non-3GPP path switching information | `nas_common::records::Non3gppPathSwitchingInformation` |
 | 9.11.3.103 | Partial NSSAI | - |
 | 9.11.3.104 | AUN3 indication | `nas_common::records::Aun3Indication` |
-| 9.11.3.105 | Feature authorization indication | - |
+| 9.11.3.105 | Feature authorization indication | `nas_5gs_ie::FeatureAuthorizationIndication` |
 | 9.11.3.106 | Payload container information | `nas_common::records::PayloadContainerInformation` |
-| 9.11.3.107 | AUN3 device security key | - |
+| 9.11.3.107 | AUN3 device security key | `nas_5gs_ie::Aun3DeviceSecurityKey` |
 | 9.11.3.108 | On-demand NSSAI | - |
 | 9.11.3.109 | Extended 5GMM cause | `nas_common::small::Extended5gmmCause` |
-| 9.11.3.110 | Access technology utilization control | - |
+| 9.11.3.110 | Access technology utilization control | `nas_common::structured::AccessTechnologyUtilizationControl` |
 | 9.11.3.111 | LP-WUSPS assistance information | `nas_common::records::PagingAssistanceInformation` |
 | 9.11.3.112 | LP-WUS status | `nas_common::records::LpWusStatus` |
 | 9.11.3.12 | Additional 5G security information | `nas_5gs_ie::AdditionalSecurityInformation` |
@@ -84,14 +84,14 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.46 | Rejected NSSAI | `nas_5gs_ie::RejectedNssai` |
 | 9.11.3.46A | Release assistance indication | `nas_5gs_ie::ReleaseAssistanceIndication` |
 | 9.11.3.47 | Request type | `nas_5gs_ie::RequestType` |
-| 9.11.3.48 | S1 UE network capability | - |
+| 9.11.3.48 | S1 UE network capability | `nas_eps_ie::UeNetworkCapability` |
 | 9.11.3.48A | S1 UE security capability | `nas_5gs_ie::S1UeSecurityCapability` |
 | 9.11.3.49 | Service area list | `nas_common::tai::ServiceAreaList<3>` |
 | 9.11.3.5 | 5GS network feature support | `nas_5gs_ie::FivegsNetworkFeatureSupport` |
 | 9.11.3.50 | Service type | `nas_5gs_ie::ServiceType` |
 | 9.11.3.50A | SMS indication | `nas_5gs_ie::SmsIndication` |
 | 9.11.3.51 | SOR transparent container | - |
-| 9.11.3.51A | Supported codec list | - |
+| 9.11.3.51A | Supported codec list | `nas_common::structured::SupportedCodecList` |
 | 9.11.3.52 | Time zone | `nas_common::info::TimeZone` |
 | 9.11.3.53 | Time zone and time | `nas_common::info::TimeZoneAndTime` |
 | 9.11.3.54 | UE security capability | `nas_5gs_ie::UeSecurityCapability` |
@@ -110,7 +110,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.75 | Extended rejected NSSAI | `nas_5gs_ie::ExtendedRejectedNssai` |
 | 9.11.3.76 | UE request type | `nas_common::small::UeRequestType` |
 | 9.11.3.77 | Paging restriction | `nas_common::small::PagingRestriction` |
-| 9.11.3.79 | NID | - |
+| 9.11.3.79 | NID | `nas_5gs_ie::Nid` |
 | 9.11.3.8 | 5GS tracking area identity | `nas_common::tai::Tai5gs` |
 | 9.11.3.80 | PEIPS assistance information | `nas_common::records::PagingAssistanceInformation` |
 | 9.11.3.81 | 5GS additional request result | `nas_common::records::AdditionalRequestResult` |
@@ -149,7 +149,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.4.21 | 5GSM congestion re-attempt indicator | `nas_5gs_ie::CongestionReAttemptIndicator` |
 | 9.11.4.22 | ATSSS container | - |
 | 9.11.4.23 | Control plane only indication | `nas_common::records::ControlPlaneOnlyIndication` |
-| 9.11.4.24 | IP header compression configuration | - |
+| 9.11.4.24 | IP header compression configuration | `nas_common::structured::HeaderCompressionConfiguration` |
 | 9.11.4.25 | DS-TT Ethernet port MAC address | `nas_common::small::DsTtMacAddress` |
 | 9.11.4.26 | UE-DS-TT residence time | `nas_common::small::UeDsTtResidenceTime` |
 | 9.11.4.27 | Port management information container | - |
@@ -165,7 +165,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.4.38 | URSP rule enforcement reports | - |
 | 9.11.4.39 | Protocol description | - |
 | 9.11.4.4 | Always-on PDU session requested | `nas_5gs_ie::AlwaysOnRequested` |
-| 9.11.4.40 | ECN marking for L4S indication | - |
+| 9.11.4.40 | ECN marking for L4S indication | `nas_5gs_ie::EcnMarkingRules` |
 | 9.11.4.41 | Non-3GPP device information | - |
 | 9.11.4.5 | Allowed SSC mode | `nas_5gs_ie::AllowedSscMode` |
 | 9.11.4.6 | Extended protocol configuration options | `nas_common::PcoToNetwork` |
@@ -180,15 +180,15 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | D.6.7 | UE policy network classmark | `nas_5gs_ie::UePolicyNetworkClassmark` |
 | D.6.8 | VPS URSP configuration | `nas_5gs_ie::VpsUrspConfiguration` |
 
-## TS 24.301: 104 of 131 typed
+## TS 24.301: 117 of 131 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
-| 9.3.3.76 | List of PLMNs to be used in disaster condition | - |
+| 9.3.3.76 | List of PLMNs to be used in disaster condition | `nas_common::info::PlmnList` |
 | 9.9.2.0 | Additional information | - |
 | 9.9.2.0A | Device properties | `nas_common::records::DeviceProperties` |
 | 9.9.2.1 | EPS bearer context status | `nas_eps_ie::EpsBearerContextStatus` |
-| 9.9.2.10 | Supported Codec List | - |
+| 9.9.2.10 | Supported Codec List | `nas_common::structured::SupportedCodecList` |
 | 9.9.2.2 | Location area identification | `nas_eps_ie::LocationAreaIdentification` |
 | 9.9.2.3 | Mobile identity | `nas_eps_ie::MobileIdentity` |
 | 9.9.2.4 | Mobile station classmark 2 | `nas_common::small::MobileStationClassmark2` |
@@ -233,9 +233,9 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.36 | UE security capability | `nas_eps_ie::UeSecurityCapability` |
 | 9.9.3.37 | Emergency number list | `nas_common::info::EmergencyNumberList` |
 | 9.9.3.37A | Extended emergency number list | `nas_common::info::ExtendedEmergencyNumberList` |
-| 9.9.3.38 | CLI | - |
+| 9.9.3.38 | CLI | `nas_common::structured::CallingPartyNumber` |
 | 9.9.3.39 | SS Code | `nas_common::records::SsCode` |
-| 9.9.3.3A | Access technology utilization control | - |
+| 9.9.3.3A | Access technology utilization control | `nas_common::structured::AccessTechnologyUtilizationControl` |
 | 9.9.3.4 | Authentication response parameter | `nas_eps_ie::AuthenticationResponseParameter` |
 | 9.9.3.40 | LCS indicator | `nas_common::small::LcsIndicator` |
 | 9.9.3.41 | LCS client identity | - |
@@ -257,7 +257,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.54 | UE status | `nas_5gs_ie::UeStatus` |
 | 9.9.3.55 | Additional information requested | `nas_common::small::AdditionalInformationRequested` |
 | 9.9.3.56 | Ciphering key data | - |
-| 9.9.3.57 | N1 UE network capability | - |
+| 9.9.3.57 | N1 UE network capability | `nas_eps_ie::N1UeNetworkCapability` |
 | 9.9.3.58 | UE radio capability ID availability | `nas_eps_ie::RadioCapabilityIdAvailability` |
 | 9.9.3.59 | UE radio capability ID request | `nas_common::records::RadioCapabilityIdRequest` |
 | 9.9.3.6 | Daylight saving time | `nas_common::info::DaylightSavingTime` |
@@ -269,16 +269,16 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.65 | UE request type | `nas_common::small::UeRequestType` |
 | 9.9.3.66 | Paging restriction | `nas_common::small::PagingRestriction` |
 | 9.9.3.67 | EPS additional request result | `nas_common::records::AdditionalRequestResult` |
-| 9.9.3.69 | Unavailability information | - |
+| 9.9.3.69 | Unavailability information | `nas_common::structured::UnavailabilityInformation` |
 | 9.9.3.7 | Detach type | `nas_eps_ie::DetachType` |
-| 9.9.3.70 | Unavailability configuration | - |
+| 9.9.3.70 | Unavailability configuration | `nas_common::structured::UnavailabilityConfiguration` |
 | 9.9.3.71 | UE information request | `nas_common::records::UeInformationRequest` |
 | 9.9.3.72 | UE coarse location information | - |
 | 9.9.3.73 | S&F satellite operation parameters | - |
 | 9.9.3.75 | Registration wait range | `nas_5gs_ie::RegistrationWaitRange` |
 | 9.9.3.76 | List of PLMNs to be used in disaster condition | `nas_common::info::PlmnList` |
 | 9.9.3.77 | PLMN identity | `nas_common::PlmnId` |
-| 9.9.3.78 | MO-SMS2ERC configuration | - |
+| 9.9.3.78 | MO-SMS2ERC configuration | `nas_common::structured::EmergencySmsNumber` |
 | 9.9.3.8 | DRX parameter | `nas_eps_ie::DrxParameter` |
 | 9.9.3.9 | EMM cause | `nas_eps_ie::EmmCause` |
 | 9.9.4.1 | Access point name | `nas_common::Apn` |
@@ -290,13 +290,13 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.4.14 | Request type | `nas_eps_ie::RequestType` |
 | 9.9.4.15 | Traffic flow aggregate description | `nas_common::tft::Tft` |
 | 9.9.4.16 | Traffic flow template | `nas_common::tft::Tft` |
-| 9.9.4.17 | Transaction identifier | - |
+| 9.9.4.17 | Transaction identifier | `nas_eps_ie::TransactionIdentifier` |
 | 9.9.4.18 | WLAN offload acceptability | `nas_common::records::WlanOffloadAcceptability` |
 | 9.9.4.19 | NBIFOM container | - |
 | 9.9.4.2 | APN aggregate maximum bit rate | `nas_eps_ie::ApnAmbr` |
 | 9.9.4.20 | Remote UE context list IE | - |
-| 9.9.4.21 | PKMF address IE | - |
-| 9.9.4.22 | Header compression configuration | - |
+| 9.9.4.21 | PKMF address IE | `nas_eps_ie::PkmfAddress` |
+| 9.9.4.22 | Header compression configuration | `nas_common::structured::HeaderCompressionConfiguration` |
 | 9.9.4.23 | Control plane only indication | `nas_common::records::ControlPlaneOnlyIndication` |
 | 9.9.4.24 | User data container | - |
 | 9.9.4.25 | Release assistance indication | `nas_eps_ie::ReleaseAssistanceIndication` |
@@ -306,8 +306,8 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.4.29 | Extended APN aggregate maximum bit rate | `nas_eps_ie::ExtendedApnAmbr` |
 | 9.9.4.2A | Connectivity type | `nas_common::records::ConnectivityType` |
 | 9.9.4.3 | EPS quality of service | `nas_eps_ie::EpsQos` |
-| 9.9.4.30 | Extended quality of service | - |
-| 9.9.4.31 | Extended quality of service 2 | - |
+| 9.9.4.30 | Extended quality of service | `nas_eps_ie::ExtendedQos` |
+| 9.9.4.31 | Extended quality of service 2 | `nas_eps_ie::ExtendedQos` |
 | 9.9.4.4 | ESM cause | `nas_eps_ie::EsmCause` |
 | 9.9.4.5 | ESM information transfer flag | `nas_eps_ie::EsmInformationTransferFlag` |
 | 9.9.4.6 | Linked EPS bearer identity | `nas_eps_ie::LinkedEpsBearerIdentity` |

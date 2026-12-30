@@ -24,7 +24,8 @@ pub struct PduSessionEstablishmentRequest {
     /// Extended protocol configuration options (clause 9.11.4.6), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
-    pub ip_header_compression_configuration: Option<Octets>,
+    pub ip_header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// DS-TT Ethernet port MAC address (clause 9.11.4.25), optional, IEI 6E.
     pub ds_tt_ethernet_port_mac_address: Option<nas_common::small::DsTtMacAddress>,
     /// UE-DS-TT residence time (clause 9.11.4.26), optional, IEI 6F.
@@ -415,7 +416,8 @@ pub struct PduSessionEstablishmentAccept {
     /// Control plane only indication (clause 9.11.4.23), optional, IEI C-.
     pub control_plane_only_indication: Option<nas_common::records::ControlPlaneOnlyIndication>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
-    pub ip_header_compression_configuration: Option<Octets>,
+    pub ip_header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
     pub ethernet_header_compression_configuration:
         Option<nas_common::records::EthernetHeaderCompression>,
@@ -428,7 +430,7 @@ pub struct PduSessionEstablishmentAccept {
     /// Protocol description (clause 9.11.4.39), optional, IEI 73.
     pub protocol_description: Option<Octets>,
     /// ECN marking for L4S indication (clause 9.11.4.40), optional, IEI 38.
-    pub ecn_marking_for_l4s_indication: Option<Octets>,
+    pub ecn_marking_for_l4s_indication: Option<nas_5gs_ie::EcnMarkingRules>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1290,7 +1292,8 @@ pub struct PduSessionModificationRequest {
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
-    pub ip_header_compression_configuration: Option<Octets>,
+    pub ip_header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Ethernet header compression configuration (clause 9.11.4.28), optional, IEI 1F.
     pub ethernet_header_compression_configuration:
         Option<nas_common::records::EthernetHeaderCompression>,
@@ -1749,7 +1752,8 @@ pub struct PduSessionModificationCommand {
     /// ATSSS container (clause 9.11.4.22), optional, IEI 77.
     pub atsss_container: Option<Octets>,
     /// IP header compression configuration (clause 9.11.4.24), optional, IEI 66.
-    pub ip_header_compression_configuration: Option<Octets>,
+    pub ip_header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Port management information container (clause 9.11.4.27), optional, IEI 74.
     pub port_management_information_container: Option<Octets>,
     /// Serving PLMN rate control (clause 9.11.4.20), optional, IEI 1E.
@@ -1768,7 +1772,7 @@ pub struct PduSessionModificationCommand {
     /// Protocol description (clause 9.11.4.39), optional, IEI 73.
     pub protocol_description: Option<Octets>,
     /// ECN marking for L4S indication (clause 9.11.4.40), optional, IEI 38.
-    pub ecn_marking_for_l4s_indication: Option<Octets>,
+    pub ecn_marking_for_l4s_indication: Option<nas_5gs_ie::EcnMarkingRules>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

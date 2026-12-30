@@ -232,7 +232,7 @@ pub struct AuthenticationResult {
     /// ABBA (clause 9.11.3.10), optional, IEI 38.
     pub abba: Option<nas_5gs_ie::Abba>,
     /// AUN3 device security key (clause 9.11.3.107), optional, IEI 55.
-    pub aun3_device_security_key: Option<Octets>,
+    pub aun3_device_security_key: Option<nas_5gs_ie::Aun3DeviceSecurityKey>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -497,7 +497,7 @@ pub struct RegistrationRequest {
     /// Last visited registered TAI (clause 9.11.3.8), optional, IEI 52.
     pub last_visited_registered_tai: Option<nas_common::tai::Tai5gs>,
     /// S1 UE network capability (clause 9.11.3.48), optional, IEI 17.
-    pub s1_ue_network_capability: Option<Octets>,
+    pub s1_ue_network_capability: Option<nas_eps_ie::UeNetworkCapability>,
     /// Uplink data status (clause 9.11.3.57), optional, IEI 40.
     pub uplink_data_status: Option<nas_5gs_ie::PsiBitmap>,
     /// PDU session status (clause 9.11.3.44), optional, IEI 50.
@@ -529,7 +529,7 @@ pub struct RegistrationRequest {
     /// Mobile station classmark 2 (clause 9.11.3.31C), optional, IEI 41.
     pub mobile_station_classmark_2: Option<nas_common::small::MobileStationClassmark2>,
     /// Supported codecs (clause 9.11.3.51A), optional, IEI 42.
-    pub supported_codecs: Option<Octets>,
+    pub supported_codecs: Option<nas_common::structured::SupportedCodecList>,
     /// NAS message container (clause 9.11.3.33), optional, IEI 71.
     pub nas_message_container: Option<Octets>,
     /// EPS bearer context status (clause 9.11.3.23A), optional, IEI 60.
@@ -558,7 +558,7 @@ pub struct RegistrationRequest {
     /// Service-level-AA container (clause 9.11.2.10), optional, IEI 72.
     pub service_level_aa_container: Option<Octets>,
     /// NID (clause 9.11.3.79), optional, IEI 32.
-    pub nid: Option<Octets>,
+    pub nid: Option<nas_5gs_ie::Nid>,
     /// UE determined PLMN with disaster condition (clause 9.11.3.85), optional, IEI 16.
     pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Requested PEIPS assistance information (clause 9.11.3.80), optional, IEI 2A.
@@ -567,7 +567,7 @@ pub struct RegistrationRequest {
     /// Requested T3512 value (clause 9.11.2.5), optional, IEI 3B.
     pub requested_t3512_value: Option<nas_common::GprsTimer3>,
     /// Unavailability information (clause 9.11.2.20), optional, IEI 3C.
-    pub unavailability_information: Option<Octets>,
+    pub unavailability_information: Option<nas_common::structured::UnavailabilityInformation>,
     /// Non-3GPP path switching information (clause 9.11.3.102), optional, IEI 3F.
     pub non_tgpp_path_switching_information:
         Option<nas_common::records::Non3gppPathSwitchingInformation>,
@@ -1423,7 +1423,7 @@ pub struct RegistrationAccept {
     /// Equivalent SNPNs (clause 9.11.3.92), optional, IEI 3D.
     pub equivalent_snpns: Option<nas_5gs_ie::SnpnList>,
     /// NID (clause 9.11.3.79), optional, IEI 32.
-    pub nid: Option<Octets>,
+    pub nid: Option<nas_5gs_ie::Nid>,
     /// Registration accept type 6 IE container (clause 9.11.3.98), optional, IEI 7D.
     pub registration_accept_type_6_ie_container: Option<Octets>,
     /// RAN timing synchronization (clause 9.11.3.95), optional, IEI 4B.
@@ -1435,13 +1435,14 @@ pub struct RegistrationAccept {
     /// S-NSSAI time validity information (clause 9.11.3.101), optional, IEI 5B.
     pub s_nssai_time_validity_information: Option<Octets>,
     /// Unavailability configuration (clause 9.11.2.21), optional, IEI 3C.
-    pub unavailability_configuration: Option<Octets>,
+    pub unavailability_configuration: Option<nas_common::structured::UnavailabilityConfiguration>,
     /// Feature authorization indication (clause 9.11.3.105), optional, IEI 5C.
-    pub feature_authorization_indication: Option<Octets>,
+    pub feature_authorization_indication: Option<nas_5gs_ie::FeatureAuthorizationIndication>,
     /// On-demand NSSAI (clause 9.11.3.108), optional, IEI 61.
     pub on_demand_nssai: Option<Octets>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// Negotiated LP-WUSPS assistance information (clause 9.11.3.111), optional, IEI 64.
     pub negotiated_lp_wusps_assistance_information:
         Option<nas_common::records::PagingAssistanceInformation>,
@@ -2545,7 +2546,8 @@ pub struct RegistrationReject {
     /// Extended 5GMM cause (clause 9.11.3.109), optional, IEI 62.
     pub extended_fivegmm_cause: Option<nas_common::small::Extended5gmmCause>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3293,7 +3295,7 @@ pub struct DeregistrationRequestFromUe {
     /// 5GS mobile identity (clause 9.11.3.4), mandatory.
     pub fivegs_mobile_identity: nas_5gs_ie::FivegsMobileIdentity,
     /// Unavailability information (clause 9.11.2.20), optional, IEI 3C.
-    pub unavailability_information: Option<Octets>,
+    pub unavailability_information: Option<nas_common::structured::UnavailabilityInformation>,
     /// NAS message container (clause 9.11.3.33), optional, IEI 71.
     pub nas_message_container: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -3483,7 +3485,8 @@ pub struct DeregistrationRequestToUe {
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<3>>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -4177,7 +4180,8 @@ pub struct ServiceReject {
     pub forbidden_tai_for_the_list_of_fivegs_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<3>>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -4490,11 +4494,12 @@ pub struct ConfigurationUpdateCommand {
     /// Partially rejected NSSAI (clause 9.11.3.103), optional, IEI 7A.
     pub partially_rejected_nssai: Option<Octets>,
     /// Feature authorization indication (clause 9.11.3.105), optional, IEI 5C.
-    pub feature_authorization_indication: Option<Octets>,
+    pub feature_authorization_indication: Option<nas_5gs_ie::FeatureAuthorizationIndication>,
     /// On-demand NSSAI (clause 9.11.3.108), optional, IEI 61.
     pub on_demand_nssai: Option<Octets>,
     /// Access technology utilization control (clause 9.11.3.110), optional, IEI 63.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// Updated LP-WUSPS assistance information (clause 9.11.3.111), optional, IEI 64.
     pub updated_lp_wusps_assistance_information:
         Option<nas_common::records::PagingAssistanceInformation>,
@@ -5574,7 +5579,7 @@ pub struct SecurityModeCommand {
     /// Replayed S1 UE security capabilities (clause 9.11.3.48A), optional, IEI 19.
     pub replayed_s1_ue_security_capabilities: Option<nas_5gs_ie::S1UeSecurityCapability>,
     /// AUN3 device security key (clause 9.11.3.107), optional, IEI 55.
-    pub aun3_device_security_key: Option<Octets>,
+    pub aun3_device_security_key: Option<nas_5gs_ie::Aun3DeviceSecurityKey>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

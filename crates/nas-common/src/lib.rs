@@ -20,6 +20,7 @@ pub mod pco;
 pub mod plmn;
 pub mod records;
 pub mod small;
+pub mod structured;
 pub mod tai;
 pub mod tft;
 pub mod timer;

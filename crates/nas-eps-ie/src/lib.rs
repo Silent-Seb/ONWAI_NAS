@@ -7,6 +7,7 @@ mod macros;
 
 pub mod capability;
 pub mod cause;
+pub mod extra;
 pub mod identity;
 pub mod mobility;
 pub mod security;
@@ -14,6 +15,7 @@ pub mod session;
 
 pub use capability::*;
 pub use cause::{EmmCause, EsmCause};
+pub use extra::*;
 pub use identity::*;
 pub use mobility::*;
 pub use security::*;

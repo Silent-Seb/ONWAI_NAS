@@ -219,7 +219,7 @@ pub struct ActivateDedicatedEpsBearerContextRequest {
     /// TFT (clause 9.9.4.16), mandatory.
     pub tft: nas_common::tft::Tft,
     /// Transaction identifier (clause 9.9.4.17), optional, IEI 5D.
-    pub transaction_identifier: Option<Octets>,
+    pub transaction_identifier: Option<nas_eps_ie::TransactionIdentifier>,
     /// Negotiated QoS (clause 9.9.4.12), optional, IEI 30.
     pub negotiated_qos: Option<Octets>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
@@ -237,9 +237,9 @@ pub struct ActivateDedicatedEpsBearerContextRequest {
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
-    pub extended_eps_qos: Option<Octets>,
+    pub extended_eps_qos: Option<nas_eps_ie::ExtendedQos>,
     /// Extended EPS QoS 2 (clause 9.9.4.31), optional, IEI 5E.
-    pub extended_eps_qos_2: Option<Octets>,
+    pub extended_eps_qos_2: Option<nas_eps_ie::ExtendedQos>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -684,7 +684,7 @@ pub struct ActivateDefaultEpsBearerContextRequest {
     /// PDN address (clause 9.9.4.9), mandatory.
     pub pdn_address: nas_eps_ie::PdnAddress,
     /// Transaction identifier (clause 9.9.4.17), optional, IEI 5D.
-    pub transaction_identifier: Option<Octets>,
+    pub transaction_identifier: Option<nas_eps_ie::TransactionIdentifier>,
     /// Negotiated QoS (clause 9.9.4.12), optional, IEI 30.
     pub negotiated_qos: Option<Octets>,
     /// Negotiated LLC SAPI (clause 9.9.4.7), optional, IEI 32.
@@ -706,7 +706,8 @@ pub struct ActivateDefaultEpsBearerContextRequest {
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
-    pub header_compression_configuration: Option<Octets>,
+    pub header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Control plane only indication (clause 9.9.4.23), optional, IEI 9-.
     pub control_plane_only_indication: Option<nas_common::records::ControlPlaneOnlyIndication>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
@@ -1201,7 +1202,7 @@ pub struct BearerResourceAllocationRequest {
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
-    pub extended_eps_qos: Option<Octets>,
+    pub extended_eps_qos: Option<nas_eps_ie::ExtendedQos>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -1536,11 +1537,12 @@ pub struct BearerResourceModificationRequest {
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
-    pub header_compression_configuration: Option<Octets>,
+    pub header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
-    pub extended_eps_qos: Option<Octets>,
+    pub extended_eps_qos: Option<nas_eps_ie::ExtendedQos>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2432,13 +2434,14 @@ pub struct ModifyEpsBearerContextRequest {
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
-    pub header_compression_configuration: Option<Octets>,
+    pub header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToUe>,
     /// Extended APN-AMBR (clause 9.9.4.29), optional, IEI 5F.
     pub extended_apn_ambr: Option<nas_eps_ie::ExtendedApnAmbr>,
     /// Extended EPS QoS (clause 9.9.4.30), optional, IEI 5C.
-    pub extended_eps_qos: Option<Octets>,
+    pub extended_eps_qos: Option<nas_eps_ie::ExtendedQos>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -2909,7 +2912,8 @@ pub struct PdnConnectivityRequest {
     /// NBIFOM container (clause 9.9.4.19), optional, IEI 33.
     pub nbifom_container: Option<Octets>,
     /// Header compression configuration (clause 9.9.4.22), optional, IEI 66.
-    pub header_compression_configuration: Option<Octets>,
+    pub header_compression_configuration:
+        Option<nas_common::structured::HeaderCompressionConfiguration>,
     /// Extended protocol configuration options (clause 9.9.4.26), optional, IEI 7B.
     pub extended_protocol_configuration_options: Option<nas_common::PcoToNetwork>,
     /// Elements that were received and not used; written back after the others.
@@ -3296,7 +3300,7 @@ pub struct RemoteUeReport {
     /// Remote UE Context Disconnected (clause 9.9.4.20), optional, IEI 7A.
     pub remote_ue_context_disconnected: Option<Octets>,
     /// ProSe Key Management Function address (clause 9.9.4.21), optional, IEI 6F.
-    pub prose_key_management_function_address: Option<Octets>,
+    pub prose_key_management_function_address: Option<nas_eps_ie::PkmfAddress>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }

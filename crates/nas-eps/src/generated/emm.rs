@@ -75,9 +75,10 @@ pub struct AttachAccept {
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<2>>,
     /// Unavailability configuration (clause 9.9.3.70), optional, IEI 1F.
-    pub unavailability_configuration: Option<Octets>,
+    pub unavailability_configuration: Option<nas_common::structured::UnavailabilityConfiguration>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Disaster roaming wait range (clause 9.9.3.75), optional, IEI 22.
@@ -87,7 +88,7 @@ pub struct AttachAccept {
     /// List of PLMNs to be used in disaster condition (clause 9.9.3.76), optional, IEI 25.
     pub list_of_plmns_to_be_used_in_disaster_condition: Option<nas_common::info::PlmnList>,
     /// MO-SMS2ERC configuration (clause 9.9.3.78), optional, IEI 26.
-    pub mo_sms2erc_configuration: Option<Octets>,
+    pub mo_sms2erc_configuration: Option<nas_common::structured::EmergencySmsNumber>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -806,7 +807,8 @@ pub struct AttachReject {
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Elements that were received and not used; written back after the others.
@@ -1031,7 +1033,7 @@ pub struct AttachRequest {
     /// Mobile station classmark 3 (clause 9.9.2.5), optional, IEI 20.
     pub mobile_station_classmark_3: Option<Octets>,
     /// Supported Codecs (clause 9.9.2.10), optional, IEI 40.
-    pub supported_codecs: Option<Octets>,
+    pub supported_codecs: Option<nas_common::structured::SupportedCodecList>,
     /// Additional update type (clause 9.9.3.0B), optional, IEI F-.
     pub additional_update_type: Option<nas_eps_ie::AdditionalUpdateType>,
     /// Voice domain preference and UE's usage setting (clause 9.9.3.44), optional, IEI 5D.
@@ -1057,7 +1059,7 @@ pub struct AttachRequest {
     /// Additional information requested (clause 9.9.3.55), optional, IEI 17.
     pub additional_information_requested: Option<nas_common::small::AdditionalInformationRequested>,
     /// N1 UE network capability (clause 9.9.3.57), optional, IEI 32.
-    pub n1_ue_network_capability: Option<Octets>,
+    pub n1_ue_network_capability: Option<nas_eps_ie::N1UeNetworkCapability>,
     /// UE radio capability ID availability (clause 9.9.3.58), optional, IEI 34.
     pub ue_radio_capability_id_availability: Option<nas_eps_ie::RadioCapabilityIdAvailability>,
     /// Requested WUS assistance information (clause 9.9.3.62), optional, IEI 35.
@@ -1896,7 +1898,7 @@ pub struct CsServiceNotification {
     /// Paging identity (clause 9.9.3.25A), mandatory.
     pub paging_identity: nas_common::records::PagingIdentity,
     /// CLI (clause 9.9.3.38), optional, IEI 60.
-    pub cli: Option<Octets>,
+    pub cli: Option<nas_common::structured::CallingPartyNumber>,
     /// SS Code (clause 9.9.3.39), optional, IEI 61.
     pub ss_code: Option<nas_common::records::SsCode>,
     /// LCS indicator (clause 9.9.3.40), optional, IEI 62.
@@ -2209,7 +2211,8 @@ pub struct DetachRequestToUe {
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
@@ -2830,7 +2833,8 @@ pub struct GutiReallocationCommand {
     /// UE radio capability ID deletion indication (clause 9.9.3.61), optional, IEI B-.
     pub ue_radio_capability_id_deletion_indication: Option<nas_5gs_ie::RadioCapabilityIdDeletion>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -3553,7 +3557,8 @@ pub struct ServiceReject {
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
@@ -3826,9 +3831,10 @@ pub struct TrackingAreaUpdateAccept {
     /// Maximum time offset (clause 9.9.3.16B), optional, IEI 39.
     pub maximum_time_offset: Option<nas_common::GprsTimer3>,
     /// Unavailability configuration (clause 9.9.3.70), optional, IEI 1F.
-    pub unavailability_configuration: Option<Octets>,
+    pub unavailability_configuration: Option<nas_common::structured::UnavailabilityConfiguration>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Disaster roaming wait range (clause 9.9.3.75), optional, IEI 22.
@@ -3836,9 +3842,9 @@ pub struct TrackingAreaUpdateAccept {
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
     pub disaster_return_wait_range: Option<nas_5gs_ie::RegistrationWaitRange>,
     /// List of PLMNs to be used in disaster condition (clause 9.3.3.76), optional, IEI 25.
-    pub list_of_plmns_to_be_used_in_disaster_condition: Option<Octets>,
+    pub list_of_plmns_to_be_used_in_disaster_condition: Option<nas_common::info::PlmnList>,
     /// MO-SMS2ERC configuration (clause 9.9.3.78), optional, IEI 26.
-    pub mo_sms2erc_configuration: Option<Octets>,
+    pub mo_sms2erc_configuration: Option<nas_common::structured::EmergencySmsNumber>,
     /// Elements that were received and not used; written back after the others.
     pub extra: Vec<RawIe>,
 }
@@ -4582,7 +4588,8 @@ pub struct TrackingAreaUpdateReject {
     pub forbidden_tai_for_the_list_of_forbidden_tracking_areas_for_regional_provision_of_service:
         Option<nas_common::tai::TaiList<2>>,
     /// Access technology utilization control (clause 9.9.3.3A), optional, IEI 20.
-    pub access_technology_utilization_control: Option<Octets>,
+    pub access_technology_utilization_control:
+        Option<nas_common::structured::AccessTechnologyUtilizationControl>,
     /// S&F satellite operation parameters (clause 9.9.3.73), optional, IEI 21.
     pub s_f_satellite_operation_parameters: Option<Octets>,
     /// Disaster return wait range (clause 9.9.3.75), optional, IEI 24.
@@ -4803,7 +4810,7 @@ pub struct TrackingAreaUpdateRequest {
     /// Mobile station classmark 3 (clause 9.9.2.5), optional, IEI 20.
     pub mobile_station_classmark_3: Option<Octets>,
     /// Supported Codecs (clause 9.9.2.10), optional, IEI 40.
-    pub supported_codecs: Option<Octets>,
+    pub supported_codecs: Option<nas_common::structured::SupportedCodecList>,
     /// Additional update type (clause 9.9.3.0B), optional, IEI F-.
     pub additional_update_type: Option<nas_eps_ie::AdditionalUpdateType>,
     /// Voice domain preference and UE's usage setting (clause 9.9.3.44), optional, IEI 5D.
@@ -4829,7 +4836,7 @@ pub struct TrackingAreaUpdateRequest {
     /// Additional information requested (clause 9.9.3.55), optional, IEI 17.
     pub additional_information_requested: Option<nas_common::small::AdditionalInformationRequested>,
     /// N1 UE network capability (clause 9.9.3.57), optional, IEI 32.
-    pub n1_ue_network_capability: Option<Octets>,
+    pub n1_ue_network_capability: Option<nas_eps_ie::N1UeNetworkCapability>,
     /// UE radio capability ID availability (clause 9.9.3.58), optional, IEI 34.
     pub ue_radio_capability_id_availability: Option<nas_eps_ie::RadioCapabilityIdAvailability>,
     /// Requested WUS assistance information (clause 9.9.3.62), optional, IEI 35.
@@ -4844,7 +4851,7 @@ pub struct TrackingAreaUpdateRequest {
     /// Paging restriction (clause 9.9.3.66), optional, IEI 28.
     pub paging_restriction: Option<nas_common::small::PagingRestriction>,
     /// Unavailability information (clause 9.9.3.69), optional, IEI 30.
-    pub unavailability_information: Option<Octets>,
+    pub unavailability_information: Option<nas_common::structured::UnavailabilityInformation>,
     /// UE determined PLMN with disaster condition (clause 9.9.3.77), optional, IEI 26.
     pub ue_determined_plmn_with_disaster_condition: Option<nas_common::PlmnId>,
     /// Elements that were received and not used; written back after the others.

@@ -7,6 +7,7 @@ pub mod access;
 pub mod areas;
 pub mod capability;
 pub mod cause;
+pub mod extra;
 pub mod identity;
 pub mod indication;
 pub mod policy;
@@ -24,6 +25,7 @@ pub use capability::{
     FivegmmCapability, FivegsNetworkFeatureSupport, S1UeSecurityCapability, UeSecurityCapability,
 };
 pub use cause::{FivegmmCause, FivegsmCause};
+pub use extra::*;
 pub use identity::{FivegsIdentityType, FivegsMobileIdentity, Guti, STmsi, Suci};
 pub use indication::{
     ConfigurationUpdateIndication, NetworkSlicingIndication, NssaiInclusionMode, SmsIndication,
