@@ -527,7 +527,7 @@ pub struct RegistrationRequest {
     /// 5GS update type (clause 9.11.3.9A), optional, IEI 53.
     pub fivegs_update_type: Option<nas_5gs_ie::FivegsUpdateType>,
     /// Mobile station classmark 2 (clause 9.11.3.31C), optional, IEI 41.
-    pub mobile_station_classmark_2: Option<Octets>,
+    pub mobile_station_classmark_2: Option<nas_common::small::MobileStationClassmark2>,
     /// Supported codecs (clause 9.11.3.51A), optional, IEI 42.
     pub supported_codecs: Option<Octets>,
     /// NAS message container (clause 9.11.3.33), optional, IEI 71.

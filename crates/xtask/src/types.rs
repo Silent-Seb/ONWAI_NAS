@@ -147,7 +147,14 @@ pub fn rust_type(spec: &str, clause: &str, downlink: bool) -> &'static str {
         ("24301", "9.9.3.12") => "nas_eps_ie::EpsMobileIdentity",
         ("24301", "9.9.3.12A") => "nas_eps_ie::EpsNetworkFeatureSupport",
         ("24301", "9.9.3.13") => "nas_eps_ie::EpsUpdateResult",
+        ("24301", "9.9.2.4") | ("24501", "9.11.3.31C") => {
+            "nas_common::small::MobileStationClassmark2"
+        }
+        ("24301", "9.9.3.8") => "nas_eps_ie::DrxParameter",
         ("24301", "9.9.3.14") => "nas_eps_ie::EpsUpdateType",
+        ("24301", "9.9.3.20") => "nas_eps_ie::MsNetworkCapability",
+        ("24301", "9.9.3.20A") => "nas_eps_ie::MsNetworkFeatureSupport",
+        ("24301", "9.9.3.53") => "nas_eps_ie::UeAdditionalSecurityCapability",
         ("24301", "9.9.3.16") => "nas_common::GprsTimer",
         ("24301", "9.9.3.16A") => "nas_common::GprsTimer2",
         ("24301", "9.9.3.16B") => "nas_common::GprsTimer3",

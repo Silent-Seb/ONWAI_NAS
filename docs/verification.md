@@ -69,5 +69,6 @@ It showed two faults in `onwai-nas pcap`, both fixed:
 * NAS-PDUs in list items (`nAS-PDU`, for example the ATTACH ACCEPT in InitialContextSetupRequest, and `pDUSessionNAS-PDU` of NGAP)
   were not read. The 5G capture above has 10 NAS messages, not 9.
 
-Still carried as octets in this trace: DRX parameter, MS network capability, mobile station classmark 2, MS network feature support
-and UE additional security capability (apart from the message containers, which are decoded).
+The DRX parameter, MS network capability, mobile station classmark 2, MS network feature support and UE additional security
+capability of this trace were carried as octets at first; they are typed now, and the fields read from them match `tshark`. Only the
+message containers remain octets in the messages, and those are decoded.

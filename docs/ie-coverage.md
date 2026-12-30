@@ -4,7 +4,7 @@
 
 Elements without a typed codec are carried as `Octets` (their octets are kept and written back).
 
-## TS 24.501: 112 of 171 typed
+## TS 24.501: 113 of 171 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -63,7 +63,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.11.3.31 | MICO indication | `nas_5gs_ie::MicoIndication` |
 | 9.11.3.31A | MA PDU session information | `nas_5gs_ie::MaPduSessionInformation` |
 | 9.11.3.31B | Mapped NSSAI | `nas_5gs_ie::MappedNssai` |
-| 9.11.3.31C | Mobile station classmark 2 | - |
+| 9.11.3.31C | Mobile station classmark 2 | `nas_common::small::MobileStationClassmark2` |
 | 9.11.3.32 | NAS key set identifier | `nas_5gs_ie::NasKeySetIdentifier` |
 | 9.11.3.33 | NAS message container | - |
 | 9.11.3.34 | NAS security algorithms | `nas_5gs_ie::NasSecurityAlgorithms` |
@@ -180,7 +180,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | D.6.7 | UE policy network classmark | `nas_5gs_ie::UePolicyNetworkClassmark` |
 | D.6.8 | VPS URSP configuration | `nas_5gs_ie::VpsUrspConfiguration` |
 
-## TS 24.301: 77 of 131 typed
+## TS 24.301: 82 of 131 typed
 
 | Clause | Information element | Rust type |
 |---|---|---|
@@ -191,7 +191,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.2.10 | Supported Codec List | - |
 | 9.9.2.2 | Location area identification | `nas_eps_ie::LocationAreaIdentification` |
 | 9.9.2.3 | Mobile identity | `nas_eps_ie::MobileIdentity` |
-| 9.9.2.4 | Mobile station classmark 2 | - |
+| 9.9.2.4 | Mobile station classmark 2 | `nas_common::small::MobileStationClassmark2` |
 | 9.9.2.5 | Mobile station classmark 3 | - |
 | 9.9.2.8 | PLMN list | `nas_common::info::PlmnList` |
 | 9.9.3.0A | Additional update result | `nas_eps_ie::AdditionalUpdateResult` |
@@ -210,8 +210,8 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.17 | Identity type 2 | `nas_eps_ie::IdentityType2` |
 | 9.9.3.18 | IMEISV request | `nas_eps_ie::ImeisvRequest` |
 | 9.9.3.2 | Authentication parameter AUTN | `nas_eps_ie::Autn` |
-| 9.9.3.20 | MS network capability | - |
-| 9.9.3.20A | MS network feature support | - |
+| 9.9.3.20 | MS network capability | `nas_eps_ie::MsNetworkCapability` |
+| 9.9.3.20A | MS network feature support | `nas_eps_ie::MsNetworkFeatureSupport` |
 | 9.9.3.21 | NAS key set identifier | `nas_eps_ie::NasKeySetIdentifier` |
 | 9.9.3.22 | NAS message container | - |
 | 9.9.3.23 | NAS security algorithms | `nas_eps_ie::NasSecurityAlgorithms` |
@@ -253,7 +253,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.50 | HashMME | `nas_common::small::HashMme` |
 | 9.9.3.51 | Replayed NAS message container | - |
 | 9.9.3.52 | Network policy | - |
-| 9.9.3.53 | UE additional security capability | - |
+| 9.9.3.53 | UE additional security capability | `nas_eps_ie::UeAdditionalSecurityCapability` |
 | 9.9.3.54 | UE status | - |
 | 9.9.3.55 | Additional information requested | `nas_common::small::AdditionalInformationRequested` |
 | 9.9.3.56 | Ciphering key data | - |
@@ -279,7 +279,7 @@ Elements without a typed codec are carried as `Octets` (their octets are kept an
 | 9.9.3.76 | List of PLMNs to be used in disaster condition | `nas_common::info::PlmnList` |
 | 9.9.3.77 | PLMN identity | `nas_common::PlmnId` |
 | 9.9.3.78 | MO-SMS2ERC configuration | - |
-| 9.9.3.8 | DRX parameter | - |
+| 9.9.3.8 | DRX parameter | `nas_eps_ie::DrxParameter` |
 | 9.9.3.9 | EMM cause | `nas_eps_ie::EmmCause` |
 | 9.9.4.1 | Access point name | `nas_common::Apn` |
 | 9.9.4.10 | PDN type | `nas_eps_ie::PdnType` |

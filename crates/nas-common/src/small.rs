@@ -228,6 +228,38 @@ impl IeValue for PagingRestriction {
     }
 }
 
+bits_ie!(
+    /// Mobile station classmark 2 (TS 24.008 clause 10.5.1.6, figure 10.5.6): three octets, used by EPS and 5GS NAS.
+    MobileStationClassmark2, {
+        ES_IND = (0, 5) => "controlled early classmark sending",
+        A5_1_NOT_AVAILABLE = (0, 4) => "A5/1 not available",
+        PS_CAPABILITY = (1, 7) => "pseudo-synchronization",
+        SM_CAPABILITY = (1, 4) => "mobile terminated point to point SMS",
+        VBS = (1, 3) => "VBS notification reception",
+        VGCS = (1, 2) => "VGCS notification reception",
+        FC = (1, 1) => "frequency capability",
+        CM3 = (2, 8) => "options in classmark 3",
+        LCS_VA = (2, 6) => "location request notification",
+        UCS2 = (2, 5) => "no preference for the default alphabet over UCS2",
+        SOLSA = (2, 4) => "SoLSA",
+        CMSP = (2, 3) => "network initiated MO CM connection request",
+        A5_3 = (2, 2) => "A5/3",
+        A5_2 = (2, 1) => "A5/2",
+    }
+);
+
+impl MobileStationClassmark2 {
+    /// Revision level, bits 7 and 6 of the first octet: 2 is R99 or later.
+    pub fn revision_level(&self) -> Option<u8> {
+        self.0.first().map(|o| o >> 5 & 0b11)
+    }
+
+    /// RF power capability, bits 3 to 1 of the first octet: 0 is class 1, 7 is irrelevant.
+    pub fn rf_power_capability(&self) -> Option<u8> {
+        self.0.first().map(|o| o & 0b111)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -238,5 +270,32 @@ mod tests {
         let v = UeRadioCapabilityId::decode(&[0x21, 0xF3]).unwrap();
         assert_eq!(v.0, [1, 2, 3]);
         assert_eq!(v.to_value().unwrap(), [0x21, 0xF3]);
+    }
+}
+
+#[cfg(test)]
+mod classmark_tests {
+    use super::*;
+
+    #[test]
+    fn mobile_station_classmark_2() {
+        // figure 10.5.6: revision R99, ES IND, RF class 4; SS screening 1, SM capability; CM3, LCS VA, A5/3
+        let octets = [0x53, 0x18, 0xA2];
+        let v = MobileStationClassmark2::decode(&octets).unwrap();
+        assert_eq!(
+            (v.revision_level(), v.rf_power_capability()),
+            (Some(2), Some(3))
+        );
+        assert!(
+            v.has(MobileStationClassmark2::ES_IND)
+                && !v.has(MobileStationClassmark2::A5_1_NOT_AVAILABLE)
+        );
+        assert!(
+            v.has(MobileStationClassmark2::SM_CAPABILITY) && v.has(MobileStationClassmark2::CM3)
+        );
+        assert!(v.has(MobileStationClassmark2::LCS_VA) && v.has(MobileStationClassmark2::A5_3));
+        let mut w = Writer::new();
+        v.encode(&mut w).unwrap();
+        assert_eq!(w.into_vec(), octets);
     }
 }

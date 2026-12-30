@@ -1018,15 +1018,15 @@ pub struct AttachRequest {
     /// Last visited registered TAI (clause 9.9.3.32), optional, IEI 52.
     pub last_visited_registered_tai: Option<nas_common::tai::TaiEps>,
     /// DRX parameter (clause 9.9.3.8), optional, IEI 5C.
-    pub drx_parameter: Option<Octets>,
+    pub drx_parameter: Option<nas_eps_ie::DrxParameter>,
     /// MS network capability (clause 9.9.3.20), optional, IEI 31.
-    pub ms_network_capability: Option<Octets>,
+    pub ms_network_capability: Option<nas_eps_ie::MsNetworkCapability>,
     /// Old location area identification (clause 9.9.2.2), optional, IEI 13.
     pub old_location_area_identification: Option<nas_eps_ie::LocationAreaIdentification>,
     /// TMSI status (clause 9.9.3.31), optional, IEI 9-.
     pub tmsi_status: Option<nas_eps_ie::TmsiStatus>,
     /// Mobile station classmark 2 (clause 9.9.2.4), optional, IEI 11.
-    pub mobile_station_classmark_2: Option<Octets>,
+    pub mobile_station_classmark_2: Option<nas_common::small::MobileStationClassmark2>,
     /// Mobile station classmark 3 (clause 9.9.2.5), optional, IEI 20.
     pub mobile_station_classmark_3: Option<Octets>,
     /// Supported Codecs (clause 9.9.2.10), optional, IEI 40.
@@ -1040,7 +1040,7 @@ pub struct AttachRequest {
     /// Old GUTI type (clause 9.9.3.45), optional, IEI E-.
     pub old_guti_type: Option<nas_eps_ie::GutiType>,
     /// MS network feature support (clause 9.9.3.20A), optional, IEI C-.
-    pub ms_network_feature_support: Option<Octets>,
+    pub ms_network_feature_support: Option<nas_eps_ie::MsNetworkFeatureSupport>,
     /// TMSI based NRI container (clause 9.9.3.24A), optional, IEI 10.
     pub tmsi_based_nri_container: Option<Octets>,
     /// T3324 value (clause 9.9.3.16A), optional, IEI 6A.
@@ -1050,7 +1050,7 @@ pub struct AttachRequest {
     /// Extended DRX parameters (clause 9.9.3.46), optional, IEI 6E.
     pub extended_drx_parameters: Option<nas_common::info::ExtendedDrxParameters>,
     /// UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
-    pub ue_additional_security_capability: Option<Octets>,
+    pub ue_additional_security_capability: Option<nas_eps_ie::UeAdditionalSecurityCapability>,
     /// UE status (clause 9.9.3.54), optional, IEI 6D.
     pub ue_status: Option<Octets>,
     /// Additional information requested (clause 9.9.3.55), optional, IEI 17.
@@ -3144,7 +3144,8 @@ pub struct SecurityModeCommand {
     /// HashMME (clause 9.9.3.50), optional, IEI 4F.
     pub hashmme: Option<nas_common::small::HashMme>,
     /// Replayed UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
-    pub replayed_ue_additional_security_capability: Option<Octets>,
+    pub replayed_ue_additional_security_capability:
+        Option<nas_eps_ie::UeAdditionalSecurityCapability>,
     /// UE radio capability ID request (clause 9.9.3.59), optional, IEI 37.
     pub ue_radio_capability_id_request: Option<Octets>,
     /// UE coarse location information request (clause 9.9.3.71), optional, IEI D-.
@@ -4781,19 +4782,19 @@ pub struct TrackingAreaUpdateRequest {
     /// Last visited registered TAI (clause 9.9.3.32), optional, IEI 52.
     pub last_visited_registered_tai: Option<nas_common::tai::TaiEps>,
     /// DRX parameter (clause 9.9.3.8), optional, IEI 5C.
-    pub drx_parameter: Option<Octets>,
+    pub drx_parameter: Option<nas_eps_ie::DrxParameter>,
     /// UE radio capability information update needed (clause 9.9.3.35), optional, IEI A-.
     pub ue_radio_capability_information_update_needed: Option<Octets>,
     /// EPS bearer context status (clause 9.9.2.1), optional, IEI 57.
     pub eps_bearer_context_status: Option<nas_eps_ie::EpsBearerContextStatus>,
     /// MS network capability (clause 9.9.3.20), optional, IEI 31.
-    pub ms_network_capability: Option<Octets>,
+    pub ms_network_capability: Option<nas_eps_ie::MsNetworkCapability>,
     /// Old location area identification (clause 9.9.2.2), optional, IEI 13.
     pub old_location_area_identification: Option<nas_eps_ie::LocationAreaIdentification>,
     /// TMSI status (clause 9.9.3.31), optional, IEI 9-.
     pub tmsi_status: Option<nas_eps_ie::TmsiStatus>,
     /// Mobile station classmark 2 (clause 9.9.2.4), optional, IEI 11.
-    pub mobile_station_classmark_2: Option<Octets>,
+    pub mobile_station_classmark_2: Option<nas_common::small::MobileStationClassmark2>,
     /// Mobile station classmark 3 (clause 9.9.2.5), optional, IEI 20.
     pub mobile_station_classmark_3: Option<Octets>,
     /// Supported Codecs (clause 9.9.2.10), optional, IEI 40.
@@ -4807,7 +4808,7 @@ pub struct TrackingAreaUpdateRequest {
     /// Device properties (clause 9.9.2.0A), optional, IEI D-.
     pub device_properties: Option<Octets>,
     /// MS network feature support (clause 9.9.3.20A), optional, IEI C-.
-    pub ms_network_feature_support: Option<Octets>,
+    pub ms_network_feature_support: Option<nas_eps_ie::MsNetworkFeatureSupport>,
     /// TMSI based NRI container (clause 9.9.3.24A), optional, IEI 10.
     pub tmsi_based_nri_container: Option<Octets>,
     /// T3324 value (clause 9.9.3.16), optional, IEI 6A.
@@ -4817,7 +4818,7 @@ pub struct TrackingAreaUpdateRequest {
     /// Extended DRX parameters (clause 9.9.3.46), optional, IEI 6E.
     pub extended_drx_parameters: Option<nas_common::info::ExtendedDrxParameters>,
     /// UE additional security capability (clause 9.9.3.53), optional, IEI 6F.
-    pub ue_additional_security_capability: Option<Octets>,
+    pub ue_additional_security_capability: Option<nas_eps_ie::UeAdditionalSecurityCapability>,
     /// UE status (clause 9.9.3.54), optional, IEI 6D.
     pub ue_status: Option<Octets>,
     /// Additional information requested (clause 9.9.3.55), optional, IEI 17.
