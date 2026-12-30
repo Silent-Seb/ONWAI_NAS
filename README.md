@@ -173,7 +173,7 @@ onwai-nas pcap capture.pcap                # NAS messages of an NGAP or S1AP cap
 
 - No state: nothing checks that a message fits the procedure in progress.
 - Containers not listed above (LPP, location, supplementary services, ANDSP, V2X, ProSe, A2X, ranging) are octets.
-- No 4G capture and no second implementation have been compared yet ([`docs/verification.md`](docs/verification.md)).
+- One 4G attach trace has been compared, and no second implementation ([`docs/verification.md`](docs/verification.md)).
 
 ## Building and testing
 
@@ -217,5 +217,5 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **16. `nas-tool` CLI and pcap decoding**: `onwai-nas decode | check | pcap` (`pcap` runs `tshark` for the lower layers).
   There is no `encode` command: the library has no text form of a message to read.
 - [ ] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.
-  Done: Wireshark and a 5G capture ([`docs/verification.md`](docs/verification.md)). Open: a second implementation, a 4G capture.
+  Done: Wireshark and a 5G capture ([`docs/verification.md`](docs/verification.md)). A private 4G attach trace. Open: a second implementation, more 4G traces.
 - [x] **18. Hardening and housekeeping**: property tests, fuzz targets, README examples checked by CI, documentation.

@@ -162,8 +162,12 @@ mod tests {
 
     #[test]
     fn capture_lines() {
-        let m = capture::parse_line("4\t50000\t38412\t7e004179,7e005e\t").unwrap();
+        // NGAP UplinkNASTransport with two NAS-PDUs
+        let m = capture::parse_line("4\t\t46\t\t\t7e004179,7e005e\t\t").unwrap();
         assert_eq!(m.len(), 2);
         assert_eq!((m[0].frame, m[0].direction), (4, Direction::Uplink));
+        // S1AP InitialContextSetupRequest: the NAS-PDU of a list item goes to the UE
+        let m = capture::parse_line("34\t9\t\t\t0742\t\t\t").unwrap();
+        assert_eq!((m.len(), m[0].direction), (1, Direction::Downlink));
     }
 }

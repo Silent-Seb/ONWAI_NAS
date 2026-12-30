@@ -32,9 +32,8 @@ Run of 2026-12-30 with TShark 4.6.9:
 
 ## Against a capture
 
-A capture of a 5G registration with PDU session establishment (N2, SCTP and NGAP) decodes completely with `onwai-nas pcap`: nine
-NAS messages, with the messages inside the protected ones (null ciphering), and no unknown element left over. There is no 4G
-capture yet.
+A capture of a 5G registration with PDU session establishment (N2, SCTP and NGAP) decodes completely with `onwai-nas pcap`, with
+the messages inside the protected ones (null ciphering) and no unknown element left over. The 4G traces are described below.
 
 ## Not done
 
@@ -56,3 +55,19 @@ payloads were taken out and given to `onwai-nas decode`, and the files were diss
 
 The 5GS REGISTRATION REQUEST among them is rejected too (mobile identity length 2816). The paging and the RRC messages are not NAS;
 several of the LTE RRC frames are malformed as well, including the ones meant to carry `dedicatedInfoNAS`.
+
+## Private 4G capture (2026-12-30)
+
+An S1AP capture of one attach, default bearer and detach (not committed, no payloads or identities recorded here). All 12 NAS
+messages decode with no receive findings and no element left over, each re-encodes to the same octets (for protected messages: the
+body, read with the null cipher), and the ESM messages inside them decode. Selected algorithms, GUTI, TAI, EPS bearer identity, PTI,
+QCI and PDN address match `tshark`. Message integrity was not checked: the keys are not known.
+
+It showed two faults in `onwai-nas pcap`, both fixed:
+
+* the direction came from the SCTP port, and here both ends use 36412; it now comes from the S1AP or NGAP procedure code;
+* NAS-PDUs in list items (`nAS-PDU`, for example the ATTACH ACCEPT in InitialContextSetupRequest, and `pDUSessionNAS-PDU` of NGAP)
+  were not read. The 5G capture above has 10 NAS messages, not 9.
+
+Still carried as octets in this trace: DRX parameter, MS network capability, mobile station classmark 2, MS network feature support
+and UE additional security capability (apart from the message containers, which are decoded).
