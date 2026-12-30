@@ -57,6 +57,50 @@ Where TShark and this library differ, the specification text was read again and 
 A clean dissection shows that the layouts agree for the sample values, which are small; it does not cover every branch of an
 element.
 
+## Against a second implementation (2026-12-30)
+
+An independent implementation in Python was run as a black box on octets encoded by this library. It was kept outside the
+repository, and nothing was copied from it. Its message and element definitions are mostly of Release 16 for 5GS and Release 13
+for EPS, so it says nothing about what came later. The harness was temporary.
+
+**No defect was found in this library.**
+
+| what | result |
+|---|---|
+| 22 NAS messages of the two captures (5G, and the private 4G one) | all parse and re-encode to the same octets |
+| 118 generated messages with all their elements, embedded containers not opened | 88 the same; 30 hold elements it does not know, and differ by those |
+| 285 typed elements, one at a time, one sample value each | 185 decoded to a structure that re-encodes the same; 52 unknown to it; 18 it keeps as octets; 13 half octets not inspected; 10 it cannot decode (below); 7 not placed in a message |
+| the UE policy delivery elements of Annex D (6 of the 7 just named) | the same |
+| named flags of the capability and feature maps, one bit at a time | the same field wherever it names one |
+| SMS through CP, RP and TPDU, supplementary services REGISTER, URSP, TSN port management | the vectors of this library decode to the same fields, except as listed |
+
+Where the two differ, the figure of the specification was read again and the library kept:
+
+| element | the other implementation | specification |
+|---|---|---|
+| LADN information | no length octets in an entry | DNN and TAI list each with a length (TS 24.501 clause 9.11.3.30) |
+| NSAG information | two octets of length in an entry | one (clause 9.11.3.87) |
+| NSSRG information | the entry length leaves out the S-NSSAI length octet | it counts it (clause 9.11.3.82) |
+| Remote UE context list, 5GS | no three spare bits before the address indicators | figure 9.11.4.29.2 |
+| Remote UE context list, EPS | no port behind the IPv4 address | TS 24.301 clause 9.9.4.20 |
+| Requested MBS container | other codes for the session ID type | 01 is the TMGI (clause 9.11.4.30) |
+| Ciphering key data | seven octets of start time, four of duration | five and two (clause 9.11.3.18C) |
+| URSP location criteria | no length octet | figure 5.2.5 of TS 24.526 |
+| ATSSS rule | no rule ID and operation | figure 6.1.3.2-2 of TS 24.193 |
+| TSN port update result | two octets of length in an entry | one (TS 24.539 clause 9.5) |
+
+The received MBS container and the header compression configuration (5GS and EPS) fail in it too; for the latter the value is
+the three octets that are the minimum of the specification. One label differs: its 5G network feature support calls bit 5 of
+octet 4 by the name of bit 7; table 9.11.3.5.1 agrees with this library.
+
+Of the points TShark disputed above, the CIoT small data container, the SS code and the relay key request decode here as this
+library has them.
+
+This comparison is weaker than it looks in two places. Re-encoding the same octets shows that the lengths and the structure
+agree, not that each field means the same. The sample values are small, so optional branches inside an element are mostly not
+taken. ANDSP, the geographical shapes and the elements of Release 17 and later that TShark could not check either (N3QAI, delay
+budget, URSP rule enforcement reports, protocol description) remain checked only by this library's own vectors.
+
 ## Against a capture
 
 A capture of a 5G registration with PDU session establishment (N2, SCTP and NGAP) decodes completely with `onwai-nas pcap`, with
@@ -64,7 +108,7 @@ the messages inside the protected ones (null ciphering) and no unknown element l
 
 ## Not done
 
-- No comparison with a second independent implementation.
+- No second implementation for ANDSP, the geographical shapes and most additions of Release 17 and later.
 - No interoperability test against a live network function.
 
 ## Hand-supplied 4G captures (2026-12-30)
