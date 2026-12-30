@@ -26,3 +26,15 @@ proptest! {
         }
     }
 }
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(4096))]
+
+    #[test]
+    fn arbitrary_shapes(octets in prop::collection::vec(any::<u8>(), 0..100)) {
+        if let Ok(shape) = nas_containers::geo::Shape::decode(&octets) {
+            let written = shape.encode().unwrap();
+            prop_assert_eq!(nas_containers::geo::Shape::decode(&written).unwrap(), shape);
+        }
+    }
+}
