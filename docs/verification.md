@@ -143,3 +143,28 @@ It showed two faults in `onwai-nas pcap`, both fixed:
 The DRX parameter, MS network capability, mobile station classmark 2, MS network feature support and UE additional security
 capability of this trace were carried as octets at first; they are typed now, and the fields read from them match `tshark`. Only the
 message containers remain octets in the messages, and those are decoded.
+
+## End-to-end traces of an open-source core (2026-12-31)
+
+17 captures (not committed) of the end-to-end tests of an open-source 4G/5G core, in which its own code plays the UE, the base
+station and the network: registration, attach, handover, CS fallback, VoLTE, VoNR, slicing, session transfer and error cases.
+6425 NAS PDUs, from NGAP, S1AP and the service based interfaces, with the null cipher. Agreement shows interoperability with one
+implementation, not conformance.
+
+* Every message decodes, and those inside it (containers, initial NAS message containers); each re-encodes to the same octets.
+* Where `tshark` 4.6.9 (null deciphering on) reports a message type, it is the same. It reports none for the short SERVICE REQUEST.
+* Message integrity was not checked.
+
+The traces showed two faults, both fixed:
+
+* a 5GSM request that the AMF did not forward comes back in a DL NAS TRANSPORT with a 5GMM cause (TS 24.501 clause 5.4.5.3.1);
+  `nested` read it as a downlink message and failed. It is now read as the uplink message it is;
+* an EXTENDED SERVICE REQUEST for mobile terminating CS or 1xCS fallback without a CSFB response was rejected with #100. TS 24.301
+  clause 8.2.15.2 allows the element only with that service type and has the UE leave it out for 1xCS fallback.
+
+The receive rules refuse or ignore some other messages of these traces. In the cases looked at, the sender uses an unassigned or
+reserved PDU session identity, PTI or EPS bearer identity, which the error tests among them do on purpose.
+
+In the private captures, one optional element of one message does not follow the figure (an IMEISV without the end mark). It is
+ignored and kept, but written back after the other elements, so that message does not re-encode to the same octets (see
+[`open-items.md`](open-items.md)).

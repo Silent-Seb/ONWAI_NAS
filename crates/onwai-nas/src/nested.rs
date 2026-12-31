@@ -11,6 +11,9 @@ use nas_eps::Body as BodyEps;
 
 use crate::{Direction, Error, Pdu, decode};
 
+/// The IEI of the 5GMM cause in an entry of a "multiple payloads" container (clause 9.11.3.39).
+const IEI_5GMM_CAUSE: u8 = 0x58;
+
 /// A message found inside another.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Nested {
@@ -33,15 +36,23 @@ fn upds(place: &'static str, bytes: &[u8], direction: Direction) -> Nested {
     Nested { place, message }
 }
 
+/// `returned` says that a 5GMM cause came with the payload: the AMF then sends back to the UE the 5GSM message it did not forward
+/// (TS 24.501 clause 5.4.5.3.1 cases e to i1), so that message is an uplink one inside a downlink one.
 fn payload(
     kind: PayloadContainerType,
     contents: &[u8],
     direction: Direction,
+    returned: bool,
     out: &mut Vec<Nested>,
 ) {
     match kind {
         PayloadContainerType::N1_SM_INFORMATION => {
-            out.push(found("payload container: 5GSM", contents, direction))
+            out.push(if returned && direction == Direction::Downlink {
+                let place = "payload container: 5GSM, not forwarded";
+                found(place, contents, Direction::Uplink)
+            } else {
+                found("payload container: 5GSM", contents, direction)
+            });
         }
         PayloadContainerType::UE_POLICY_CONTAINER => {
             out.push(upds("payload container: UE policy", contents, direction));
@@ -55,6 +66,7 @@ fn payload(
                             PayloadContainerType(e.payload_type),
                             &e.contents,
                             direction,
+                            e.optional.iter().any(|(iei, _)| *iei == IEI_5GMM_CAUSE),
                             out,
                         );
                     }
@@ -75,18 +87,21 @@ pub fn nested(pdu: &Pdu, direction: Direction) -> Vec<Nested> {
                     m.payload_container_type,
                     &m.payload_container.0,
                     direction,
+                    false,
                     &mut out,
                 );
             }
             Body5g::DlNasTransport(DlNasTransport {
                 payload_container_type,
                 payload_container,
+                fivegmm_cause,
                 ..
             }) => {
                 payload(
                     *payload_container_type,
                     &payload_container.0,
                     direction,
+                    fivegmm_cause.is_some(),
                     &mut out,
                 );
             }

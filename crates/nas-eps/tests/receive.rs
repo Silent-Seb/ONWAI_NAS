@@ -79,3 +79,19 @@ fn conditional_elements() {
         Outcome::Accept(_)
     ));
 }
+
+#[test]
+fn csfb_response_goes_with_one_service_type_only() {
+    // EXTENDED SERVICE REQUEST: service type in bits 1 to 4, KSI 0, M-TMSI; the CSFB response has IEI B-, value 1 "accepted"
+    let request = |service_type: u8, csfb: &[u8]| {
+        let mut bytes = vec![0x07, 0x4C, service_type, 0x05, 0xF4, 1, 2, 3, 4];
+        bytes.extend_from_slice(csfb);
+        receive(&bytes, Direction::Uplink)
+    };
+    // mobile terminating CS fallback or 1xCS fallback: the UE includes it for the former and not for the latter
+    assert!(matches!(request(1, &[]), Outcome::Accept(_)));
+    assert!(matches!(request(1, &[0xB1]), Outcome::Accept(_)));
+    // mobile originating CS fallback: it is not to be included
+    assert!(matches!(request(0, &[]), Outcome::Accept(_)));
+    assert_eq!(reply(request(0, &[0xB1])).0, 100);
+}

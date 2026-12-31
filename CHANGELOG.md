@@ -8,3 +8,5 @@
 - SMS over NAS, supplementary services, geographical area descriptions, TSN port and node management.
 - Property tests, fuzz targets, Wireshark check, comparison with a second implementation.
 - LPP and SLPP containers decoded with ONWAI_LPP-SLPP (feature `lpp`).
+- Fixed, found with end-to-end traces: `nested` decodes a 5GSM message returned by the AMF as uplink; an EXTENDED SERVICE REQUEST
+  without a CSFB response is no longer rejected.

@@ -224,5 +224,5 @@ Rust 1.100.0 (pinned in `rust-toolchain.toml`; also the minimum supported versio
 - [x] **16. `nas-tool` CLI and pcap decoding**: `onwai-nas decode | check | pcap` (`pcap` runs `tshark` for the lower layers).
   There is no `encode` command: the library has no text form of a message to read.
 - [x] **17. Verification against independent sources**: Wireshark, a second implementation run as a black box, real captures.
-  Done: Wireshark and a 5G capture ([`docs/verification.md`](docs/verification.md)). A private 4G attach trace and a second implementation. Still wanted: more 4G traces.
+  Done: Wireshark and a 5G capture ([`docs/verification.md`](docs/verification.md)). A private 4G attach trace, a second implementation and end-to-end traces of an open-source core. Still wanted: traces from other equipment.
 - [x] **18. Hardening and housekeeping**: property tests, fuzz targets, README examples checked by CI, documentation.

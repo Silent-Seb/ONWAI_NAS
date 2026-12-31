@@ -60,6 +60,29 @@ fn a_session_management_message_inside_a_transport() {
 }
 
 #[test]
+fn a_session_management_message_returned_by_the_network() {
+    // DL NAS TRANSPORT with 5GMM cause #90: the UE's PDU SESSION RELEASE REQUEST (session 6, PTI 1) comes back
+    let single = [
+        0x7E, 0x00, 0x68, 0x01, 0x00, 0x04, 0x2E, 6, 1, 0xD1, 0x12, 0x06, 0x58, 90,
+    ];
+    // the same as the only entry of a "multiple payloads" container: PDU session ID and 5GMM cause as optional IEs
+    let multiple = [
+        0x7E, 0x00, 0x68, 0x0F, 0x00, 0x0E, 1, 0x00, 0x0B, 0x21, 0x12, 1, 6, 0x58, 1, 90, 0x2E, 6,
+        1, 0xD1,
+    ];
+    for bytes in [&single[..], &multiple[..]] {
+        let pdu = decode(bytes, Direction::Downlink).unwrap();
+        let inner = nested(&pdu, Direction::Downlink);
+        assert_eq!(inner.len(), 1);
+        assert_eq!(inner[0].place, "payload container: 5GSM, not forwarded");
+        assert!(inner[0].message.is_ok(), "{:?}", inner[0].message);
+    }
+    // without a cause the payload is a downlink message, where a release request does not exist
+    let pdu = decode(&single[..12], Direction::Downlink).unwrap();
+    assert!(nested(&pdu, Direction::Downlink)[0].message.is_err());
+}
+
+#[test]
 fn elements_that_are_not_used_keep_their_order() {
     // an ATTACH ACCEPT with two copies of an element, neither of which decodes: rewriting used to swap them for ever
     let hex = [

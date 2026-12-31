@@ -233,25 +233,24 @@ fn identities(message_type: u8, direction: Direction, ebi: u8, pti: u8) -> Optio
 
 /// The conditional elements of clause 8: CSFB response (clause 8.2.15.2) and T3442 value (clause 8.2.24.2).
 fn conditional(body: &Body, findings: &[Finding]) -> Option<&'static str> {
-    let (name, required, present) = match body {
+    let (name, wrong) = match body {
+        // included "only if" the service type is "mobile terminating CS fallback or 1xCS fallback"; a UE leaves it out for 1xCS
+        // fallback, which the message does not tell apart, so its absence is no error
         Body::ExtendedServiceRequest(m) => (
             "CSFB response",
-            // "mobile terminating CS fallback"
-            m.service_type == ServiceType(1),
-            m.csfb_response.is_some(),
+            m.csfb_response.is_some() && m.service_type != ServiceType(1),
         ),
-        // cause #39, "CS service temporarily not available"
+        // required with, and only with, cause #39, "CS service temporarily not available"
         Body::ServiceReject(m) => (
             "T3442 value",
-            m.emm_cause == EmmCause(39),
-            m.t3442_value.is_some(),
+            m.t3442_value.is_some() != (m.emm_cause == EmmCause(39)),
         ),
         _ => return None,
     };
     let syntax_error = findings
         .iter()
         .any(|f| matches!(f, Finding::Syntax { name: n, .. } if *n == name));
-    (required != present || syntax_error).then_some(name)
+    (wrong || syntax_error).then_some(name)
 }
 
 /// Receives a plain EMM or ESM message sent in `direction`.
